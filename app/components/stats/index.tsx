@@ -1,0 +1,43 @@
+import { marginX } from "@/app/utils/constants";
+import { Box, Heading, SimpleGrid, Stack, Text } from "@chakra-ui/react";
+
+const stats = [
+  {
+    stat: "7+",
+    label: "Years of Experience",
+  },
+  {
+    stat: "200+",
+    label: "Projects",
+  },
+  {
+    stat: "100+",
+    label: "Clients",
+  },
+];
+
+const OurStats = () => {
+  return (
+    <Box marginX={marginX} my="6rem">
+      <SimpleGrid
+        bg="brand.mainGradient"
+        py="4.5rem"
+        borderRadius="2xl"
+        columns={{ base: 1, sm: 2, md: 3 }}
+      >
+        {stats.map((stat, i) => (
+          <Stack key={i} align="center">
+            <Heading color="brand.white" fontSize="4rem">
+              {stat.stat}
+            </Heading>
+            <Text fontSize="xl" fontWeight="semibold" color="brand.white">
+              {stat.label}
+            </Text>
+          </Stack>
+        ))}
+      </SimpleGrid>
+    </Box>
+  );
+};
+
+export default OurStats;

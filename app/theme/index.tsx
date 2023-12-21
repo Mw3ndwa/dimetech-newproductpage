@@ -10,6 +10,15 @@ export const theme = extendTheme({
   //   heading: playfair.style.fontFamily,
   // },
 
+  components: {
+    Heading: {
+      baseStyle: {
+        fontFamily: "Oxanium",
+        color: "brand.main",
+      },
+    },
+  },
+
   colors: {
     brand: {
       main: "#09114A",
@@ -17,6 +26,7 @@ export const theme = extendTheme({
       red: "#aa1e22",
       white: "#fff",
       black: "#000",
+      mainGradient: "linear-gradient(to right, #f40c33 0%, #1b02ff 100%)",
     },
   },
 });

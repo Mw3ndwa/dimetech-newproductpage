@@ -9,7 +9,8 @@ const HeroSection = () => {
   const playerRef = useRef<Player | null>(null);
   const videoJsOptions = {
     autoplay: true,
-    controls: true,
+    loop: true,
+    controls: false,
     responsive: true,
     fluid: true,
     sources: [
@@ -33,7 +34,7 @@ const HeroSection = () => {
     });
   };
   return (
-    <Box as="section" h="90vh">
+    <Box as="section" maxH="85vh" overflow="hidden">
       <VideoJS options={videoJsOptions} onReady={handlePlayerReady} />
     </Box>
   );

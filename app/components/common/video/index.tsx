@@ -9,6 +9,7 @@ import "video.js/dist/video-js.css";
 interface Options {
   autoplay: boolean;
   controls: boolean;
+  loop: boolean;
   responsive: boolean;
   fluid: boolean;
   sources: {
