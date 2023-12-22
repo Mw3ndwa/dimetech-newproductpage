@@ -23,7 +23,7 @@ const ABitAboutUs = () => {
             alt="a bit about us image"
           />
         </Box>
-        <Stack gap={4}>
+        <Stack gap={4} py="1rem">
           <Tag
             w="fit-content"
             bg="brand.secondary"
@@ -37,7 +37,7 @@ const ABitAboutUs = () => {
             <Box as="span" color="brand.red">
               Digital marketing Agency
             </Box>{" "}
-            that Builds Bespoke softwares that solve complex problems
+            that Builds Bespoke softwares which solve complex problems
           </Heading>
           <Text fontSize="lg" fontWeight="semibold">
             We specialize in tailoring tools and systems to suit business needs,

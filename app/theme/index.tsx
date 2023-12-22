@@ -23,6 +23,7 @@ export const theme = extendTheme({
     brand: {
       main: "#09114A",
       secondary: "#2A2D7E",
+      gray: "#F5F5F5",
       red: "#aa1e22",
       white: "#fff",
       black: "#000",
