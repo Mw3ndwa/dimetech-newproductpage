@@ -4,6 +4,8 @@ import { Oxanium } from "next/font/google";
 import "./global.scss";
 import Navbar from "./components/navbar";
 import { Providers } from "./providers";
+import Footer from "./components/footer";
+import { Box, Stack } from "@chakra-ui/react";
 
 const oxanium = Oxanium({ subsets: ["latin"] });
 
@@ -16,8 +18,14 @@ export default function RootLayout({
     <html lang="en">
       <body className={oxanium.className}>
         <Providers>
-          {/* <Navbar /> */}
-          <main>{children}</main>
+          <Stack minH="100vh" gap={0}>
+            <Navbar />
+            <main>{children}</main>
+
+            <Box mt="auto">
+              <Footer />
+            </Box>
+          </Stack>
         </Providers>
       </body>
     </html>

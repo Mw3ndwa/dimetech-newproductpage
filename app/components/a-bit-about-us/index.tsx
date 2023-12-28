@@ -26,7 +26,12 @@ const ABitAboutUs = () => {
             alt="a bit about us image"
           />
         </Box>
-        <Stack gap={4} py="2rem">
+        <Stack
+          gap={{ base: 6, sm: 5 }}
+          py="2rem"
+          align={{ base: "center", sm: "start" }}
+          textAlign={{ base: "center", sm: "start" }}
+        >
           <Tag
             w="fit-content"
             bg="brand.secondary"
@@ -50,7 +55,10 @@ const ABitAboutUs = () => {
             with clients to deliver powerful, user-friendly platforms.
           </Text>
 
-          <CustomButton text="Read More About Us" />
+          <CustomButton
+            text="Read More About Us"
+            w={{ base: "100%", sm: "fit-content" }}
+          />
         </Stack>
       </SimpleGrid>
     </Box>

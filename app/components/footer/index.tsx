@@ -35,7 +35,7 @@ const icons = [
 
 const Footer = () => {
   return (
-    <Box bg="brand.main">
+    <Box bg="brand.main" pt="1rem">
       <Grid
         gridTemplateColumns={{ base: "1fr 1fr", lg: "1fr auto 1fr" }}
         alignItems="center"

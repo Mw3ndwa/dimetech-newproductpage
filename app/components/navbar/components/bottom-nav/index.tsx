@@ -7,23 +7,26 @@ import { RiEdit2Fill } from "react-icons/ri";
 const BottomNav = () => {
   return (
     <Flex justify="space-between" marginX={marginX} align="center">
-      <Image h="6rem" src="/logo.png" alt="logo" />
-      <Flex gap={3}>
+      <Image h={{ base: "4rem", sm: "6rem" }} src="/logo.png" alt="logo" />
+      <Flex gap={3} display={{ base: "none", md: "flex" }}>
         {navItems.map(({ label, link }, index) => (
-          <Link href={label} key={index}>
+          <Link href={link} key={index}>
             <Text fontSize="lg">{label}</Text>
           </Link>
         ))}
       </Flex>
       <Button
-        bg="brand.secondary"
+        bg="brand.secondaryGradient"
         color="brand.white"
-        py="1.4rem"
-        transition=".3s ease-in-out"
+        py={{ base: "1rem", sm: "1.4rem" }}
+        transition="all .2s ease-in-out"
         _hover={{
-          bg: "brand.red",
+          bg: "brand.mainGradient",
+          ".get-quote-icon": {
+            transform: "scale(1.3)",
+          },
         }}
-        leftIcon={<RiEdit2Fill />}
+        leftIcon={<RiEdit2Fill className="get-quote-icon" />}
       >
         Get A Free Quote
       </Button>

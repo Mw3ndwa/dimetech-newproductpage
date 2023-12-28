@@ -28,6 +28,8 @@ export const theme = extendTheme({
       white: "#fff",
       black: "#000",
       mainGradient: "linear-gradient(to right, #f40c33 0%, #1b02ff 100%)",
+
+      secondaryGradient: "linear-gradient(to right, #25277a 0%, #2A2D7E 100%)",
     },
   },
 });

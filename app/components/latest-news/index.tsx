@@ -52,7 +52,7 @@ const LatestNews = () => {
               src={image}
               alt="latest news image"
             />
-            <Stack spacing={4} align={{ base: "center", sm: "start" }}>
+            <Stack spacing={4} align="center">
               <Flex>
                 <Text
                   fontSize="lg"
@@ -67,10 +67,7 @@ const LatestNews = () => {
                   {date}
                 </Text>
               </Flex>
-              <Heading
-                textAlign={{ base: "center", sm: "left" }}
-                fontSize="2xl"
-              >
+              <Heading textAlign="center" fontSize="2xl">
                 {title}
               </Heading>
             </Stack>

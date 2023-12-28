@@ -1,24 +1,25 @@
 import { marginX } from "@/app/utils/constants";
 import { Box, Heading, SimpleGrid, Stack, Text } from "@chakra-ui/react";
+import { AnimatedCounter } from "../common/animated-counter";
 
 const stats = [
   {
-    stat: "7+",
+    stat: 7,
     label: "Years of Experience",
   },
   {
-    stat: "200+",
+    stat: 200,
     label: "Projects",
   },
   {
-    stat: "100+",
+    stat: 100,
     label: "Clients",
   },
 ];
 
 const OurStats = () => {
   return (
-    <Box marginX={marginX} my="6rem">
+    <Box marginX={marginX} my={{ base: "3rem", sm: "6rem" }}>
       <SimpleGrid
         bg="brand.mainGradient"
         py="4.5rem"
@@ -28,7 +29,7 @@ const OurStats = () => {
         {stats.map((stat, i) => (
           <Stack key={i} align="center">
             <Heading color="brand.white" fontSize="4rem">
-              {stat.stat}
+              <AnimatedCounter from={0} to={stat.stat} /> +
             </Heading>
             <Text fontSize="xl" fontWeight="semibold" color="brand.white">
               {stat.label}

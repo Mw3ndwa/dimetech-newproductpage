@@ -48,11 +48,16 @@ const CTA = () => {
           maxW={{ base: "100%", sm: "60%" }}
           fontSize={{ base: "2rem", sm: "2.5rem" }}
           fontWeight="semibold"
+          textAlign={{ base: "center", sm: "start" }}
         >
           Let&apos;s have a chat about taking your digital marketing to the next
           level
         </Heading>
-        <CustomButton hoverBg="brand.red" text="Contact Us Now" w="100%" />
+        <CustomButton
+          hoverBg="brand.red"
+          text="Contact Us Now"
+          w={{ base: "100%", sm: "fit-content" }}
+        />
       </Flex>
       <hr />
     </Box>
