@@ -16,7 +16,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={oxanium.className}>
         <Providers>
-          <Navbar />
+          {/* <Navbar /> */}
           <main>{children}</main>
         </Providers>
       </body>

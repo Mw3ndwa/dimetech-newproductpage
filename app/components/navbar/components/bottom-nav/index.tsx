@@ -1,35 +1,8 @@
-import { marginX } from "@/app/utils/constants";
+import { marginX, navItems } from "@/app/utils/constants";
 import { Button, Flex, Image, Text } from "@chakra-ui/react";
 import Link from "next/link";
 import React from "react";
 import { RiEdit2Fill } from "react-icons/ri";
-
-const navItems = [
-  {
-    label: "Home",
-    link: "/",
-  },
-  {
-    label: "About Us",
-    link: "/about",
-  },
-  {
-    label: "Services",
-    link: "/services",
-  },
-  {
-    label: "Case Studies",
-    link: "/case-studies",
-  },
-  {
-    label: "Blog",
-    link: "/blog",
-  },
-  {
-    label: "Contact",
-    link: "/contact",
-  },
-];
 
 const BottomNav = () => {
   return (

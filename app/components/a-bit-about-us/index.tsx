@@ -13,17 +13,20 @@ import CustomButton from "../common/custom-button";
 
 const ABitAboutUs = () => {
   return (
-    <Box marginX={marginX} my="8rem">
+    <Box marginX={marginX} my={{ base: "4rem", sm: "8rem" }}>
       <SimpleGrid columns={{ base: 1, md: 2 }} spacing={8}>
         <Box>
           <Image
             borderRadius="lg"
+            w="100%"
+            h="100%"
             boxShadow="md"
+            objectFit="cover"
             src="/abit-about-us.jpg"
             alt="a bit about us image"
           />
         </Box>
-        <Stack gap={4} py="1rem">
+        <Stack gap={4} py="2rem">
           <Tag
             w="fit-content"
             bg="brand.secondary"

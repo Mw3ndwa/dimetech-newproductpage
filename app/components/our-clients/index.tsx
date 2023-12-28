@@ -125,7 +125,7 @@ const OurClients = () => {
         <Heading>Our Clients</Heading>
         <Text fontSize="lg">They trusted us and We delivered</Text>
       </Stack>
-      <SimpleGrid columns={8} spacing={4}>
+      <SimpleGrid columns={{ base: 4, sm: 6, md: 8 }} spacing={4}>
         {clientLogos.map(({ id, Logo: { id: logoId } }) => (
           <Stack
             key={id}

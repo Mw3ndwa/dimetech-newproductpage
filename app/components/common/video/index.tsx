@@ -1,4 +1,4 @@
-"use clients";
+"use client";
 
 import React from "react";
 import videojs from "video.js";
@@ -12,6 +12,7 @@ interface Options {
   loop: boolean;
   responsive: boolean;
   fluid: boolean;
+  muted: boolean;
   sources: {
     src: string;
     type: string;
@@ -55,8 +56,19 @@ export const VideoJS = (props: Props) => {
   // Dispose the Video.js player when the functional component unmounts
   React.useEffect(() => {
     const player = playerRef.current;
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        playerRef.current?.pause();
+      } else {
+        playerRef.current?.play();
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+
       if (player && !player.isDisposed()) {
         player.dispose();
         playerRef.current = null;

@@ -7,7 +7,6 @@ import {
   Stack,
   Text,
 } from "@chakra-ui/react";
-
 import CustomButton from "../common/custom-button";
 
 const servicesData = [
@@ -27,7 +26,7 @@ const servicesData = [
 
 const OurServices = () => {
   return (
-    <Stack marginX={marginX} gap={12} my="5rem">
+    <Stack marginX={marginX} gap={12} my={{ base: "4rem", sm: "5rem" }}>
       <Stack align="center">
         <Heading>Our Services</Heading>
         <Text>We are good at what we love!</Text>

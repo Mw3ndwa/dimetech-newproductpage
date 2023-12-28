@@ -12,6 +12,7 @@ const HeroSection = () => {
     loop: true,
     controls: false,
     responsive: true,
+    muted: true,
     fluid: true,
     sources: [
       {

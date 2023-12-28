@@ -33,11 +33,11 @@ const TopNav = () => {
     <Box bg="brand.main" color="brand.white">
       <Flex justify="space-between" py=".8rem" align="center" marginX={marginX}>
         <Flex gap={2}>
-          <Flex align="center" gap={1}>
+          <Flex align="center" gap={1} cursor="pointer">
             <Icon as={FaPhoneAlt} boxSize={5} />
             <Box as="span">+254202008807</Box>
           </Flex>
-          <Flex align="center" gap={1}>
+          <Flex align="center" gap={1} cursor="pointer">
             <Icon as={MdOutlineMailOutline} boxSize={5} />
             <Box as="span">contact@dimetechgroup.com</Box>
           </Flex>
@@ -46,6 +46,7 @@ const TopNav = () => {
           {socialIcons.map(({ icon, link }, index) => (
             <Link href={link} key={index}>
               <Icon
+                cursor="pointer"
                 bg="brand.white"
                 borderRadius="full"
                 as={icon}

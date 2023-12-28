@@ -8,18 +8,6 @@ import {
   Text,
 } from "@chakra-ui/react";
 
-`
-By Eunice2022-06-06
-Digital marketing frequently asked questions, Answered!
-use-these-tips-for-better-website-speeds-4
-By Eunice2021-10-06
-Use these tips for better website speeds
-frequently-asked-web-design-questions-2
-By Eunice2022-07-06
-Frequently Asked Web Design Questions    
-
-`;
-
 const latestNews = [
   {
     id: 1,
@@ -49,7 +37,7 @@ const latestNews = [
 
 const LatestNews = () => {
   return (
-    <Stack gap={10} marginX={marginX} my="6rem">
+    <Stack gap={10} marginX={marginX} my={{ base: "2rem", sm: "6rem" }}>
       <Stack align="center" gap={3}>
         <Heading>Latest News</Heading>
         <Text fontSize="lg">Musings from the tech and digital space</Text>
@@ -64,7 +52,7 @@ const LatestNews = () => {
               src={image}
               alt="latest news image"
             />
-            <Stack spacing={4}>
+            <Stack spacing={4} align={{ base: "center", sm: "start" }}>
               <Flex>
                 <Text
                   fontSize="lg"
@@ -79,7 +67,12 @@ const LatestNews = () => {
                   {date}
                 </Text>
               </Flex>
-              <Heading fontSize="2xl">{title}</Heading>
+              <Heading
+                textAlign={{ base: "center", sm: "left" }}
+                fontSize="2xl"
+              >
+                {title}
+              </Heading>
             </Stack>
           </Stack>
         ))}

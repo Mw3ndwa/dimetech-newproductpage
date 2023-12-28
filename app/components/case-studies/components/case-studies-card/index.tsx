@@ -32,7 +32,7 @@ const CaseStudiesCard = ({
   portfolioImage,
 }: Props) => {
   return (
-    <SimpleGrid columns={2} spacing={10}>
+    <SimpleGrid columns={{ base: 1, sm: 2 }} spacing={10}>
       <Stack spacing={6}>
         <Box w="170px">
           <Image
@@ -44,7 +44,7 @@ const CaseStudiesCard = ({
         <Heading>{title}</Heading>
         <Text>{description.substring(0, 200)}...</Text>
         <Stack p="1.4rem 2rem" bg="brand.gray" gap={4} borderRadius="lg">
-          <Flex gap={6}>
+          <Flex gap={6} flexWrap="wrap">
             <Stack>
               <Heading textTransform="uppercase" fontSize="xl">
                 Framework
@@ -75,7 +75,7 @@ const CaseStudiesCard = ({
         </Stack>
         <CustomButton text="Read More" />
       </Stack>
-      <Box
+      <Stack
         pos="relative"
         _before={{
           content: '""',
@@ -98,7 +98,7 @@ const CaseStudiesCard = ({
           src={`${CMS_ASSETS_URL}${portfolioImage}`}
           alt="case study showcase"
         />
-      </Box>
+      </Stack>
     </SimpleGrid>
   );
 };
