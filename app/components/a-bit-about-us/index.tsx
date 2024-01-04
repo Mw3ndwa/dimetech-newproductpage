@@ -1,20 +1,72 @@
 import { marginX } from "@/app/utils/constants";
 import {
   Box,
+  Flex,
   Heading,
   Image,
   SimpleGrid,
   Stack,
-  Tag,
+  StatNumber,
   Text,
 } from "@chakra-ui/react";
 import React from "react";
+import { IoMdCheckmark } from "react-icons/io";
 import CustomButton from "../common/custom-button";
 
-const ABitAboutUs = () => {
+const services = [
+  "Social Media Management",
+  "Bespoke Software",
+  "Mobile Apps",
+  "Digital Services",
+  "Cloud Services",
+];
+
+const AboutUs = () => {
   return (
-    <Box marginX={marginX} my={{ base: "4rem", sm: "8rem" }}>
-      <SimpleGrid columns={{ base: 1, md: 2 }} spacing={8}>
+    <Box my={{ base: "4rem", sm: "8rem" }}>
+      <SimpleGrid columns={{ base: 1, md: 2 }} spacing={10} marginX={marginX}>
+        <Stack gap={6}>
+          <Box
+            as="h3"
+            fontSize="xl"
+            fontWeight="bold"
+            textTransform="uppercase"
+            color="brand.red"
+          >
+            About us
+          </Box>
+          <Heading fontSize="2.7rem">
+            We Want to Give You The Best Service
+          </Heading>
+          <Text>
+            We are a Digital marketing Agency that Builds Bespoke softwares
+            which solve simple to complex problems
+          </Text>
+          <Flex align="center" gap={3}>
+            <Stack>
+              <Heading fontSize="7rem">10</Heading>
+              <Text fontWeight="bold" fontSize="xl">
+                Years of Experience
+              </Text>
+            </Stack>
+            <Stack>
+              {services.map((service, i) => (
+                <Flex key={i} align="center" gap={2}>
+                  <IoMdCheckmark />
+                  <Text fontSize="lg" fontWeight="semibold">
+                    {service}
+                  </Text>
+                </Flex>
+              ))}
+            </Stack>
+          </Flex>
+          <Box mt="1.2rem">
+            <CustomButton
+              text="Read More About Us"
+              w={{ base: "100%", sm: "fit-content" }}
+            />
+          </Box>
+        </Stack>
         <Box>
           <Image
             borderRadius="lg"
@@ -26,43 +78,9 @@ const ABitAboutUs = () => {
             alt="a bit about us image"
           />
         </Box>
-        <Stack
-          gap={{ base: 6, sm: 5 }}
-          py="2rem"
-          align={{ base: "center", sm: "start" }}
-          textAlign={{ base: "center", sm: "start" }}
-        >
-          <Tag
-            w="fit-content"
-            bg="brand.secondary"
-            color="brand.white"
-            fontSize="lg"
-          >
-            A bit about us
-          </Tag>
-          <Heading fontSize="2xl">
-            Dimetechgroup is a{" "}
-            <Box as="span" color="brand.red">
-              Digital marketing Agency
-            </Box>{" "}
-            that Builds Bespoke softwares which solve complex problems
-          </Heading>
-          <Text fontSize="lg" fontWeight="semibold">
-            We specialize in tailoring tools and systems to suit business needs,
-            offering personalized support and secure, adaptable solutions. With
-            over 10 years of experience in Kenya, we prioritize innovation,
-            reliability, and value-centricity. Our team collaborates closely
-            with clients to deliver powerful, user-friendly platforms.
-          </Text>
-
-          <CustomButton
-            text="Read More About Us"
-            w={{ base: "100%", sm: "fit-content" }}
-          />
-        </Stack>
       </SimpleGrid>
     </Box>
   );
 };
 
-export default ABitAboutUs;
+export default AboutUs;
