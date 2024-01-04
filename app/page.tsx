@@ -7,6 +7,7 @@ import OurClients from "./components/our-clients";
 import OurServices from "./components/our-services";
 import OurStats from "./components/stats";
 import VideoLoader from "./components/common/VideoLoader";
+import ContactForm from "./components/common/contact-form";
 
 const HeroSection = dynamic(() => import("./components/hero"), {
   ssr: false,
@@ -23,6 +24,7 @@ export default function Home() {
       <CaseStudiesSection />
       <OurClients />
       <LatestNews />
+      <ContactForm />
       <CTA />
     </>
   );
