@@ -13,6 +13,9 @@ interface Options {
   responsive: boolean;
   fluid: boolean;
   muted: boolean;
+  fill: boolean;
+  preload: string;
+
   sources: {
     src: string;
     type: string;

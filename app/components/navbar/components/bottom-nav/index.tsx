@@ -8,7 +8,7 @@ const BottomNav = () => {
   return (
     <Flex justify="space-between" marginX={marginX} align="center">
       <Image h={{ base: "4rem", sm: "6rem" }} src="/logo.png" alt="logo" />
-      <Flex gap={3} display={{ base: "none", md: "flex" }}>
+      <Flex gap={3} display={{ base: "none", lg: "flex" }}>
         {navItems.map(({ label, link }, index) => (
           <Link href={link} key={index}>
             <Text fontSize="lg">{label}</Text>

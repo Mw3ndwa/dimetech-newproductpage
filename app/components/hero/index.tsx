@@ -1,12 +1,13 @@
 "use client";
-import { Box } from "@chakra-ui/react";
-import { useRef } from "react";
+import { Box, Stack } from "@chakra-ui/react";
+import { useEffect, useRef, useState } from "react";
 import VideoJS from "../common/video";
 import type Player from "video.js/dist/types/player";
 import videojs from "video.js";
 
 const HeroSection = () => {
   const playerRef = useRef<Player | null>(null);
+
   const videoJsOptions = {
     autoplay: true,
     loop: true,
@@ -14,6 +15,9 @@ const HeroSection = () => {
     responsive: true,
     muted: true,
     fluid: true,
+    fill: true,
+    preload: "auto",
+
     sources: [
       {
         src: "https://res.cloudinary.com/duzmcqimi/video/upload/v1703159024/dimetech-assets/ehtkstglnuzjxws3anmr.mp4",
@@ -34,8 +38,13 @@ const HeroSection = () => {
       videojs.log("player will dispose");
     });
   };
+
   return (
-    <Box as="section" maxH="85vh" overflow="hidden">
+    <Box
+      as="section"
+      h={{ base: "30vh", sm: "40vh", md: "90vh" }}
+      overflow="hidden"
+    >
       <VideoJS options={videoJsOptions} onReady={handlePlayerReady} />
     </Box>
   );
