@@ -50,14 +50,7 @@ const HeroSection = () => {
       bgRepeat="no-repeat"
       pos="relative"
     >
-      <Box
-        position="absolute"
-        display={{ base: "none", lg: "block" }}
-        top={0}
-        left={0}
-        w="100%"
-        height="100%"
-      >
+      <Box position="absolute" top={0} left={0} w="100%" height="100%">
         <VideoJS options={videoJsOptions} onReady={handlePlayerReady} />
       </Box>
     </Box>
