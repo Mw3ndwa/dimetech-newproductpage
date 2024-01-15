@@ -6,10 +6,8 @@ import {
   Image,
   SimpleGrid,
   Stack,
-  StatNumber,
   Text,
 } from "@chakra-ui/react";
-import React from "react";
 import { IoMdCheckmark } from "react-icons/io";
 import CustomButton from "../common/custom-button";
 
@@ -42,7 +40,7 @@ const AboutUs = () => {
             We are a Digital marketing Agency that Builds Bespoke softwares
             which solve simple to complex problems
           </Text>
-          <Flex align="center" gap={3}>
+          <Flex align="center" gap={5}>
             <Stack>
               <Heading fontSize="7rem">10</Heading>
               <Text fontWeight="bold" fontSize="xl">

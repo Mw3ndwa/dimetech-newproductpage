@@ -1,9 +1,9 @@
 "use client";
-import { Box, Stack } from "@chakra-ui/react";
-import { useEffect, useRef, useState } from "react";
-import VideoJS from "../common/video";
-import type Player from "video.js/dist/types/player";
+import { Box } from "@chakra-ui/react";
+import { useRef } from "react";
 import videojs from "video.js";
+import type Player from "video.js/dist/types/player";
+import VideoJS from "../common/video";
 
 const HeroSection = () => {
   const playerRef = useRef<Player | null>(null);
@@ -44,8 +44,22 @@ const HeroSection = () => {
       as="section"
       h={{ base: "30vh", sm: "40vh", md: "90vh" }}
       overflow="hidden"
+      bgImage="/website-video-poster.jpg"
+      bgSize="cover"
+      bgPosition="center"
+      bgRepeat="no-repeat"
+      pos="relative"
     >
-      <VideoJS options={videoJsOptions} onReady={handlePlayerReady} />
+      <Box
+        position="absolute"
+        display={{ base: "none", lg: "block" }}
+        top={0}
+        left={0}
+        w="100%"
+        height="100%"
+      >
+        <VideoJS options={videoJsOptions} onReady={handlePlayerReady} />
+      </Box>
     </Box>
   );
 };
