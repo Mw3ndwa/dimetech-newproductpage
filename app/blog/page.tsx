@@ -16,22 +16,44 @@ import {
   SimpleGrid,
 } from "@chakra-ui/react";
 
+import Link from 'next/link'
+
 // Apollo client for data fetching
 import { gql } from "@apollo/client";
 import createApolloClient from "../lib/apollo-client";
+
+interface Post {
+  entries: {
+  id: number
+  slug:string
+  title: string
+  excerpt: string
+  image: {
+    url: string
+  }[]
+  }[]
+
+}
 
 const query = gql`
   query blogEntries {
     entries(section: "blog") {
       id
       title
+      slug
+      ... on blog_default_Entry {
+        excerpt
+        image {
+          url @transform (width: 450, height: 350, immediately: true)
+        }
+      }
     }
   }
 `;
 
 const Blog = async () => {
-  const { data } = await createApolloClient().query({ query });
-  console.log(data);
+  const { data }: { data:Post } = await createApolloClient().query({ query });
+  console.log(data.entries);
   return (
     <>
       <CommonHero title="Tech Blog"></CommonHero>
@@ -70,99 +92,35 @@ const Blog = async () => {
         </Card>
 
         <SimpleGrid columns={{ base: 1, md: 3 }} spacing={10} my={10}>
-          <Card maxW="sm">
+
+          { data.entries.map(  item => (
+
+          <Card key={item.id} maxW="sm">
             <CardBody>
               <Image
-                src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80"
+                src={item.image[0].url}
                 alt="Green double couch with wooden legs"
                 borderRadius="lg"
               />
               <Stack mt="6" spacing="3">
-                <Heading size="md">Living room Sofa</Heading>
+              <Link href={`/blog/${item.slug}`}><Heading size="md">{item.title}</Heading></Link>
                 <Text>
-                  This sofa is perfect for modern tropical spaces, baroque
-                  inspired spaces, earthy toned spaces and for people who love a
-                  chic design with a sprinkle of vintage design.
-                </Text>
-                <Text color="blue.600" fontSize="2xl">
-                  $450
-                </Text>
+                  { item.excerpt }
+                </Text>               
               </Stack>
             </CardBody>
             <Divider />
             <CardFooter>
               <ButtonGroup spacing="2">
                 <Button variant="solid" colorScheme="blue">
-                  Buy now
+                  Continue reading
                 </Button>
-                <Button variant="ghost" colorScheme="blue">
-                  Add to cart
-                </Button>
+              
               </ButtonGroup>
             </CardFooter>
           </Card>
-          <Card maxW="sm">
-            <CardBody>
-              <Image
-                src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80"
-                alt="Green double couch with wooden legs"
-                borderRadius="lg"
-              />
-              <Stack mt="6" spacing="3">
-                <Heading size="md">Living room Sofa</Heading>
-                <Text>
-                  This sofa is perfect for modern tropical spaces, baroque
-                  inspired spaces, earthy toned spaces and for people who love a
-                  chic design with a sprinkle of vintage design.
-                </Text>
-                <Text color="blue.600" fontSize="2xl">
-                  $450
-                </Text>
-              </Stack>
-            </CardBody>
-            <Divider />
-            <CardFooter>
-              <ButtonGroup spacing="2">
-                <Button variant="solid" colorScheme="blue">
-                  Buy now
-                </Button>
-                <Button variant="ghost" colorScheme="blue">
-                  Add to cart
-                </Button>
-              </ButtonGroup>
-            </CardFooter>
-          </Card>
-          <Card maxW="sm">
-            <CardBody>
-              <Image
-                src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80"
-                alt="Green double couch with wooden legs"
-                borderRadius="lg"
-              />
-              <Stack mt="6" spacing="3">
-                <Heading size="md">Living room Sofa</Heading>
-                <Text>
-                  This sofa is perfect for modern tropical spaces, baroque
-                  inspired spaces, earthy toned spaces and for people who love a
-                  chic design with a sprinkle of vintage design.
-                </Text>
-                <Text color="blue.600" fontSize="2xl">
-                  $450
-                </Text>
-              </Stack>
-            </CardBody>
-            <Divider />
-            <CardFooter>
-              <ButtonGroup spacing="2">
-                <Button variant="solid" colorScheme="blue">
-                  Buy now
-                </Button>
-                <Button variant="ghost" colorScheme="blue">
-                  Add to cart
-                </Button>
-              </ButtonGroup>
-            </CardFooter>
-          </Card>
+          ) ) }
+
         </SimpleGrid>
       </Box>
     </>
