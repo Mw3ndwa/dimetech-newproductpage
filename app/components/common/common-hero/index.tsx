@@ -11,8 +11,8 @@ const CommonHero = ({ title }: { title: string }) => {
       align="center"
       flexDir="column"
     >
-      <Heading fontSize="5xl" fontWeight={600}>
-        Contact Us
+      <Heading fontSize="5xl" fontWeight={600}>        
+        {title}
       </Heading>
       <Flex gap={2} fontSize="lg" align="center">
         <Text
@@ -27,7 +27,7 @@ const CommonHero = ({ title }: { title: string }) => {
           <Link href="/">Home</Link>
         </Text>
         &gt;
-        <Text>Contact Us</Text>
+        <Text>{title}</Text>
       </Flex>
     </Flex>
   );
