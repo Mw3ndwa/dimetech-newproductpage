@@ -24,6 +24,7 @@ import Comment from "./comment";
 import { gql } from "@apollo/client";
 import createApolloClient from "../../lib/apollo-client";
 import { notFound } from "next/navigation";
+import RecentBlog from "../RecentBlog";
 
 interface BlogDetail {
   entry: {
@@ -118,23 +119,13 @@ const BlogDetail = async ({ params }: Props) => {
       </Flex>
 
       <Grid
-        templateColumns={{ base: "1fr", md: "60% auto", lg: "75% auto" }}
+        templateColumns={{ base: "1fr", md: "60% auto", lg: "60% auto" }}
         gap={10}
         marginX={marginX}
         py="3rem"
       >
         <GridItem>
           <Box>
-            {/* Blog Detail Page */}
-            {/* sample blog data from cms is located at constants folder in the utils directory */}
-            {/* Edit where necessary */}
-            {/* To view this page navigate to .eg http://localhost:3000/blog/cool */}
-            {/* Blog title */}
-            {/* Blog author name */}
-            {/* Blog author image */}
-            {/* Blog date */}
-            {/* Blog thumbnail */}
-            {/* Blog detail */}
             <Stack gap={4}>
               <Heading as="h1">{title}</Heading>
               <Flex gap={2} align="center">
@@ -156,6 +147,7 @@ const BlogDetail = async ({ params }: Props) => {
                   alt="blog thumbnail"
                 />
               </Box>
+
               <Box
                 id="blog-content"
                 dangerouslySetInnerHTML={{ __html: richText }}
@@ -163,6 +155,7 @@ const BlogDetail = async ({ params }: Props) => {
             </Stack>
           </Box>
         </GridItem>
+        <RecentBlog />
       </Grid>
 
       <Comment />

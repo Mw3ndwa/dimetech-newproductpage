@@ -17,58 +17,78 @@ import { gql } from "@apollo/client";
 import createApolloClient from "../lib/apollo-client";
 import { notFound } from "next/navigation";
 
+interface Post {
+  entries: {
+    id: number;
+    slug: string;
+    title: string;
+    excerpt: string;
+    image: {
+      url: string;
+    }[];
+    category: {
+      title: string;
+      slug: string;
+    }[];
+  }[];
+}
+
 const query = gql`
   query blogEntries {
-    entries(section: "blog") {
+    entries(section: "blog", limit: 4) {
       id
       title
       slug
       ... on blog_default_Entry {
         excerpt
+        category {
+            title
+            slug
+      }
         image {
           url @transform(width: 450, height: 350, immediately: true)
         }
-      }
+        
     }
   }
 `;
 
-
-const RecentBlog = () => {
+const RecentBlog = async () => {
+  const { data }: { data: Post } = await createApolloClient().query({ query });
   return (
     <div>
-      <Grid>
-        <GridItem>
-          <Stack>
-            <Heading as="h3" fontSize="2xl" fontWeight="semibold">
-              More from this category
-            </Heading>
-            <Stack direction="column" spacing="4">
+      <GridItem>
+        <Stack flexDirection={"column"} display={"flex"}>
+          <Heading as="h3" fontSize="2xl" fontWeight="semibold">
+            Recent Blogs
+          </Heading>
+
+          {data.entries.map((item) => (
+            <Flex gap={5} key={item.id}>
               <Box
-                w="100%"
-                h="100px"
+                w="25"
+                h="25%"
                 bg="brand.gray"
                 borderRadius="md"
                 boxShadow="md"
-              ></Box>
-              <Box
-                w="100%"
-                h="100px"
-                bg="brand.gray"
-                borderRadius="md"
-                boxShadow="md"
-              ></Box>
-              <Box
-                w="100%"
-                h="100px"
-                bg="brand.gray"
-                borderRadius="md"
-                boxShadow="md"
-              ></Box>
-            </Stack>
-          </Stack>
-        </GridItem>
-      </Grid>
+              >
+                <Image
+                  as="img"
+                  src={item.image[0].url}
+                  objectFit="cover"
+                  alt="blog thumbnail"
+                />
+              </Box>
+              <Heading as={"h3"} fontSize="large">
+                {item.title}
+              </Heading>
+              <Flex gap={2} fontSize="lg" align="center">
+                <Tag>12-11-2022</Tag>
+              </Flex>
+            </Flex>
+          ))}
+        </Stack>
+      </GridItem>
     </div>
   );
 };
