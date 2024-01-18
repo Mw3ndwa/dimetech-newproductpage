@@ -90,77 +90,85 @@ const BlogDetail = async ({ params }: Props) => {
   } = data;
 
   return (
-    <>
-      <Flex
-        h="40vh"
-        bg="#D7D3EB"
-        justify="center"
-        align="center"
-        flexDir="column"
-      >
-        <Heading fontSize="5xl" fontWeight={600}>
-          {title}
-        </Heading>
-        <Flex gap={2} fontSize="lg" align="center">
-          <Text
-            color="brand.red"
-            fontWeight="semibold"
-            cursor="pointer"
-            transition="all .2s ease-in-out"
-            _hover={{
-              textDecoration: "underline",
-            }}
-          >
-            <Link href="/">Home</Link>
-          </Text>
-          &gt;
-          <Text>{title}</Text>
+    <Box>
+      <Box marginX={marginX}>
+        <Flex
+          h="40vh"
+          bg="#D7D3EB"
+          justify="center"
+          align="center"
+          flexDir="column"
+        >
+          <Heading fontSize="5xl" fontWeight={600}>
+            {title}
+          </Heading>
+          <Flex gap={2} fontSize="lg" align="center">
+            <Text
+              color="brand.red"
+              fontWeight="semibold"
+              cursor="pointer"
+              transition="all .2s ease-in-out"
+              _hover={{
+                textDecoration: "underline",
+              }}
+            >
+              <Link href="/">Home</Link>
+            </Text>
+            &gt;
+            <Text>{title}</Text>
+          </Flex>
         </Flex>
-      </Flex>
 
-      <Grid
-        templateColumns={{ base: "1fr", md: "60% auto", lg: "60% auto" }}
-        gap={10}
-        marginX={marginX}
-        py="3rem"
-      >
-        <GridItem>
-          <Box>
-            <Stack gap={4}>
-              <Heading as="h1">{title}</Heading>
-              <Flex gap={2} align="center">
-                <Stack>
-                  <Box as="h4" fontSize="xl" fontWeight="semibold"></Box>
-                  <Tag>12-11-2022</Tag>
-                </Stack>
-                <Stack gap={2}>
-                  <Box as="h5" fontSize="xl" fontWeight="semibold"></Box>
+        <Grid
+          templateColumns={{ base: "1fr", md: "60% auto", lg: "60% auto" }}
+          gap={10}
+          py="3rem"
+        >
+          <GridItem>
+            <Box>
+              <Stack gap={4}>
+                <Heading as="h1">{title}</Heading>
+                <Flex gap={2} align="center">
+                  <Stack>
+                    <Box as="h4" fontSize="xl" fontWeight="semibold"></Box>
+                    <Tag>12-11-2022</Tag>
+                  </Stack>
+                  <Stack gap={2}>
+                    <Box as="h5" fontSize="xl" fontWeight="semibold"></Box>
 
-                  <Box as="h5" fontSize="xl" fontWeight="semibold"></Box>
-                </Stack>
-              </Flex>
-              <Box mb="3rem" borderRadius="md" boxShadow="md" overflow="hidden">
-                <Image
-                  as="img"
-                  src={image[0].url}
-                  objectFit="cover"
-                  alt="blog thumbnail"
+                    <Box as="h5" fontSize="xl" fontWeight="semibold"></Box>
+                  </Stack>
+                </Flex>
+                <Box
+                  mb="3rem"
+                  borderRadius="md"
+                  boxShadow="md"
+                  overflow="hidden"
+                >
+                  <Image
+                    as="img"
+                    src={image[0].url}
+                    objectFit="cover"
+                    alt="blog thumbnail"
+                  />
+                </Box>
+
+                <Box
+                  id="blog-content"
+                  dangerouslySetInnerHTML={{ __html: richText }}
                 />
-              </Box>
+              </Stack>
+            </Box>
+          </GridItem>
+          <RecentBlog />
+        </Grid>
 
-              <Box
-                id="blog-content"
-                dangerouslySetInnerHTML={{ __html: richText }}
-              />
-            </Stack>
-          </Box>
-        </GridItem>
-        <RecentBlog />
-      </Grid>
+        {/* <Comment /> */}
 
-      <Comment />
+        <div id="disqus_thread"></div>
+      </Box>
       <CTA />
-    </>
+    </Box>
   );
 };
 

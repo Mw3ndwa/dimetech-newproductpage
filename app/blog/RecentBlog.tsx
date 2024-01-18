@@ -35,7 +35,7 @@ interface Post {
 
 const query = gql`
   query blogEntries {
-    entries(section: "blog", limit: 4) {
+    entries(section: "blog") {
       id
       title
       slug
@@ -44,7 +44,7 @@ const query = gql`
         image {
           url @transform(width: 450, height: 350, immediately: true)
         }
-        
+      }
     }
   }
 `;
