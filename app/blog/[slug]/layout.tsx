@@ -5,7 +5,7 @@ const BlogDetailLayout = ({ children }: PropsWithChildren) => {
   return (
     <>
       {children}
-      <Script>
+      {/* <Script>
         {`
              (function() { // DON'T EDIT BELOW THIS LINE
              var d = document, s = d.createElement('script');
@@ -14,7 +14,7 @@ const BlogDetailLayout = ({ children }: PropsWithChildren) => {
             (d.head || d.body).appendChild(s);
             })();
             `}
-      </Script>
+      </Script> */}
     </>
   );
 };

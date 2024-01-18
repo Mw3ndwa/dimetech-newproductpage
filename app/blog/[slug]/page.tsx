@@ -18,13 +18,13 @@ import {
 import Link from "next/link";
 import CTA from "../../components/cta";
 import "./blog-detail.scss";
-import Comment from "./comment";
 
 // Apollo client for data fetching
 import { gql } from "@apollo/client";
-import createApolloClient from "../../lib/apollo-client";
 import { notFound } from "next/navigation";
+import createApolloClient from "../../lib/apollo-client";
 import RecentBlog from "../RecentBlog";
+import DisQus from "./components/DisQus";
 
 interface BlogDetail {
   entry: {
@@ -162,10 +162,7 @@ const BlogDetail = async ({ params }: Props) => {
           </GridItem>
           <RecentBlog />
         </Grid>
-
-        {/* <Comment /> */}
-
-        <div id="disqus_thread"></div>
+        <DisQus slug={params.slug} title={title} />
       </Box>
       <CTA />
     </Box>
