@@ -16,7 +16,7 @@ import { marginX } from "@/app/utils/constants";
 
 const ContactForm = () => {
   return (
-    <Stack marginX={marginX} my="8rem" gap={8}>
+    <Stack marginX={marginX} mt="10rem" gap={8}>
       <Stack alignSelf="center">
         <Heading textAlign="center" fontSize="5xl">
           Get In Touch!

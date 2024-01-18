@@ -7,7 +7,7 @@ const CTA = () => {
   return (
     <Box
       bg="brand.main"
-      mt={{ base: "6rem", md: "12rem" }}
+      mt={{ base: "6rem", md: "11rem" }}
       pb="2rem"
       pos="relative"
     >
