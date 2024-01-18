@@ -41,10 +41,6 @@ const query = gql`
       slug
       ... on blog_default_Entry {
         excerpt
-        category {
-            title
-            slug
-      }
         image {
           url @transform(width: 450, height: 350, immediately: true)
         }
