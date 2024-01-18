@@ -25,6 +25,7 @@ import { gql } from "@apollo/client";
 import createApolloClient from "../../lib/apollo-client";
 import { notFound } from "next/navigation";
 import RecentBlog from "../RecentBlog";
+import CommonHero from "@/app/components/common/common-hero";
 
 interface BlogDetail {
   entry: {
@@ -88,37 +89,12 @@ const BlogDetail = async ({ params }: Props) => {
   const {
     entry: { title, postDate, excerpt, richText, tags, category, image },
   } = data;
+  console.log(richText);
 
   return (
     <Box>
+      <CommonHero title={title} />
       <Box marginX={marginX}>
-        <Flex
-          h="40vh"
-          bg="#D7D3EB"
-          justify="center"
-          align="center"
-          flexDir="column"
-        >
-          <Heading fontSize="5xl" fontWeight={600}>
-            {title}
-          </Heading>
-          <Flex gap={2} fontSize="lg" align="center">
-            <Text
-              color="brand.red"
-              fontWeight="semibold"
-              cursor="pointer"
-              transition="all .2s ease-in-out"
-              _hover={{
-                textDecoration: "underline",
-              }}
-            >
-              <Link href="/">Home</Link>
-            </Text>
-            &gt;
-            <Text>{title}</Text>
-          </Flex>
-        </Flex>
-
         <Grid
           templateColumns={{ base: "1fr", md: "60% auto", lg: "60% auto" }}
           gap={10}
