@@ -9,6 +9,7 @@ const CustomButton = ({
   bg = "brand.mainGradient",
 }: {
   text?: string;
+
   hoverBg?: string;
   w?: ChakraProps["w"];
   bg?: ChakraProps["bg"];

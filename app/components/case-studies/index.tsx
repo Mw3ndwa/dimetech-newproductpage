@@ -2,7 +2,7 @@ import { marginX } from "@/app/utils/constants";
 import { Heading, Stack, Tag } from "@chakra-ui/react";
 import CaseStudiesCard from "./components/case-studies-card";
 
-const caseStudiesData = [
+export const caseStudiesData = [
   {
     portfolioExcerpt:
       "The Cafric Rehabilitation Center is an organization that provides drug and alcohol addiction treatment services. They wanted to create a website to increase awareness of their services and make it easy for potential clients to learn more about their program and how to get help.",

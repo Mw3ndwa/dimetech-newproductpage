@@ -6,7 +6,10 @@ import TeamCard from "./components/team-card";
 const OurTeam = () => {
   return (
     <Stack marginX={marginX} gap={6} my="3rem">
-      <Heading fontSize="xl"> Our Team</Heading>
+      <Heading fontSize="xl" color="brand.red">
+        {" "}
+        Our Team
+      </Heading>
       <SimpleGrid columns={{ base: 1, sm: 2 }}>
         <Heading>Meet Our friendly team of professionals</Heading>
         <Stack gap={3}>

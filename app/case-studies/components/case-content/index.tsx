@@ -1,5 +1,9 @@
+import { caseStudiesData } from "@/app/components/case-studies";
+import CustomButton from "@/app/components/common/custom-button";
+import { CMS_ASSETS_URL } from "@/app/config";
 import { marginX } from "@/app/utils/constants";
-import { Heading, Stack, Tag } from "@chakra-ui/react";
+import { Box, Heading, SimpleGrid, Stack, Tag, Text } from "@chakra-ui/react";
+import Image from "next/image";
 import React from "react";
 
 const CaseStudiesContent = () => {
@@ -16,6 +20,27 @@ const CaseStudiesContent = () => {
         </Tag>
         <Heading>Solved Challenges</Heading>
       </Stack>
+      <SimpleGrid columns={{ base: 1, md: 2 }} spacing={10}>
+        {caseStudiesData.map((cs, i) => (
+          <Stack key={i} gap={4} bg="brand.gray" padding={6} borderRadius="lg">
+            <Box>
+              <Image
+                src={`${CMS_ASSETS_URL}${cs.portfolioImage}`}
+                alt={cs.portfolioTitle}
+                height={500}
+                width={500}
+              />
+            </Box>
+            <Heading as="h3" fontSize="2xl">
+              {cs.portfolioTitle}
+            </Heading>
+            <Text fontSize="lg">{cs.portfolioExcerpt}</Text>
+            <Box mt="auto">
+              <CustomButton text="View Case Study" />
+            </Box>
+          </Stack>
+        ))}
+      </SimpleGrid>
     </Stack>
   );
 };
