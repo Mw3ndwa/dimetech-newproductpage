@@ -27,6 +27,7 @@ const OurTeam = () => {
           <TeamCard key={team} />
         ))}
       </SimpleGrid>
+      <CustomButton text="View All" w="fit-content" />
     </Stack>
   );
 };
