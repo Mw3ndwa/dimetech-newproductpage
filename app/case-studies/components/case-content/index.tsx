@@ -22,7 +22,7 @@ const CaseStudiesContent = () => {
       </Stack>
       <SimpleGrid columns={{ base: 1, md: 2 }} spacing={10}>
         {caseStudiesData.map((cs, i) => (
-          <Stack key={i} gap={4} bg="brand.gray" padding={6} borderRadius="lg">
+          <Stack key={i} gap={6} bg="brand.gray" padding={6} borderRadius="lg">
             <Box>
               <Image
                 src={`${CMS_ASSETS_URL}${cs.portfolioImage}`}
@@ -31,7 +31,7 @@ const CaseStudiesContent = () => {
                 width={500}
               />
             </Box>
-            <Heading as="h3" fontSize="2xl">
+            <Heading as="h3" fontSize="3xl">
               {cs.portfolioTitle}
             </Heading>
             <Text fontSize="lg">{cs.portfolioExcerpt}</Text>

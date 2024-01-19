@@ -85,6 +85,7 @@ const CaseStudiesSection = () => {
       </Stack>
       <CaseStudiesCard
         title={single.portfolioTitle}
+        slug={single.slug}
         tech={single.tech}
         link={single.link}
         description={single.portfolioExcerpt}

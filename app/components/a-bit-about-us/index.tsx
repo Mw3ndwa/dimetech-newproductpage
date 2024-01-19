@@ -65,6 +65,7 @@ const AbitAboutUs = ({ order = 0 }: { order?: number }) => {
             <CustomButton
               text="Read More About Us"
               w={{ base: "100%", sm: "fit-content" }}
+              link="/about"
             />
           </Box>
         </Stack>

@@ -22,6 +22,7 @@ const OurTeam = () => {
           <CustomButton
             text="Contact Us Now"
             w={{ base: "100%", sm: "fit-content" }}
+            link="/contact"
           />
         </Stack>
       </SimpleGrid>
@@ -31,7 +32,7 @@ const OurTeam = () => {
         ))}
       </SimpleGrid>
       <Stack align="center" my="1.4rem">
-        <CustomButton text="View All" w="fit-content" />
+        <CustomButton text="View All" w="fit-content" link="/team" />
       </Stack>
     </Stack>
   );

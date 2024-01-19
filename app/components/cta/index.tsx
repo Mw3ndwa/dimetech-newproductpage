@@ -54,7 +54,7 @@ const CTA = () => {
           level
         </Heading>
         <CustomButton
-          hoverBg="brand.red"
+          link="/contact"
           text="Contact Us Now"
           w={{ base: "100%", sm: "fit-content" }}
         />

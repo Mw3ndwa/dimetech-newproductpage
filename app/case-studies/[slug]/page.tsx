@@ -1,5 +1,6 @@
 import CommonHero from "@/app/components/common/common-hero";
 import React from "react";
+import CSDetailContent from "./components/cs-detail";
 
 const singleCaseStudy = {
   portfolioExcerpt:
@@ -22,6 +23,7 @@ const CaseStudyDetailPage = () => {
   return (
     <>
       <CommonHero title={singleCaseStudy.portfolioTitle} />
+      <CSDetailContent content={singleCaseStudy} />
     </>
   );
 };

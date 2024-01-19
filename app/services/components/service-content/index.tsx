@@ -15,12 +15,12 @@ import React from "react";
 const ServiceContent = () => {
   return (
     <Grid
-      gridTemplateColumns="repeat(5,1fr)"
+      gridTemplateColumns={{ base: "repeat(1fr)", md: "repeat(5,1fr)" }}
       gap={8}
       marginX={marginX}
       my="4rem"
     >
-      <GridItem colSpan={2}>
+      <GridItem colSpan={{ base: 1, md: 2 }}>
         <Stack>
           <Heading as="h4" size="md">
             Services
@@ -35,8 +35,8 @@ const ServiceContent = () => {
           </Text>
         </Stack>
       </GridItem>
-      <GridItem colSpan={3}>
-        <SimpleGrid columns={2} spacing={10}>
+      <GridItem colSpan={{ base: 1, md: 3 }}>
+        <SimpleGrid columns={{ base: 1, lg: 2 }} spacing={10}>
           {servicesData.map((service, i) => (
             <Stack
               cursor="pointer"

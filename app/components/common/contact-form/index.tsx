@@ -63,7 +63,7 @@ const ContactForm = () => {
             />
           </FormControl>
 
-          <CustomButton text="Send Message" />
+          <CustomButton text="Send Message" link="/contact" />
         </Stack>
         <Box>
           <Image
