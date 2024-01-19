@@ -22,9 +22,9 @@ import "./blog-detail.scss";
 // Apollo client for data fetching
 import { gql } from "@apollo/client";
 import createApolloClient from "../../lib/apollo-client";
+import { notFound } from "next/navigation";
 import RecentBlog from "../RecentBlog";
 import CommonHero from "@/app/components/common/common-hero";
-import DisQus from "./components/DisQus";
 
 interface BlogDetail {
   entry: {

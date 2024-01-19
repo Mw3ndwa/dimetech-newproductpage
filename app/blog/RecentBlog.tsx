@@ -70,9 +70,11 @@ const RecentBlog = async () => {
                 />
               </Box>
               <Stack flex={1}>
-                <Heading as={"h3"} fontSize="large">
-                  {item.title}
-                </Heading>
+                <Link href={`/blog/${item.slug}`}>
+                  <Heading as={"h3"} fontSize="large">
+                    {item.title}
+                  </Heading>
+                </Link>
                 <Flex gap={2} fontSize="lg" align="center">
                   <Tag>12-11-2022</Tag>
                 </Flex>
