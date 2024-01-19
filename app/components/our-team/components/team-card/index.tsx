@@ -1,8 +1,25 @@
 "use client";
-import { useRef } from "react";
 import InstagramIcon from "@/app/utils/icons/InstagramIcon";
+import LinkendInIcon from "@/app/utils/icons/LinkedinIcon";
+import XIcon from "@/app/utils/icons/XIcon";
 import { Box, Image, Stack, Text } from "@chakra-ui/react";
 import { motion, useAnimation } from "framer-motion";
+import Link from "next/link";
+
+const iconsData = [
+  {
+    icon: InstagramIcon,
+    link: "https://www.instagram.com/youraccount",
+  },
+  {
+    icon: XIcon,
+    link: "https://x.com/youraccount",
+  },
+  {
+    icon: LinkendInIcon,
+    link: "https://www.linkedin.com/youraccount",
+  },
+];
 
 const TeamCard = () => {
   const controls = useAnimation();
@@ -47,16 +64,18 @@ const TeamCard = () => {
           borderTop="1px solid black"
           borderRight="1px solid black"
         >
-          {[1, 2, 3].map((item) => (
-            <Box key={item}>
-              <InstagramIcon
-                cursor="pointer"
-                transition="all .3s ease-in-out"
-                _hover={{
-                  color: "brand.red",
-                }}
-                boxSize={7}
-              />
+          {iconsData.map((item, i) => (
+            <Box key={i}>
+              <Link href={item.link} target="_blank">
+                <item.icon
+                  cursor="pointer"
+                  transition="all .3s ease-in-out"
+                  _hover={{
+                    color: "brand.red",
+                  }}
+                  boxSize={6}
+                />
+              </Link>
             </Box>
           ))}
         </Stack>
