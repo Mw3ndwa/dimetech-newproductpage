@@ -18,14 +18,13 @@ import {
 import Link from "next/link";
 import CTA from "../../components/cta";
 import "./blog-detail.scss";
-import Comment from "./comment";
 
 // Apollo client for data fetching
 import { gql } from "@apollo/client";
 import createApolloClient from "../../lib/apollo-client";
-import { notFound } from "next/navigation";
 import RecentBlog from "../RecentBlog";
 import CommonHero from "@/app/components/common/common-hero";
+import DisQus from "./components/DisQus";
 
 interface BlogDetail {
   entry: {
@@ -89,7 +88,6 @@ const BlogDetail = async ({ params }: Props) => {
   const {
     entry: { title, postDate, excerpt, richText, tags, category, image },
   } = data;
-  console.log(richText);
 
   return (
     <Box>
@@ -139,11 +137,8 @@ const BlogDetail = async ({ params }: Props) => {
           <RecentBlog />
         </Grid>
 
-        {/* <Comment /> */}
-
         <div id="disqus_thread"></div>
       </Box>
-      <CTA />
     </Box>
   );
 };

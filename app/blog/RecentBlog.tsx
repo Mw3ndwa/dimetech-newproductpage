@@ -54,20 +54,14 @@ const RecentBlog = async () => {
   return (
     <div>
       <GridItem>
-        <Stack flexDirection={"column"} display={"flex"}>
+        <Stack flexDirection={"column"} display={"flex"} gap={8}>
           <Heading as="h3" fontSize="2xl" fontWeight="semibold">
             Recent Blogs
           </Heading>
 
           {data.entries.map((item) => (
             <Flex gap={5} key={item.id}>
-              <Box
-                w="25"
-                h="25%"
-                bg="brand.gray"
-                borderRadius="md"
-                boxShadow="md"
-              >
+              <Box flex={1} bg="brand.gray" borderRadius="md" boxShadow="md">
                 <Image
                   as="img"
                   src={item.image[0].url}
@@ -75,12 +69,14 @@ const RecentBlog = async () => {
                   alt="blog thumbnail"
                 />
               </Box>
-              <Heading as={"h3"} fontSize="large">
-                {item.title}
-              </Heading>
-              <Flex gap={2} fontSize="lg" align="center">
-                <Tag>12-11-2022</Tag>
-              </Flex>
+              <Stack flex={1}>
+                <Heading as={"h3"} fontSize="large">
+                  {item.title}
+                </Heading>
+                <Flex gap={2} fontSize="lg" align="center">
+                  <Tag>12-11-2022</Tag>
+                </Flex>
+              </Stack>
             </Flex>
           ))}
         </Stack>
