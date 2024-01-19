@@ -9,7 +9,7 @@ import {
 } from "@chakra-ui/react";
 import CustomButton from "../common/custom-button";
 
-const servicesData = [
+export const servicesData = [
   {
     title: "Bespoke Software",
     image: "/services/bespoke.svg",
@@ -41,8 +41,12 @@ const OurServices = () => {
             border="1px solid var(--chakra-colors-brand-main)"
             p="1.6rem 1rem"
             borderRadius="xl"
+            bg={i === 1 ? "brand.main" : "brand.white"}
           >
-            <Heading color="brand.main" fontSize="2xl">
+            <Heading
+              color={i === 1 ? "brand.white" : "brand.main"}
+              fontSize="2xl"
+            >
               {service.title}
             </Heading>
             <Image

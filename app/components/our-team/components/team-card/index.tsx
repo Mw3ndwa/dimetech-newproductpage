@@ -1,5 +1,5 @@
 "use client";
-
+import { useRef } from "react";
 import InstagramIcon from "@/app/utils/icons/InstagramIcon";
 import { Box, Image, Stack, Text } from "@chakra-ui/react";
 import { motion, useAnimation } from "framer-motion";
@@ -63,7 +63,13 @@ const TeamCard = () => {
       </motion.div>
 
       <Box h="300px" overflow="hidden" bg="blue">
-        <Image src="/team/team.png" h="100%" objectFit="cover" alt="team" />
+        <Image
+          transition="all .3s ease-in-out"
+          src="/team/team.png"
+          h="100%"
+          objectFit="cover"
+          alt="team"
+        />
       </Box>
       <Stack align="center" pb="1.8rem">
         <Box as="h4" fontWeight="bold" fontSize="2xl">
