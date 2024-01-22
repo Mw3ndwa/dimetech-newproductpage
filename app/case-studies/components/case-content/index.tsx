@@ -40,7 +40,10 @@ const CaseStudiesContent = () => {
 
             <Text fontSize="lg">{cs.portfolioExcerpt}</Text>
             <Box mt="auto">
-              <CustomButton text="View Case Study" link={cs.slug} />
+              <CustomButton
+                text="View Case Study"
+                link={`/case-studies/${cs.slug}`}
+              />
             </Box>
           </Stack>
         ))}
