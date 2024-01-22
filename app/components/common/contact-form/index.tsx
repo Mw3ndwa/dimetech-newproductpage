@@ -68,7 +68,7 @@ const ContactForm = () => {
         <Box>
           <Image
             height="450px"
-            src="contact-illustration.svg"
+            src="/contact-illustration.svg"
             alt="contact illustration"
           />
         </Box>

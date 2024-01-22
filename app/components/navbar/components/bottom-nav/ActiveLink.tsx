@@ -1,0 +1,20 @@
+"use client";
+
+import { Text } from "@chakra-ui/react";
+import { usePathname } from "next/navigation";
+const ActiveLink = ({ label, link }: { label: string; link: string }) => {
+  const pathname = usePathname();
+
+  const isActive = () => {
+    if (pathname === "/" && link === "/") return true;
+
+    return pathname.includes(link.toLowerCase());
+  };
+  return (
+    <Text fontSize="lg" color={isActive() ? "brand.red" : "brand.black"}>
+      {label}
+    </Text>
+  );
+};
+
+export default ActiveLink;

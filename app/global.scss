@@ -187,3 +187,22 @@ body {
     }
   }
 }
+
+/*get quote down*/
+#get-quote-btn {
+  background: linear-gradient(-90deg, #1b02ff, #00dfd8, #f40c33, #007cf0);
+  background-size: 400% 400%;
+  animation: get-quote-btn 8s ease-in-out infinite;
+  transition: all 0.3s ease-in-out;
+
+  &:hover {
+    background-position: 100% 0;
+  }
+
+  @keyframes get-quote-btn {
+    50% {
+      background-position: 140% 50%;
+      transform: skew(-2deg);
+    }
+  }
+}
