@@ -11,7 +11,11 @@ const ActiveLink = ({ label, link }: { label: string; link: string }) => {
     return pathname.includes(link.toLowerCase());
   };
   return (
-    <Text fontSize="lg" color={isActive() ? "brand.red" : "brand.black"}>
+    <Text
+      fontSize="lg"
+      color={isActive() ? "brand.red" : "brand.black"}
+      fontWeight={isActive() ? "600" : "400"}
+    >
       {label}
     </Text>
   );
