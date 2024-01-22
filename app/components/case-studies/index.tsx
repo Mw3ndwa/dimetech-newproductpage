@@ -2,6 +2,65 @@ import { marginX } from "@/app/utils/constants";
 import { Heading, Stack, Tag } from "@chakra-ui/react";
 import CaseStudiesCard from "./components/case-studies-card";
 
+// Apollo client for data fetching
+import { gql } from "@apollo/client";
+import createApolloClient from "../../lib/apollo-client";
+
+interface CaseStudy {
+  entries: {
+  id: number
+  slug:string
+  technologies: {
+    slug: string;
+    title: string;
+  }[];
+  category: {
+    title: string;
+    slug: string;
+  }[];
+  industry:string
+  liveLink:string
+  logo: {
+    url: string
+  }[]
+  title: string
+  excerpt: string
+  image: {
+    url: string
+  }[]
+  }[]
+
+}
+
+const query = gql`
+  query portfolioEntries {
+    entries(section: "portfolio") {
+      id
+      title
+      slug
+      ... on portfolio_default_Entry {
+        technologies {
+          slug
+          title
+        }
+        portfolioCategory {
+          title
+          slug
+        }
+        industry
+        liveLink
+        excerpt
+        image {
+          url @transform (width: 450, height: 350, immediately: true)
+        }
+        logo {
+          url @transform (width: 450, height: 350, immediately: true)
+        }
+      }
+    }
+  }
+`;
+
 export const caseStudiesData = [
   {
     portfolioExcerpt:
@@ -69,7 +128,9 @@ export const caseStudiesData = [
 
 const single = caseStudiesData[0];
 
-const CaseStudiesSection = () => {
+const CaseStudiesSection = async () => {
+  const { data }: { data:CaseStudy } = await createApolloClient().query({ query });
+  console.log(data.entries);
   return (
     <Stack spacing={14} marginX={marginX} my="6rem">
       <Stack align="center" gap={4}>

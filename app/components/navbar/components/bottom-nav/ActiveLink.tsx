@@ -6,9 +6,12 @@ const ActiveLink = ({ label, link }: { label: string; link: string }) => {
   const pathname = usePathname();
 
   const isActive = () => {
-    if (pathname === "/" && link === "/") return true;
+    if (pathname === "/" && link === "/") {
+      return;
+    } else if (pathname !== "/" && link !== "/") {
+      return pathname.includes(link.toLowerCase());
+    }   
 
-    return pathname.includes(link.toLowerCase());
   };
   return (
     <Text
