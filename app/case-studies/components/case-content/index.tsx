@@ -5,7 +5,6 @@ import { marginX } from "@/app/utils/constants";
 import { Box, Heading, SimpleGrid, Stack, Tag, Text } from "@chakra-ui/react";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
 
 const CaseStudiesContent = () => {
   return (

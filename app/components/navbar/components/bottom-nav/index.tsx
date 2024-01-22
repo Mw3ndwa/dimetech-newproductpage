@@ -3,6 +3,7 @@ import { Button, Flex, Image, Text } from "@chakra-ui/react";
 import Link from "next/link";
 import React from "react";
 import { RiEdit2Fill } from "react-icons/ri";
+import ActiveLink from "./ActiveLink";
 
 const BottomNav = () => {
   return (
@@ -14,7 +15,7 @@ const BottomNav = () => {
       <Flex gap={3} display={{ base: "none", lg: "flex" }}>
         {navItems.map(({ label, link }, index) => (
           <Link href={link} key={index}>
-            <Text fontSize="lg">{label}</Text>
+            <ActiveLink label={label} link={link} />
           </Link>
         ))}
       </Flex>
