@@ -4,6 +4,7 @@ import { CMS_ASSETS_URL } from "@/app/config";
 import { marginX } from "@/app/utils/constants";
 import { Box, Heading, SimpleGrid, Stack, Tag, Text } from "@chakra-ui/react";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 const CaseStudiesContent = () => {
@@ -31,12 +32,15 @@ const CaseStudiesContent = () => {
                 width={500}
               />
             </Box>
-            <Heading as="h3" fontSize="3xl">
-              {cs.portfolioTitle}
-            </Heading>
+            <Link href={`/case-studies/${cs.slug}`}>
+              <Heading as="h3" fontSize="3xl">
+                {cs.portfolioTitle}
+              </Heading>
+            </Link>
+
             <Text fontSize="lg">{cs.portfolioExcerpt}</Text>
             <Box mt="auto">
-              <CustomButton text="View Case Study" />
+              <CustomButton text="View Case Study" link={cs.slug} />
             </Box>
           </Stack>
         ))}

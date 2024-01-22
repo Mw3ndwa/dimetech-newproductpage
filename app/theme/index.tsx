@@ -1,20 +1,19 @@
 import { extendTheme } from "@chakra-ui/react";
-import { Outfit } from "next/font/google";
+import { Epilogue } from "next/font/google";
 
-const outfit = Outfit({
+const epilogue = Epilogue({
   weight: ["600", "700", "800", "900"],
   subsets: ["latin"],
 });
 
 export const theme = extendTheme({
   fonts: {
-    heading: outfit.style.fontFamily,
+    heading: epilogue.style.fontFamily,
   },
 
   components: {
     Heading: {
       baseStyle: {
-        fontFamily: "Oxanium",
         color: "brand.main",
       },
     },

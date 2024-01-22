@@ -7,6 +7,7 @@ import { Box, Flex, Heading, SimpleGrid, Stack, Text } from "@chakra-ui/react";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import CSContent from "../cs-content";
 
 interface Props {
   content: {
@@ -96,6 +97,7 @@ const CSDetailContent = ({ content }: Props) => {
           </SimpleGrid>
         </Stack>
       </SimpleGrid>
+      <CSContent />
     </Box>
   );
 };
