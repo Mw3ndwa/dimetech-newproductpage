@@ -6,6 +6,7 @@ import Navbar from "./components/navbar";
 import { Providers } from "./providers";
 import Footer from "./components/footer";
 import { Box, Stack } from "@chakra-ui/react";
+import CTA from "./components/cta";
 
 const oxanium = Oxanium({ subsets: ["latin"] });
 
@@ -23,6 +24,7 @@ export default function RootLayout({
             <main>{children}</main>
 
             <Box mt="auto">
+              <CTA />
               <Footer />
             </Box>
           </Stack>

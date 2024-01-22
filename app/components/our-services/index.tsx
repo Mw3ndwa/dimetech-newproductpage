@@ -1,15 +1,8 @@
 import { marginX } from "@/app/utils/constants";
-import {
-  Button,
-  Heading,
-  Image,
-  SimpleGrid,
-  Stack,
-  Text,
-} from "@chakra-ui/react";
+import { Box, Heading, Image, SimpleGrid, Stack, Text } from "@chakra-ui/react";
 import CustomButton from "../common/custom-button";
 
-const servicesData = [
+export const servicesData = [
   {
     title: "Bespoke Software",
     image: "/services/bespoke.svg",
@@ -26,31 +19,49 @@ const servicesData = [
 
 const OurServices = () => {
   return (
-    <Stack marginX={marginX} gap={12} my={{ base: "4rem", sm: "5rem" }}>
+    <Stack marginX={marginX} gap={14} my={{ base: "4rem", sm: "8rem" }}>
       <Stack align="center">
         <Heading>Our Services</Heading>
         <Text>We are good at what we love!</Text>
       </Stack>
 
-      <SimpleGrid columns={{ base: 1, md: 3 }} spacing={8}>
+      <SimpleGrid columns={{ base: 1, md: 3 }} spacing={8} alignItems="center">
         {servicesData.map((service, i) => (
           <Stack
             key={i}
             align="center"
             gap={4}
             border="1px solid var(--chakra-colors-brand-main)"
-            p="1.6rem 1rem"
+            p={{
+              base: "1.6rem 1rem",
+              md: i === 1 ? "4rem 1rem" : "1.6rem 1rem",
+            }}
             borderRadius="xl"
+            bg={i === 1 ? "brand.main" : "brand.white"}
+            // h={i === 1 ? "120%" : "100%"}
+            _hover={{
+              ".service-image": {
+                transform: "scaleX(-1) scaleX(-1)",
+              },
+            }}
           >
-            <Heading color="brand.main" fontSize="2xl">
+            <Heading
+              color={i === 1 ? "brand.white" : "brand.main"}
+              fontSize="2xl"
+            >
               {service.title}
             </Heading>
-            <Image
-              objectFit="cover"
-              boxSize="150px"
-              src={service.image}
-              alt={service.title}
-            />
+            <Box>
+              <Image
+                className="service-image"
+                transition="all 0.2s ease"
+                objectFit="cover"
+                boxSize="150px"
+                src={service.image}
+                alt={service.title}
+              />
+            </Box>
+
             <CustomButton />
           </Stack>
         ))}

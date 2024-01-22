@@ -1,34 +1,30 @@
-"use client";
 import {
   Box,
   Flex,
   Grid,
   GridItem,
-  Icon,
   Image,
-  SimpleGrid,
   Stack,
   Text,
 } from "@chakra-ui/react";
 
-import React from "react";
-import { FaFacebook } from "react-icons/fa";
-import { PiInstagramLogoFill } from "react-icons/pi";
-import { IoLogoLinkedin } from "react-icons/io5";
 import { marginX, navItems } from "@/app/utils/constants";
+import FacebookIcon from "@/app/utils/icons/FbIcon";
+import InstagramIcon from "@/app/utils/icons/InstagramIcon";
+import LinkendInIcon from "@/app/utils/icons/LinkedinIcon";
 import Link from "next/link";
 
 const icons = [
   {
-    icon: FaFacebook,
+    icon: FacebookIcon,
     link: "https://www.facebook.com/dimetechgroup",
   },
   {
-    icon: PiInstagramLogoFill,
+    icon: InstagramIcon,
     link: "https://www.instagram.com/dimetechgroup/",
   },
   {
-    icon: IoLogoLinkedin,
+    icon: LinkendInIcon,
     link: "https://www.linkedin.com/company/dimetechgroup/",
   },
 ];
@@ -73,13 +69,9 @@ const Footer = () => {
         </GridItem>
 
         <GridItem gap={4} display="flex" justifyContent="center">
-          {icons.map(({ icon, link }, i) => (
-            <Link href={link} key={i}>
-              <Icon
-                color="brand.white"
-                as={icon}
-                boxSize={{ base: 6, sm: 8 }}
-              />
+          {icons.map((item, i) => (
+            <Link href={item.link} key={i}>
+              <item.icon color="brand.white" boxSize={{ base: 6, sm: 8 }} />
             </Link>
           ))}
         </GridItem>

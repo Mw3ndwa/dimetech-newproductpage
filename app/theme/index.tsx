@@ -1,19 +1,19 @@
 import { extendTheme } from "@chakra-ui/react";
-// import { Playfair_Display } from "next/font/google";
-// const playfair = Playfair_Display({
-//   weight: ["600", "700", "800", "900"],
-//   subsets: ["latin"],
-// });
+import { Epilogue } from "next/font/google";
+
+const epilogue = Epilogue({
+  weight: ["600", "700", "800", "900"],
+  subsets: ["latin"],
+});
 
 export const theme = extendTheme({
-  // fonts: {
-  //   heading: playfair.style.fontFamily,
-  // },
+  fonts: {
+    heading: epilogue.style.fontFamily,
+  },
 
   components: {
     Heading: {
       baseStyle: {
-        fontFamily: "Oxanium",
         color: "brand.main",
       },
     },

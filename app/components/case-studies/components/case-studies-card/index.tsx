@@ -14,6 +14,7 @@ import React from "react";
 
 interface Props {
   title: string;
+  slug: string;
   tech: string;
   link: string;
   industry: string;
@@ -24,6 +25,7 @@ interface Props {
 
 const CaseStudiesCard = ({
   title,
+  slug,
   tech,
   link,
   description,
@@ -73,7 +75,7 @@ const CaseStudiesCard = ({
             </Link>
           </Stack>
         </Stack>
-        <CustomButton text="Read More" />
+        <CustomButton text="Read More" link={`/${slug}`} />
       </Stack>
       <Stack
         pos="relative"
