@@ -36,6 +36,9 @@ export default function RootLayout({
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
+  icons: {
+    icon: "/favicon.png",
+  },
   title: "Dimetech group | Digital solutions provider",
   description: `Dimetech Group is a full-service digital and
    media content service provider based in Kenya.
@@ -47,6 +50,7 @@ export const metadata: Metadata = {
     We offer outstanding Web Design in Nairobi, Kenya.`,
   openGraph: {
     title: "Dimetech group | Digital solutions provider",
+
     description:
       "Dimetech Group is a full-service digital and media content service provider based in Kenya.",
     url: url,

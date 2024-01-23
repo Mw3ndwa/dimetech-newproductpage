@@ -1,18 +1,22 @@
 "use client";
 
 import { Text } from "@chakra-ui/react";
+
 import { usePathname } from "next/navigation";
 const ActiveLink = ({ label, link }: { label: string; link: string }) => {
   const pathname = usePathname();
 
-  const isActive = () => {
+  console.log("pathname", pathname);
+
+  const isActive = (): boolean => {
     if (pathname === "/" && link === "/") {
-      return;
+      return true;
     } else if (pathname !== "/" && link !== "/") {
       return pathname.includes(link.toLowerCase());
-    }   
-
+    }
+    return false;
   };
+
   return (
     <Text
       fontSize="lg"
