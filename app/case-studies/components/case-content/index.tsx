@@ -32,7 +32,7 @@ const CaseStudiesContent = () => {
               />
             </Box>
             <Link href={`/case-studies/${cs.slug}`}>
-              <Heading as="h3" fontSize="3xl">
+              <Heading as="h3" fontSize="2xl">
                 {cs.portfolioTitle}
               </Heading>
             </Link>

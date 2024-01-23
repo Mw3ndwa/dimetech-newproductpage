@@ -2,7 +2,7 @@ import { extendTheme } from "@chakra-ui/react";
 import { Epilogue } from "next/font/google";
 
 const epilogue = Epilogue({
-  weight: ["600", "700", "800", "900"],
+  weight: ["500", "600", "700", "800"],
   subsets: ["latin"],
 });
 
@@ -15,6 +15,7 @@ export const theme = extendTheme({
     Heading: {
       baseStyle: {
         color: "brand.main",
+        fontWeight: "600",
       },
     },
   },
