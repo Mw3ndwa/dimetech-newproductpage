@@ -20,6 +20,7 @@ interface CaseStudy {
   }[];
   industry:string
   liveLink:string
+  richText:string
   logo: {
     url: string
   }[]
@@ -34,7 +35,7 @@ interface CaseStudy {
 
 const query = gql`
   query portfolioEntries {
-    entries(section: "portfolio") {
+    entries(section: "portfolio", limit: 3) {
       id
       title
       slug
@@ -51,17 +52,17 @@ const query = gql`
         liveLink
         excerpt
         image {
-          url @transform (width: 450, height: 350, immediately: true)
+          url
         }
         logo {
-          url @transform (width: 450, height: 350, immediately: true)
+          url
         }
       }
     }
   }
 `;
 
-export const caseStudiesData = [
+/* export const caseStudiesData = [
   {
     portfolioExcerpt:
       "The Cafric Rehabilitation Center is an organization that provides drug and alcohol addiction treatment services. They wanted to create a website to increase awareness of their services and make it easy for potential clients to learn more about their program and how to get help.",
@@ -124,13 +125,12 @@ export const caseStudiesData = [
       id: "106d5905-3593-4300-bb31-535230dc9812",
     },
   },
-];
+]; */
 
-const single = caseStudiesData[0];
+//const single = caseStudiesData[0];
 
 const CaseStudiesSection = async () => {
   const { data }: { data:CaseStudy } = await createApolloClient().query({ query });
-  console.log(data.entries);
   return (
     <Stack spacing={14} marginX={marginX} my="6rem">
       <Stack align="center" gap={4}>
@@ -144,16 +144,20 @@ const CaseStudiesSection = async () => {
         </Tag>
         <Heading>Solved Challenges</Heading>
       </Stack>
-      <CaseStudiesCard
-        title={single.portfolioTitle}
-        slug={single.slug}
-        tech={single.tech}
-        link={single.link}
-        description={single.portfolioExcerpt}
-        logoId={single.companyFav.id}
-        industry={single.industry}
-        portfolioImage={single.portfolioImage}
-      />
+      { data.entries.map(  item => (
+         <CaseStudiesCard
+            key={item.id}
+            title={item.title}
+            slug={item.slug}
+            tech={item.technologies[0].title}
+            link={item.liveLink}
+            description={item.excerpt}
+            logoId={item.logo[0].url}
+            industry={item.industry}
+            portfolioImage={item.image[0].url}
+          />
+      )) }
+
     </Stack>
   );
 };
