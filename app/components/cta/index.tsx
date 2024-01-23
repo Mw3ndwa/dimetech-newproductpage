@@ -46,7 +46,7 @@ const CTA = () => {
         <Heading
           color="brand.white"
           maxW={{ base: "100%", sm: "60%" }}
-          fontSize={{ base: "2rem", sm: "2.5rem" }}
+          fontSize="3xl"
           fontWeight="semibold"
           textAlign={{ base: "center", sm: "start" }}
         >
