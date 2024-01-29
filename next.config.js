@@ -14,6 +14,11 @@ const nextConfig = {
         hostname: "cms.dimetechgroup.com",
         port: "",
       },
+      {
+        protocol: "https",
+        hostname: "site.dimetechgroup.com",
+        port: "",
+      },
     ],
   },
   pageExtensions: ["js", "jsx", "mdx", "ts", "tsx"],

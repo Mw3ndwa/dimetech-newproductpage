@@ -3,30 +3,28 @@ import { Button, Flex, Image, Text } from "@chakra-ui/react";
 import Link from "next/link";
 import React from "react";
 import { RiEdit2Fill } from "react-icons/ri";
+import ActiveLink from "./ActiveLink";
 
 const BottomNav = () => {
   return (
     <Flex justify="space-between" marginX={marginX} align="center">
-      <Image h={{ base: "4rem", sm: "6rem" }} src="/logo.png" alt="logo" />
-      <Flex gap={3} display={{ base: "none", lg: "flex" }}>
+      <Link href="/">
+        <Image h={{ base: "4rem", sm: "6rem" }} src="/logo.png" alt="logo" />
+      </Link>
+
+      <Flex gap={8} display={{ base: "none", lg: "flex" }}>
         {navItems.map(({ label, link }, index) => (
           <Link href={link} key={index}>
-            <Text fontSize="lg">{label}</Text>
+            <ActiveLink label={label} link={link} />
           </Link>
         ))}
       </Flex>
       <Button
-        bg="brand.secondaryGradient"
+        id="get-quote-btn"
         color="brand.white"
         py={{ base: "1rem", sm: "1.4rem" }}
         transition="all .2s ease-in-out"
-        _hover={{
-          bg: "brand.mainGradient",
-          ".get-quote-icon": {
-            transform: "scale(1.3)",
-          },
-        }}
-        leftIcon={<RiEdit2Fill className="get-quote-icon" />}
+        leftIcon={<RiEdit2Fill />}
       >
         Get A Free Quote
       </Button>

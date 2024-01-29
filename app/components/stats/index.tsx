@@ -4,11 +4,11 @@ import { AnimatedCounter } from "../common/animated-counter";
 
 const stats = [
   {
-    stat: 7,
+    stat: 10,
     label: "Years of Experience",
   },
   {
-    stat: 200,
+    stat: 250,
     label: "Projects",
   },
   {

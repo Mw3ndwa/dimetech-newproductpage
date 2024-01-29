@@ -7,7 +7,7 @@ const CTA = () => {
   return (
     <Box
       bg="brand.main"
-      mt={{ base: "6rem", md: "12rem" }}
+      mt={{ base: "6rem", md: "11rem" }}
       pb="2rem"
       pos="relative"
     >
@@ -46,7 +46,7 @@ const CTA = () => {
         <Heading
           color="brand.white"
           maxW={{ base: "100%", sm: "60%" }}
-          fontSize={{ base: "2rem", sm: "2.5rem" }}
+          fontSize="3xl"
           fontWeight="semibold"
           textAlign={{ base: "center", sm: "start" }}
         >
@@ -54,7 +54,7 @@ const CTA = () => {
           level
         </Heading>
         <CustomButton
-          hoverBg="brand.red"
+          link="/contact"
           text="Contact Us Now"
           w={{ base: "100%", sm: "fit-content" }}
         />

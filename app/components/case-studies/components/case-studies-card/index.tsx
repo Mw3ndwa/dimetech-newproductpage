@@ -14,6 +14,7 @@ import React from "react";
 
 interface Props {
   title: string;
+  slug: string;
   tech: string;
   link: string;
   industry: string;
@@ -24,6 +25,7 @@ interface Props {
 
 const CaseStudiesCard = ({
   title,
+  slug,
   tech,
   link,
   description,
@@ -36,7 +38,7 @@ const CaseStudiesCard = ({
       <Stack spacing={6}>
         <Box w="170px">
           <Image
-            src={`${CMS_ASSETS_URL}${logoId}`}
+            src={logoId}
             objectFit="cover"
             alt="case study image"
           />
@@ -73,7 +75,7 @@ const CaseStudiesCard = ({
             </Link>
           </Stack>
         </Stack>
-        <CustomButton text="Read More" />
+        <CustomButton text="Read More" link={`/${slug}`} />
       </Stack>
       <Stack
         pos="relative"
@@ -95,7 +97,7 @@ const CaseStudiesCard = ({
           h="100%"
           objectFit="contain"
           w="100%"
-          src={`${CMS_ASSETS_URL}${portfolioImage}`}
+          src={portfolioImage}
           alt="case study showcase"
         />
       </Stack>

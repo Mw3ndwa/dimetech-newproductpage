@@ -10,6 +10,7 @@ import {
 } from "@chakra-ui/react";
 import { IoMdCheckmark } from "react-icons/io";
 import CustomButton from "../common/custom-button";
+import { AnimatedCounter } from "../common/animated-counter";
 
 const services = [
   "Social Media Management",
@@ -19,11 +20,11 @@ const services = [
   "Cloud Services",
 ];
 
-const AboutUs = () => {
+const AbitAboutUs = ({ order = 0 }: { order?: number }) => {
   return (
     <Box my={{ base: "4rem", sm: "8rem" }}>
       <SimpleGrid columns={{ base: 1, md: 2 }} spacing={10} marginX={marginX}>
-        <Stack gap={6}>
+        <Stack gap={6} order={order}>
           <Box
             as="h3"
             fontSize="xl"
@@ -31,18 +32,20 @@ const AboutUs = () => {
             textTransform="uppercase"
             color="brand.red"
           >
-            About us
+            Dimetech Group
           </Box>
           <Heading fontSize="2.7rem">
-            We Want to Give You The Best Service
+          Sustainable custom software solutions
           </Heading>
           <Text>
-            We are a Digital marketing Agency that Builds Bespoke softwares
-            which solve simple to complex problems
+          We design and build bespoke tools and systems tailored to the specific 
+needs of businesses, regardless of their size or industry. 
           </Text>
           <Flex align="center" gap={5}>
             <Stack>
-              <Heading fontSize="7rem">10</Heading>
+              <Heading fontSize="7rem">
+                <AnimatedCounter from={0} to={10} /> +
+              </Heading>
               <Text fontWeight="bold" fontSize="xl">
                 Years of Experience
               </Text>
@@ -62,6 +65,7 @@ const AboutUs = () => {
             <CustomButton
               text="Read More About Us"
               w={{ base: "100%", sm: "fit-content" }}
+              link="/about"
             />
           </Box>
         </Stack>
@@ -81,4 +85,4 @@ const AboutUs = () => {
   );
 };
 
-export default AboutUs;
+export default AbitAboutUs;

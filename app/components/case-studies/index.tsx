@@ -2,7 +2,67 @@ import { marginX } from "@/app/utils/constants";
 import { Heading, Stack, Tag } from "@chakra-ui/react";
 import CaseStudiesCard from "./components/case-studies-card";
 
-const caseStudiesData = [
+// Apollo client for data fetching
+import { gql } from "@apollo/client";
+import createApolloClient from "../../lib/apollo-client";
+
+interface CaseStudy {
+  entries: {
+  id: number
+  slug:string
+  technologies: {
+    slug: string;
+    title: string;
+  }[];
+  category: {
+    title: string;
+    slug: string;
+  }[];
+  industry:string
+  liveLink:string
+  richText:string
+  logo: {
+    url: string
+  }[]
+  title: string
+  excerpt: string
+  image: {
+    url: string
+  }[]
+  }[]
+
+}
+
+const query = gql`
+  query portfolioEntries {
+    entries(section: "portfolio", limit: 3) {
+      id
+      title
+      slug
+      ... on portfolio_default_Entry {
+        technologies {
+          slug
+          title
+        }
+        portfolioCategory {
+          title
+          slug
+        }
+        industry
+        liveLink
+        excerpt
+        image {
+          url
+        }
+        logo {
+          url
+        }
+      }
+    }
+  }
+`;
+
+/* export const caseStudiesData = [
   {
     portfolioExcerpt:
       "The Cafric Rehabilitation Center is an organization that provides drug and alcohol addiction treatment services. They wanted to create a website to increase awareness of their services and make it easy for potential clients to learn more about their program and how to get help.",
@@ -65,11 +125,12 @@ const caseStudiesData = [
       id: "106d5905-3593-4300-bb31-535230dc9812",
     },
   },
-];
+]; */
 
-const single = caseStudiesData[0];
+//const single = caseStudiesData[0];
 
-const CaseStudiesSection = () => {
+const CaseStudiesSection = async () => {
+  const { data }: { data:CaseStudy } = await createApolloClient().query({ query });
   return (
     <Stack spacing={14} marginX={marginX} my="6rem">
       <Stack align="center" gap={4}>
@@ -83,15 +144,20 @@ const CaseStudiesSection = () => {
         </Tag>
         <Heading>Solved Challenges</Heading>
       </Stack>
-      <CaseStudiesCard
-        title={single.portfolioTitle}
-        tech={single.tech}
-        link={single.link}
-        description={single.portfolioExcerpt}
-        logoId={single.companyFav.id}
-        industry={single.industry}
-        portfolioImage={single.portfolioImage}
-      />
+      { data.entries.map(  item => (
+         <CaseStudiesCard
+            key={item.id}
+            title={item.title}
+            slug={item.slug}
+            tech={item.technologies[0].title}
+            link={item.liveLink}
+            description={item.excerpt}
+            logoId={item.logo[0].url}
+            industry={item.industry}
+            portfolioImage={item.image[0].url}
+          />
+      )) }
+
     </Stack>
   );
 };

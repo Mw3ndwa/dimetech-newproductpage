@@ -51,7 +51,7 @@ const query = gql`
 `;
 
 const Blog = async () => {
-  const { data }: { data: Post } = await createApolloClient().query({ query });
+  const { data }: { data:Post } = await createApolloClient().query({ query });
   return (
     <>
       <CommonHero title="Tech Blog"></CommonHero>

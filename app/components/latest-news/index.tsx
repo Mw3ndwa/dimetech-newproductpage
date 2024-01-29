@@ -37,7 +37,7 @@ const latestNews = [
 
 const LatestNews = () => {
   return (
-    <Stack gap={10} marginX={marginX} my={{ base: "2rem", sm: "6rem" }}>
+    <Stack gap={10} marginX={marginX} mt={{ base: "2rem", sm: "6rem" }}>
       <Stack align="center" gap={3}>
         <Heading>Latest News</Heading>
         <Text fontSize="lg">Musings from the tech and digital space</Text>

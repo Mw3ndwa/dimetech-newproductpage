@@ -16,7 +16,7 @@ import { marginX } from "@/app/utils/constants";
 
 const ContactForm = () => {
   return (
-    <Stack marginX={marginX} my="8rem" gap={8}>
+    <Stack marginX={marginX} mt="10rem" gap={8}>
       <Stack alignSelf="center">
         <Heading textAlign="center" fontSize="5xl">
           Get In Touch!
@@ -63,12 +63,12 @@ const ContactForm = () => {
             />
           </FormControl>
 
-          <CustomButton text="Send Message" />
+          <CustomButton text="Send Message" link="/contact" />
         </Stack>
         <Box>
           <Image
             height="450px"
-            src="contact-illustration.svg"
+            src="/contact-illustration.svg"
             alt="contact illustration"
           />
         </Box>
