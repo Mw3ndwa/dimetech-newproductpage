@@ -11,27 +11,27 @@ import createApolloClient from "../../../lib/apollo-client";
 
 interface CaseStudy {
   entries: {
-  id: number
-  slug:string
-  technologies: {
-    slug: string;
-    title: string;
-  }[];
-  category: {
-    title: string;
-    slug: string;
-  }[];
-  industry:string
-  liveLink:string
-  richText:string
-  logo: {
-    url: string
-  }[]
-  title: string
-  excerpt: string
-  image: {
-    url: string
-  }[]
+    id: number
+    slug:string
+    technologies: {
+      slug: string;
+      title: string;
+    }[];
+    category: {
+      title: string;
+      slug: string;
+    }[];
+    industry:string
+    liveLink:string
+    richText:string
+    logo: {
+      url: string
+    }[]
+    title: string
+    excerpt: string
+    image: {
+      url: string
+    }[]
   }[]
 
 }

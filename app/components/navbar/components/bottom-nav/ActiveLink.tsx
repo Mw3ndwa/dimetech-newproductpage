@@ -21,7 +21,7 @@ const ActiveLink = ({ label, link }: { label: string; link: string }) => {
     <Text
       fontSize="lg"
       color={isActive() ? "brand.red" : "brand.black"}
-      fontWeight={isActive() ? "600" : "400"}
+      fontWeight={isActive() ? "700" : "600"}
     >
       {label}
     </Text>

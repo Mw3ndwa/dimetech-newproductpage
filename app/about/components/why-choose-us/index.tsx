@@ -1,6 +1,14 @@
 import { marginX } from "@/app/utils/constants";
 import { Box, Heading, Image, SimpleGrid, Stack, Text } from "@chakra-ui/react";
 import React from "react";
+import { IoMdCheckmark } from "react-icons/io";
+
+const whyUs = [
+  "We examine and assess your business to identify what the next phase of your evolution could look like.",
+  "We help make you and your business visible",
+  "We share our knowledge with our customers without overburdening them",
+  "We establish and set tangible goals right from the start with all the relevant stakeholders involved. "
+]
 
 const WhyChooseUs = () => {
   return (
@@ -19,26 +27,30 @@ const WhyChooseUs = () => {
           textTransform="uppercase"
           color="brand.red"
         >
-          Why Choose Us
+          WHAT MAKES US DIFFERENT?
         </Box>
         <Heading fontSize="2.7rem">
-          Right Reasons for Choosing our Digital Marketing Agency
+        We are forming forward-thinking teams in the fields of software and digital campaigns
         </Heading>
         <Text fontSize="lg" fontWeight="semibold">
-          We are 100+ professional software engineers with more than 10 years of
-          experience in delivering superior products Believe because you&apos;ve
-          seen it. Here are real numbers
+        In a world where technology is reshaping how we do business, we’ve been crafting idea-led, 
+strategic solutions for the past decade. It isn’t just software, it’s the practical application of ideas, 
+strategy, execution, and measurement.
         </Text>
         <Stack>
-          {[1, 2, 3].map((item) => (
+          {whyUs.map((item) => (
             <Box
               key={item}
-              fontSize="1.7rem"
+              display="flex"
+              alignItems="center"
+              gap={2}
+              fontSize="1.2rem"
               color="brand.main"
-              as="h3"
+              as="p"
               fontWeight="bold"
             >
-              &gt; User Experience
+              <IoMdCheckmark /> 
+              {item}
             </Box>
           ))}
         </Stack>
