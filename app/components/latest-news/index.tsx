@@ -5,6 +5,7 @@ import {
   Image,
   SimpleGrid,
   Stack,
+  Tag,
   Text,
 } from "@chakra-ui/react";
 
@@ -37,10 +38,17 @@ const latestNews = [
 
 const LatestNews = () => {
   return (
-    <Stack gap={10} marginX={marginX} mt={{ base: "2rem", sm: "6rem" }}>
+    <Stack gap={10} marginX={marginX} mt={{ base: "2rem", sm: "8rem" }}>
       <Stack align="center" gap={3}>
-        <Heading>Latest News</Heading>
-        <Text fontSize="lg">Musings from the tech and digital space</Text>
+        <Tag
+          w="fit-content"
+          bg="brand.secondary"
+          color="brand.white"
+          fontSize="lg"
+        >
+          Latest News
+        </Tag>
+        <Heading>Musings from the tech and digital space</Heading>
       </Stack>
       <SimpleGrid columns={{ base: 1, md: 3 }} spacing={10}>
         {latestNews.map(({ image, title, date, id }) => (

@@ -1,6 +1,14 @@
 import { CMS_ASSETS_URL } from "@/app/config";
 import { marginX } from "@/app/utils/constants";
-import { Box, Heading, Image, SimpleGrid, Stack, Text } from "@chakra-ui/react";
+import {
+  Box,
+  Heading,
+  Image,
+  SimpleGrid,
+  Stack,
+  Tag,
+  Text,
+} from "@chakra-ui/react";
 import React from "react";
 
 const clientLogos = [
@@ -122,8 +130,15 @@ const OurClients = () => {
   return (
     <Stack gap={10} marginX={marginX} my="6rem">
       <Stack align="center" gap={3}>
-        <Heading>Our Clients</Heading>
-        <Text fontSize="lg">They trusted us and We delivered</Text>
+        <Tag
+          w="fit-content"
+          bg="brand.secondary"
+          color="brand.white"
+          fontSize="lg"
+        >
+          Our Clients
+        </Tag>
+        <Heading>They trusted us and We delivered</Heading>
       </Stack>
       <SimpleGrid columns={{ base: 4, sm: 6, md: 8 }} spacing={4}>
         {clientLogos.map(({ id, Logo: { id: logoId } }) => (

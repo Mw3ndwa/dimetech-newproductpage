@@ -1,5 +1,13 @@
 import { marginX } from "@/app/utils/constants";
-import { Box, Heading, Image, SimpleGrid, Stack, Text } from "@chakra-ui/react";
+import {
+  Box,
+  Heading,
+  Image,
+  SimpleGrid,
+  Stack,
+  Tag,
+  Text,
+} from "@chakra-ui/react";
 import CustomButton from "../common/custom-button";
 
 export const servicesData = [
@@ -20,9 +28,17 @@ export const servicesData = [
 const OurServices = () => {
   return (
     <Stack marginX={marginX} gap={14} my={{ base: "4rem", sm: "8rem" }}>
-      <Stack align="center">
-        <Heading>Our Services</Heading>
-        <Text>We are good at what we love!</Text>
+      <Stack align="center" gap={3}>
+        <Tag
+          w="fit-content"
+          bg="brand.secondary"
+          color="brand.white"
+          fontSize="lg"
+        >
+          Our Services
+        </Tag>
+
+        <Heading>We are good at what we do!</Heading>
       </Stack>
 
       <SimpleGrid columns={{ base: 1, md: 3 }} spacing={8} alignItems="center">

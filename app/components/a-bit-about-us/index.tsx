@@ -6,6 +6,7 @@ import {
   Image,
   SimpleGrid,
   Stack,
+  Tag,
   Text,
 } from "@chakra-ui/react";
 import { IoMdCheckmark } from "react-icons/io";
@@ -22,24 +23,26 @@ const services = [
 
 const AbitAboutUs = ({ order = 0 }: { order?: number }) => {
   return (
-    <Box my={{ base: "4rem", sm: "8rem" }}>
-      <SimpleGrid columns={{ base: 1, md: 2 }} spacing={10} marginX={marginX}>
+    <Box my={{ base: "4rem", sm: "10rem" }} marginX={marginX}>
+      <Stack align="center" mb="2rem">
+        <Tag
+          w="fit-content"
+          bg="brand.secondary"
+          color="brand.white"
+          fontSize="lg"
+        >
+          About Us
+        </Tag>
+        <Heading>About Dimetech group</Heading>
+      </Stack>
+      <SimpleGrid columns={{ base: 1, md: 2 }} spacing={10}>
         <Stack gap={6} order={order}>
-          <Box
-            as="h3"
-            fontSize="xl"
-            fontWeight="bold"
-            textTransform="uppercase"
-            color="brand.red"
-          >
-            Dimetech Group
-          </Box>
-          <Heading fontSize="2.7rem">
-          Sustainable custom software solutions
+          <Heading fontSize="2.3rem" color="brand.red">
+            Sustainable custom software solutions
           </Heading>
-          <Text>
-          We design and build bespoke tools and systems tailored to the specific 
-needs of businesses, regardless of their size or industry. 
+          <Text fontSize="lg">
+            We design and build bespoke tools and systems tailored to the
+            specific needs of businesses, regardless of their size or industry.
           </Text>
           <Flex align="center" gap={5}>
             <Stack>
