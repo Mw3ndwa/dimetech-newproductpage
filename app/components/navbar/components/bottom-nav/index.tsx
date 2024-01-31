@@ -12,7 +12,7 @@ const BottomNav = () => {
         <Image h={{ base: "4rem", sm: "6rem" }} src="/logo.png" alt="logo" />
       </Link>
 
-      <Flex gap={3} display={{ base: "none", lg: "flex" }}>
+      <Flex gap={8} display={{ base: "none", lg: "flex" }}>
         {navItems.map(({ label, link }, index) => (
           <Link href={link} key={index}>
             <ActiveLink label={label} link={link} />

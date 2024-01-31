@@ -32,14 +32,14 @@ const AbitAboutUs = ({ order = 0 }: { order?: number }) => {
             textTransform="uppercase"
             color="brand.red"
           >
-            About us
+            Dimetech Group
           </Box>
           <Heading fontSize="2.7rem">
-            We Want to Give You The Best Service
+          Sustainable custom software solutions
           </Heading>
           <Text>
-            We are a Digital marketing Agency that Builds Bespoke softwares
-            which solve simple to complex problems
+          We design and build bespoke tools and systems tailored to the specific 
+needs of businesses, regardless of their size or industry. 
           </Text>
           <Flex align="center" gap={5}>
             <Stack>

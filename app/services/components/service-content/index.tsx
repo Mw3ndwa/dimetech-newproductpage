@@ -6,13 +6,48 @@ import {
   GridItem,
   Heading,
   Image,
+  Link,
   SimpleGrid,
   Stack,
   Text,
 } from "@chakra-ui/react";
 import React from "react";
 
-const ServiceContent = () => {
+// Apollo client for data fetching
+import { gql } from "@apollo/client";
+import createApolloClient from "../../../lib/apollo-client";
+
+interface Service {
+  entries: {
+  id: number
+  slug:string
+  title: string
+  excerpt: string
+  image: {
+    url: string
+  }[]
+  }[]
+
+}
+
+const query = gql`
+  query servicesEntries {
+    entries(section: "services", level: 1) {
+      id
+      title
+      slug
+      ... on services_default_Entry {        
+        excerpt
+        image {
+          url
+        }
+      }
+    }
+  }
+`;
+
+const ServiceContent = async () => {
+  const { data }: { data:Service } = await createApolloClient().query({ query });
   return (
     <Grid
       gridTemplateColumns={{ base: "repeat(1fr)", md: "repeat(5,1fr)" }}
@@ -37,11 +72,11 @@ const ServiceContent = () => {
       </GridItem>
       <GridItem colSpan={{ base: 1, md: 3 }}>
         <SimpleGrid columns={{ base: 1, lg: 2 }} spacing={10}>
-          {servicesData.map((service, i) => (
+          {data.entries.map((service) => (
             <Stack
               cursor="pointer"
               bg="brand.white"
-              key={i}
+              key={service.id}
               boxShadow="2xl"
               p={4}
               gap={4}
@@ -53,23 +88,24 @@ const ServiceContent = () => {
                 },
               }}
             >
-              <Box>
-                <Image
-                  className="service-image"
-                  objectFit="cover"
-                  transition="all 0.2s ease-in-out"
-                  boxSize="150px"
-                  src={service.image}
-                  alt={service.title}
-                />
-              </Box>
-              <Heading as="h4" fontSize="2xl">
-                {service.title}
-              </Heading>
-              <Text>
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-                Adipisci, voluptate.
-              </Text>
+              <Link href={`/services/${service.slug}`} target="_blank">
+                <Box>
+                  <Image
+                    className="service-image"
+                    objectFit="cover"
+                    transition="all 0.2s ease-in-out"
+                    boxSize="150px"
+                    src={service.image[0].url}
+                    alt={service.title}
+                  />
+                </Box>
+                <Heading as="h4" fontSize="2xl">
+                  {service.title}
+                </Heading>
+                <Text>
+                  {service.excerpt}
+                </Text>
+                </Link>
             </Stack>
           ))}
         </SimpleGrid>

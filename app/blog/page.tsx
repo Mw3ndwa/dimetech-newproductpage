@@ -1,6 +1,3 @@
-// steves's blog page goes in here
-
-export default BlogPage;
 import React from "react";
 import CommonHero from "../components/common/common-hero";
 import { marginX } from "@/app/utils/constants";

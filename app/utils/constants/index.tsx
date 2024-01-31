@@ -42,5 +42,7 @@ export const blogSampleFromCMS = {
     homeId: 1,
     author_name: "smwinde",
     author_pic: "d29744f3-dd42-419b-ace8-570d89ff47e1",
+    category: "sales",
+    tags: "sales, training",
   },
 };

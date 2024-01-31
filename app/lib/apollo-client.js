@@ -6,7 +6,9 @@ import { ApolloClient, InMemoryCache } from "@apollo/client";
 const createApolloClient = () => {
   return new ApolloClient({
     uri: "https://site.dimetechgroup.com/api",
-    cache: new InMemoryCache(),
+    cache: new InMemoryCache({
+      dataIdFromObject: () => null,
+    }),
   });
 };
 
