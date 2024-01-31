@@ -14,7 +14,7 @@
 /out/
 .env
 .yarn
-
+playground.html
 # production
 /build
 
