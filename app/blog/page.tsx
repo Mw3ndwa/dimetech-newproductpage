@@ -1,3 +1,6 @@
+// steves's blog page goes in here
+
+export default BlogPage;
 import React from "react";
 import CommonHero from "../components/common/common-hero";
 import { marginX } from "@/app/utils/constants";
@@ -16,7 +19,7 @@ import {
   SimpleGrid,
 } from "@chakra-ui/react";
 
-import Link from 'next/link'
+import Link from "next/link";
 
 // Apollo client for data fetching
 import { gql } from "@apollo/client";
@@ -24,15 +27,14 @@ import createApolloClient from "../lib/apollo-client";
 
 interface Post {
   entries: {
-  id: number
-  slug:string
-  title: string
-  excerpt: string
-  image: {
-    url: string
-  }[]
-  }[]
-
+    id: number;
+    slug: string;
+    title: string;
+    excerpt: string;
+    image: {
+      url: string;
+    }[];
+  }[];
 }
 
 const query = gql`
@@ -44,7 +46,7 @@ const query = gql`
       ... on blog_default_Entry {
         excerpt
         image {
-          url @transform (width: 450, height: 350, immediately: true)
+          url @transform(width: 450, height: 350, immediately: true)
         }
       }
     }
@@ -52,7 +54,7 @@ const query = gql`
 `;
 
 const Blog = async () => {
-  const { data }: { data:Post } = await createApolloClient().query({ query });
+  const { data }: { data: Post } = await createApolloClient().query({ query });
   return (
     <>
       <CommonHero title="Tech Blog"></CommonHero>
@@ -91,35 +93,31 @@ const Blog = async () => {
         </Card>
 
         <SimpleGrid columns={{ base: 1, md: 3 }} spacing={10} my={10}>
-
-          { data.entries.map(  item => (
-
-          <Card key={item.id} maxW="sm">
-            <CardBody>
-              <Image
-                src={item.image[0].url}
-                alt="Green double couch with wooden legs"
-                borderRadius="lg"
-              />
-              <Stack mt="6" spacing="3">
-              <Link href={`/blog/${item.slug}`}><Heading size="md">{item.title}</Heading></Link>
-                <Text>
-                  { item.excerpt }
-                </Text>               
-              </Stack>
-            </CardBody>
-            <Divider />
-            <CardFooter>
-              <ButtonGroup spacing="2">
-                <Button variant="solid" colorScheme="blue">
-                  Continue reading
-                </Button>
-              
-              </ButtonGroup>
-            </CardFooter>
-          </Card>
-          ) ) }
-
+          {data.entries.map((item) => (
+            <Card key={item.id} maxW="sm">
+              <CardBody>
+                <Image
+                  src={item.image[0].url}
+                  alt="Green double couch with wooden legs"
+                  borderRadius="lg"
+                />
+                <Stack mt="6" spacing="3">
+                  <Link href={`/blog/${item.slug}`}>
+                    <Heading size="md">{item.title}</Heading>
+                  </Link>
+                  <Text>{item.excerpt}</Text>
+                </Stack>
+              </CardBody>
+              <Divider />
+              <CardFooter>
+                <ButtonGroup spacing="2">
+                  <Button variant="solid" colorScheme="blue">
+                    Continue reading
+                  </Button>
+                </ButtonGroup>
+              </CardFooter>
+            </Card>
+          ))}
         </SimpleGrid>
       </Box>
     </>
