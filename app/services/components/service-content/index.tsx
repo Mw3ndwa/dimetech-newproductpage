@@ -6,48 +6,13 @@ import {
   GridItem,
   Heading,
   Image,
-  Link,
   SimpleGrid,
   Stack,
   Text,
 } from "@chakra-ui/react";
-import React from "react";
-
-// Apollo client for data fetching
-import { gql } from "@apollo/client";
-import createApolloClient from "../../../lib/apollo-client";
-
-interface Service {
-  entries: {
-  id: number
-  slug:string
-  title: string
-  excerpt: string
-  image: {
-    url: string
-  }[]
-  }[]
-
-}
-
-const query = gql`
-  query servicesEntries {
-    entries(section: "services", level: 1) {
-      id
-      title
-      slug
-      ... on services_default_Entry {        
-        excerpt
-        image {
-          url
-        }
-      }
-    }
-  }
-`;
+import Link from "next/link";
 
 const ServiceContent = async () => {
-  const { data }: { data:Service } = await createApolloClient().query({ query });
   return (
     <Grid
       gridTemplateColumns={{ base: "repeat(1fr)", md: "repeat(5,1fr)" }}
@@ -72,14 +37,13 @@ const ServiceContent = async () => {
       </GridItem>
       <GridItem colSpan={{ base: 1, md: 3 }}>
         <SimpleGrid columns={{ base: 1, lg: 2 }} spacing={10}>
-          {data.entries.map((service) => (
+          {servicesData.map((service, i) => (
             <Stack
               cursor="pointer"
               bg="brand.white"
-              key={service.id}
+              key={i}
               boxShadow="2xl"
               p={4}
-              gap={4}
               transition="all 0.2s ease-in-out"
               _hover={{
                 transform: "translateY(-10px)",
@@ -88,24 +52,28 @@ const ServiceContent = async () => {
                 },
               }}
             >
-              <Link href={`/services/${service.slug}`} target="_blank">
-                <Box>
-                  <Image
-                    className="service-image"
-                    objectFit="cover"
-                    transition="all 0.2s ease-in-out"
-                    boxSize="150px"
-                    src={service.image[0].url}
-                    alt={service.title}
-                  />
-                </Box>
-                <Heading as="h4" fontSize="2xl">
-                  {service.title}
-                </Heading>
-                <Text>
-                  {service.excerpt}
-                </Text>
-                </Link>
+              <Link href={`/services/1`} target="_blank">
+                <Stack>
+                  <Box>
+                    <Image
+                      className="service-image"
+                      objectFit="cover"
+                      transition="all 0.2s ease-in-out"
+                      boxSize="150px"
+                      src={service.image}
+                      alt={service.title}
+                    />
+                  </Box>
+                  <Heading as="h4" fontSize="2xl">
+                    {service.title}
+                  </Heading>
+                  <Text>
+                    Our tailored solutions are reshaping the way local
+                    organizations operate and succeed in this dynamic
+                    environment.
+                  </Text>
+                </Stack>
+              </Link>
             </Stack>
           ))}
         </SimpleGrid>

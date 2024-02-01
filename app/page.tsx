@@ -10,7 +10,6 @@ import OurStats from "./components/stats";
 
 const CaseStudiesSection = dynamic(() => import("./components/case-studies"), {
   ssr: false,
-
 });
 
 export default function Home() {
@@ -18,8 +17,10 @@ export default function Home() {
     <>
       <HeroSection />
       <OurServices />
+
       <ABitAboutUs />
       <OurStats />
+
       <CaseStudiesSection />
       <OurClients />
       <OurTeam />

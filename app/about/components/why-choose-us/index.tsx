@@ -1,14 +1,23 @@
 import { marginX } from "@/app/utils/constants";
-import { Box, Heading, Image, SimpleGrid, Stack, Text } from "@chakra-ui/react";
-import React from "react";
-import { IoMdCheckmark } from "react-icons/io";
+import CheckIcon from "@/app/utils/icons/CheckIcon";
+
+import {
+  Box,
+  Heading,
+  Image,
+  List,
+  ListItem,
+  SimpleGrid,
+  Stack,
+  Text,
+} from "@chakra-ui/react";
 
 const whyUs = [
   "We examine and assess your business to identify what the next phase of your evolution could look like.",
   "We help make you and your business visible",
   "We share our knowledge with our customers without overburdening them",
-  "We establish and set tangible goals right from the start with all the relevant stakeholders involved. "
-]
+  "We establish and set tangible goals right from the start with all the relevant stakeholders involved. ",
+];
 
 const WhyChooseUs = () => {
   return (
@@ -29,30 +38,26 @@ const WhyChooseUs = () => {
         >
           WHAT MAKES US DIFFERENT?
         </Box>
-        <Heading fontSize="2.7rem">
-        We are forming forward-thinking teams in the fields of software and digital campaigns
+        <Heading fontSize="1.8rem">
+          We are moving forward thinking in terms of software and digital
+          campaigns
         </Heading>
         <Text fontSize="lg" fontWeight="semibold">
-        In a world where technology is reshaping how we do business, we’ve been crafting idea-led, 
-strategic solutions for the past decade. It isn’t just software, it’s the practical application of ideas, 
-strategy, execution, and measurement.
+          In a world where technology is reshaping how we do business, we’ve
+          been crafting idea-led, strategic solutions for the past decade. It
+          isn’t just software, it’s the practical application of ideas,
+          strategy, execution, and measurement.
         </Text>
         <Stack>
-          {whyUs.map((item) => (
-            <Box
-              key={item}
-              display="flex"
-              alignItems="center"
-              gap={2}
-              fontSize="1.2rem"
-              color="brand.main"
-              as="p"
-              fontWeight="bold"
-            >
-              <IoMdCheckmark /> 
-              {item}
-            </Box>
-          ))}
+          <List spacing={5}>
+            {" "}
+            {whyUs.map((item) => (
+              <ListItem key={item} display="flex" alignItems="center" gap={2}>
+                <CheckIcon boxSize={6} />
+                {item}
+              </ListItem>
+            ))}
+          </List>
         </Stack>
       </Stack>
       <Stack>

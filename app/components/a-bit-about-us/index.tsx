@@ -1,4 +1,5 @@
 import { marginX } from "@/app/utils/constants";
+import CheckIcon from "@/app/utils/icons/CheckIcon";
 import {
   Box,
   Flex,
@@ -6,12 +7,11 @@ import {
   Image,
   SimpleGrid,
   Stack,
-  Tag,
   Text,
 } from "@chakra-ui/react";
-import { IoMdCheckmark } from "react-icons/io";
-import CustomButton from "../common/custom-button";
 import { AnimatedCounter } from "../common/animated-counter";
+import CustomButton from "../common/custom-button";
+import HeaderTag from "../common/header-tag";
 
 const services = [
   "Social Media Management",
@@ -24,20 +24,15 @@ const services = [
 const AbitAboutUs = ({ order = 0 }: { order?: number }) => {
   return (
     <Box my={{ base: "4rem", sm: "10rem" }} marginX={marginX}>
-      <Stack align="center" mb="2rem">
-        <Tag
-          w="fit-content"
-          bg="brand.secondary"
-          color="brand.white"
-          fontSize="lg"
-        >
-          About Us
-        </Tag>
-        <Heading>About Dimetech group</Heading>
-      </Stack>
+      <HeaderTag tag="About Us" heading="About Dimetech group" />
+
       <SimpleGrid columns={{ base: 1, md: 2 }} spacing={10}>
         <Stack gap={6} order={order}>
-          <Heading fontSize="2.3rem" color="brand.red">
+          <Heading
+            fontSize={{ base: "1.7rem", sm: "2rem", md: "2.3rem" }}
+            color="brand.red"
+            textAlign={{ base: "center", sm: "left" }}
+          >
             Sustainable custom software solutions
           </Heading>
           <Text fontSize="lg">
@@ -46,7 +41,7 @@ const AbitAboutUs = ({ order = 0 }: { order?: number }) => {
           </Text>
           <Flex align="center" gap={5}>
             <Stack>
-              <Heading fontSize="7rem">
+              <Heading fontSize={{ base: "4rem", md: "7rem" }}>
                 <AnimatedCounter from={0} to={10} /> +
               </Heading>
               <Text fontWeight="bold" fontSize="xl">
@@ -56,7 +51,8 @@ const AbitAboutUs = ({ order = 0 }: { order?: number }) => {
             <Stack>
               {services.map((service, i) => (
                 <Flex key={i} align="center" gap={2}>
-                  <IoMdCheckmark />
+                  <CheckIcon boxSize={5} />
+
                   <Text fontSize="lg" fontWeight="semibold">
                     {service}
                   </Text>

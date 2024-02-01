@@ -5,25 +5,19 @@ import XIcon from "@/app/utils/icons/XIcon";
 import { Box, Image, Stack, Text } from "@chakra-ui/react";
 import { motion, useAnimation } from "framer-motion";
 import Link from "next/link";
-import { Member } from "../..";
 
-interface Team{
-  id: number
-  slug:string
-  title:string
-  role:string
-  mugshot: {
-    url: string
-  }[]
-  bio: string
-  x: string
-  facebook: string
-  instagram: string
-  linkedin: string
+interface Props {
+  member: {
+    name: string;
+    dp: string;
+    pos: string;
+    x: string;
+    instagram: string;
+    linkedin: string;
+  };
 }
 
-const TeamCard = ({member}:{member:Team}) => {
-
+const TeamCard = ({ member }: Props) => {
   const iconsData = [
     {
       icon: InstagramIcon,
@@ -101,7 +95,8 @@ const TeamCard = ({member}:{member:Team}) => {
       <Box h="300px" overflow="hidden" bg="blue">
         <Image
           transition="all .3s ease-in-out"
-          src={member.mugshot[0].url}
+          src={member.dp}
+          w="100%"
           h="100%"
           objectFit="cover"
           alt="team"
@@ -109,9 +104,9 @@ const TeamCard = ({member}:{member:Team}) => {
       </Box>
       <Stack align="center" pb="1.8rem">
         <Box as="h4" fontWeight="bold" fontSize="2xl">
-          {member.title}
+          {member.name}
         </Box>
-        <Text>{member.role}</Text>
+        <Text>{member.pos}</Text>
       </Stack>
     </Stack>
   );

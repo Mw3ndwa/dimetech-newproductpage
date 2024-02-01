@@ -1,53 +1,52 @@
-.casestudy-swiper{
-  --mainColor: #09114A;
+.casestudy-swiper {
+  --mainColor: #09114a;
   --optionalColor: #6f76a8;
-  --white-color: #fff;
+  --whiteColor: #fff;
 
   --transition: 0.5s;
 
+  .swiper-button-prev,
+  .swiper-button-next {
+    top: auto;
+    bottom: 0;
+    width: auto;
+    color: #aa1e22 !important;
+    &:hover {
+      &::after {
+        background-color: var(--mainColor) !important;
+        color: var(--whiteColor) !important;
+      }
+    }
+  }
+  .swiper-button-prev {
+    right: 60px;
+    left: auto;
 
-    .swiper-button-prev,
-    .swiper-button-next {
-      top: auto;
-      bottom: 0;
-      width: auto;
-  
-      &:hover {
-        &::after {
-          background-color: var(--mainColor) !important;
-          color: var(--whiteColor) !important;
-        }
-      }
+    &::after {
+      background-color: #f5f5f5;
+      color: var(--blackColor);
+      transition: var(--transition);
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      line-height: 40px;
+      text-align: center;
+      display: inline-block;
+      border-radius: 5px;
     }
-    .swiper-button-prev {
-      right: 60px;
-      left: auto;
-  
-      &::after {
-        background-color: #f5f5f5;
-        color: var(--blackColor);
-        transition: var(--transition);
-        width: 40px;
-        height: 40px;
-        font-size: 20px;
-        line-height: 40px;
-        text-align: center;
-        display: inline-block;
-        border-radius: 5px;
-      }
+  }
+  .swiper-button-next {
+    &::after {
+      background-color: #f5f5f5;
+      color: var(--blackColor);
+      transition: var(--transition);
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      line-height: 40px;
+      text-align: center;
+      display: inline-block;
+      border-radius: 5px;
     }
-    .swiper-button-next {
-      &::after {
-        background-color: #f5f5f5;
-        color: var(--blackColor);
-        transition: var(--transition);
-        width: 40px;
-        height: 40px;
-        font-size: 20px;
-        line-height: 40px;
-        text-align: center;
-        display: inline-block;
-        border-radius: 5px;
-      }
-    }
+  }
 }

@@ -37,11 +37,7 @@ const CaseStudiesCard = ({
     <SimpleGrid columns={{ base: 1, sm: 2 }} spacing={10}>
       <Stack spacing={6}>
         <Box w="170px">
-          <Image
-            src={logoId}
-            objectFit="cover"
-            alt="case study image"
-          />
+          <Image src={logoId} objectFit="cover" alt="case study image" />
         </Box>
         <Heading>{title}</Heading>
         <Text>{description.substring(0, 200)}...</Text>
@@ -86,20 +82,22 @@ const CaseStudiesCard = ({
           left: 0,
           w: "100%",
           h: "100%",
-          zIndex: -1,
+          zIndex: 1,
           bgImage: "url('/bg-blob.png')",
           bgRepeat: "no-repeat",
           bgSize: "cover",
           opacity: 0.8,
         }}
       >
-        <Image
-          h="100%"
-          objectFit="contain"
-          w="100%"
-          src={portfolioImage}
-          alt="case study showcase"
-        />
+        <Box zIndex={2}>
+          <Image
+            h="100%"
+            objectFit="contain"
+            w="100%"
+            src={portfolioImage}
+            alt="case study showcase"
+          />
+        </Box>
       </Stack>
     </SimpleGrid>
   );
