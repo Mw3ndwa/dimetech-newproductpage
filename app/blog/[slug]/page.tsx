@@ -56,14 +56,14 @@ interface Props {
 const BlogDetail = async ({ params }: Props) => {
   const query = gql`
     query blogEntries {
-      entry(slug: "${params.slug}") {
+      entry(slug: "digital-marketing-frequently-asked-questions-answered") {
         id
         title
         postDate
         ... on blog_default_Entry {
           excerpt
           richText
-            tags {
+          tags {
             slug
             title
           }
@@ -91,7 +91,7 @@ const BlogDetail = async ({ params }: Props) => {
 
   return (
     <Box>
-      <CommonHero title={title} />
+      <CommonHero title="Blog Detail" />
       <Box marginX={marginX}>
         <Grid
           templateColumns={{ base: "1fr", md: "60% auto", lg: "60% auto" }}

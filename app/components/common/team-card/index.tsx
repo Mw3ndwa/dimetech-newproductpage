@@ -106,7 +106,9 @@ const TeamCard = ({ member }: Props) => {
         <Box as="h4" fontWeight="bold" fontSize="2xl">
           {member.name}
         </Box>
-        <Text>{member.pos}</Text>
+        <Text fontSize="lg" color="brand.red" fontWeight="semibold">
+          {member.pos}
+        </Text>
       </Stack>
     </Stack>
   );

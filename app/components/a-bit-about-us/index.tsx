@@ -2,6 +2,7 @@ import { marginX } from "@/app/utils/constants";
 import CheckIcon from "@/app/utils/icons/CheckIcon";
 import {
   Box,
+  ChakraProps,
   Flex,
   Heading,
   Image,
@@ -21,9 +22,17 @@ const services = [
   "Cloud Services",
 ];
 
-const AbitAboutUs = ({ order = 0 }: { order?: number }) => {
+interface Props {
+  order?: number;
+  marginY?: ChakraProps["my"];
+}
+
+const AbitAboutUs = ({
+  order = 0,
+  marginY = { base: "4rem", sm: "10rem" },
+}: Props) => {
   return (
-    <Box my={{ base: "4rem", sm: "10rem" }} marginX={marginX}>
+    <Box my={marginY} marginX={marginX}>
       <HeaderTag tag="About Us" heading="About Dimetech group" />
 
       <SimpleGrid columns={{ base: 1, md: 2 }} spacing={10}>

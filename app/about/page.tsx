@@ -7,7 +7,7 @@ const page = () => {
   return (
     <>
       <CommonHero title="About Us" />
-      <AbitAboutUs order={1} />
+      <AbitAboutUs order={1} marginY={{ base: "3rem", sm: "5rem" }} />
       <WhyChooseUs />
       <LatestNews />
     </>

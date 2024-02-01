@@ -1,5 +1,32 @@
 export const marginX = { base: "2.5%", sm: "5%", md: "9%" };
 
+export const latestNews = [
+  {
+    id: 1,
+    title: "Digital marketing frequently asked questions, Answered!",
+    date: "2022-06-06",
+    excerpt:
+      "Digital marketing is the use of the internet and other digital devices to reach consumers and promote products and services. A digital marketing strategy is a plan that outlines how your business will achieve its marketing goals via online channels like search and social media.",
+    image: "/faq.svg",
+  },
+  {
+    id: 2,
+    title: "Use these tips for better website speeds",
+    date: "2021-10-06",
+    excerpt:
+      "A slow website is bad for business. Research shows that 40% of people abandon a website that takes more than 3 seconds to load. This means that if your website is slow, you’re losing potential customers and revenue. ",
+    image: "/speed.svg",
+  },
+  {
+    id: 3,
+    title: "Frequently Asked Web Design Questions",
+    date: "2022-07-06",
+    excerpt:
+      "If you're looking to build a new website, you probably have a lot of questions. We’ve compiled a list of the most frequently asked web design questions and answered them for you. ",
+    image: "/design-thinking.webp",
+  },
+];
+
 export const navItems = [
   {
     label: "Home",
@@ -141,6 +168,14 @@ export const teamData = [
     name: "Gibson Shikuku",
     dp: "/team/gibson.avif",
     pos: "Video Editor",
+    x: "https://x.com",
+    instagram: "https://www.instagram.com/",
+    linkedin: "https://www.linkedin.com/",
+  },
+  {
+    name: "Boniface Maina",
+    dp: "/team/boni.avif",
+    pos: "Developer",
     x: "https://x.com",
     instagram: "https://www.instagram.com/",
     linkedin: "https://www.linkedin.com/",

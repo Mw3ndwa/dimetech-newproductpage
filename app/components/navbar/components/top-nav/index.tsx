@@ -1,30 +1,33 @@
-"use client";
-
-import React from "react";
-import { Box, Flex, Icon, Stack } from "@chakra-ui/react";
-import { FaPhoneAlt } from "react-icons/fa";
-import { MdOutlineMailOutline } from "react-icons/md";
 import { marginX } from "@/app/utils/constants";
-import { TiSocialFacebook } from "react-icons/ti";
-import { LiaLinkedinIn } from "react-icons/lia";
-import { FaInstagram } from "react-icons/fa";
+import EmailIcon from "@/app/utils/icons/EmailIcon";
+import FacebookIcon from "@/app/utils/icons/FbIcon";
+import InstagramIcon from "@/app/utils/icons/InstagramIcon";
+import LinkendInIcon from "@/app/utils/icons/LinkedinIcon";
+import PhoneIcon from "@/app/utils/icons/PhoneIcon";
+import XIcon from "@/app/utils/icons/XIcon";
+import { Box, Flex } from "@chakra-ui/react";
 import Link from "next/link";
 
 const socialIcons = [
   {
-    icon: TiSocialFacebook,
+    icon: FacebookIcon,
     label: "Facebook",
     link: "https://www.facebook.com/dimetechgroup",
   },
   {
-    icon: LiaLinkedinIn,
+    icon: LinkendInIcon,
     label: "Linkedin",
     link: "https://www.linkedin.com/company/dimetechgroup",
   },
   {
-    icon: FaInstagram,
+    icon: InstagramIcon,
     label: "Instagram",
     link: "https://www.instagram.com/dimetechgroup",
+  },
+  {
+    icon: XIcon,
+    label: "x",
+    link: "https://twitter.com/dimetechgroup",
   },
 ];
 
@@ -34,25 +37,37 @@ const TopNav = () => {
       <Flex justify="space-between" py=".8rem" align="center" marginX={marginX}>
         <Flex gap={2} flexDir={{ base: "column", sm: "row" }}>
           <Flex align="center" gap={1} cursor="pointer">
-            <Icon as={FaPhoneAlt} boxSize={5} />
-            <Box as="span">+254202008807</Box>
+            <PhoneIcon boxSize={5} />
+            <Box
+              as="span"
+              _hover={{
+                textDecoration: "underline",
+              }}
+            >
+              +254202008807
+            </Box>
           </Flex>
           <Flex align="center" gap={1} cursor="pointer">
-            <Icon as={MdOutlineMailOutline} boxSize={5} />
-            <Box as="span">contact@dimetechgroup.com</Box>
+            <EmailIcon boxSize={5} />
+            <Box
+              as="span"
+              _hover={{
+                textDecoration: "underline",
+              }}
+            >
+              contact@dimetechgroup.com
+            </Box>
           </Flex>
         </Flex>
         <Flex gap={2} align="center" display={{ base: "none", md: "flex" }}>
-          {socialIcons.map(({ icon, link }, index) => (
-            <Link href={link} key={index}>
-              <Icon
+          {socialIcons.map((item, index) => (
+            <Link href={item.link} key={index}>
+              <item.icon
                 cursor="pointer"
-                bg="brand.white"
+                color="brand.white"
                 borderRadius="full"
-                as={icon}
                 p=".2rem"
                 boxSize={6}
-                color="brand.main"
                 _hover={{
                   bg: "brand.mainGradient",
                   color: "brand.white",

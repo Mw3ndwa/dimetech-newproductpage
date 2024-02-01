@@ -81,6 +81,7 @@ const ContactPage = () => {
                 borderRadius="full"
                 transition="all .3s ease-in-out"
                 className="c-dot"
+                color="brand.red"
               >
                 <item.icon boxSize="2.5rem" />
               </Stack>

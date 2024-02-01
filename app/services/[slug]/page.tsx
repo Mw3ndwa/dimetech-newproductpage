@@ -1,7 +1,8 @@
+import CommonHero from "@/app/components/common/common-hero";
 import React from "react";
 
 const ServiceDetail = () => {
-  return <div>ServiceDetail</div>;
+  return <CommonHero title="Service Detail" />;
 };
 
 export default ServiceDetail;

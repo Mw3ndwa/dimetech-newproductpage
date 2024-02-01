@@ -8,7 +8,7 @@ const TeamPage = async () => {
   return (
     <>
       <CommonHero title="Our Team" />
-      <Stack marginX={marginX} my="4rem">
+      <Stack marginX={marginX} my={{ base: "2rem", sm: "4rem" }}>
         <Stack align="center" gap={3}>
           <Tag
             w="fit-content"

@@ -52,7 +52,7 @@ const ServiceContent = async () => {
                 },
               }}
             >
-              <Link href={`/services/1`} target="_blank">
+              <Link href={`/services/1`}>
                 <Stack>
                   <Box>
                     <Image
