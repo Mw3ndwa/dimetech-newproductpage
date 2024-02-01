@@ -1,6 +1,7 @@
 import { latestNews, marginX } from "@/app/utils/constants";
 import { Heading, SimpleGrid, Stack, Tag } from "@chakra-ui/react";
 import BlogCard from "../common/blog-card";
+import CustomButton from "../common/custom-button";
 
 const LatestNews = () => {
   return (
@@ -27,6 +28,9 @@ const LatestNews = () => {
           />
         ))}
       </SimpleGrid>
+      <Stack align="center" my="1.4rem">
+        <CustomButton text="View All Blogs" w="fit-content" link="/blogs" />
+      </Stack>
     </Stack>
   );
 };

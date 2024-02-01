@@ -32,7 +32,7 @@ const AbitAboutUs = ({
   marginY = { base: "4rem", sm: "10rem" },
 }: Props) => {
   return (
-    <Box my={marginY} marginX={marginX}>
+    <Stack my={marginY} marginX={marginX} gap={3}>
       <HeaderTag tag="About Us" heading="About Dimetech group" />
 
       <SimpleGrid columns={{ base: 1, md: 2 }} spacing={10}>
@@ -89,7 +89,7 @@ const AbitAboutUs = ({
           />
         </Box>
       </SimpleGrid>
-    </Box>
+    </Stack>
   );
 };
 

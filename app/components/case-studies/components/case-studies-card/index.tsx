@@ -71,7 +71,7 @@ const CaseStudiesCard = ({
             </Link>
           </Stack>
         </Stack>
-        <CustomButton text="Read More" link={`/${slug}`} />
+        <CustomButton text="Read More" link={`/case-studies/kymba`} />
       </Stack>
       <Stack
         pos="relative"
