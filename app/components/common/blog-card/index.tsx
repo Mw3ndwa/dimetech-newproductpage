@@ -1,3 +1,4 @@
+import { CMS_ASSETS_URL } from "@/app/config";
 import { Flex, Heading, Image, Stack, Text } from "@chakra-ui/react";
 import Link from "next/link";
 import React from "react";
@@ -10,14 +11,15 @@ interface Props {
 }
 
 const BlogCard = ({ image, title, date, slug }: Props) => {
+  let formattedDate = new Date(date);
   return (
     <Link href={`/blog/${slug}`}>
-      <Stack>
+      <Stack gap={4}>
         <Image
           borderRadius="lg"
           h="250px"
           objectFit="contain"
-          src={image}
+          src={`${CMS_ASSETS_URL}${image}`}
           alt="latest news image"
         />
         <Stack spacing={4} align="center">
@@ -27,7 +29,7 @@ const BlogCard = ({ image, title, date, slug }: Props) => {
             </Text>
 
             <Text fontSize="lg" fontWeight="semibold">
-              {date}
+              {formattedDate.toLocaleDateString()}
             </Text>
           </Flex>
           <Heading textAlign="center" fontSize="2xl">

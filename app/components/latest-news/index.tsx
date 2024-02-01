@@ -2,8 +2,9 @@ import { latestNews, marginX } from "@/app/utils/constants";
 import { Heading, SimpleGrid, Stack, Tag } from "@chakra-ui/react";
 import BlogCard from "../common/blog-card";
 import CustomButton from "../common/custom-button";
+import { Blog } from "@/app/page";
 
-const LatestNews = () => {
+const LatestNews = ({ blogs }: { blogs: Blog[] }) => {
   return (
     <Stack gap={10} marginX={marginX} mt={{ base: "2rem", sm: "8rem" }}>
       <Stack align="center" gap={3}>
@@ -18,12 +19,12 @@ const LatestNews = () => {
         <Heading>Musings from the tech and digital space</Heading>
       </Stack>
       <SimpleGrid columns={{ base: 1, md: 3 }} spacing={10}>
-        {latestNews.map(({ image, title, date, id }) => (
+        {blogs.map(({ slug, date_created, thumbnail, title }) => (
           <BlogCard
-            key={id}
-            image={image}
+            key={slug}
+            image={thumbnail}
             title={title}
-            date={date}
+            date={date_created}
             slug="digital-marketing-frequently-asked-questions-answered"
           />
         ))}

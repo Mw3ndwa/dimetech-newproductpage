@@ -37,7 +37,11 @@ const CaseStudiesCard = ({
     <SimpleGrid columns={{ base: 1, sm: 2 }} spacing={10}>
       <Stack spacing={6}>
         <Box w="170px">
-          <Image src={logoId} objectFit="cover" alt="case study image" />
+          <Image
+            src={`${CMS_ASSETS_URL}${logoId}`}
+            objectFit="cover"
+            alt="case study image"
+          />
         </Box>
         <Heading>{title}</Heading>
         <Text>{description.substring(0, 200)}...</Text>
@@ -71,7 +75,7 @@ const CaseStudiesCard = ({
             </Link>
           </Stack>
         </Stack>
-        <CustomButton text="Read More" link={`/case-studies/kymba`} />
+        <CustomButton text="Read More" link={`/case-studies/${slug}`} />
       </Stack>
       <Stack
         pos="relative"
@@ -94,7 +98,7 @@ const CaseStudiesCard = ({
             h="100%"
             objectFit="contain"
             w="100%"
-            src={portfolioImage}
+            src={`${CMS_ASSETS_URL}${portfolioImage}`}
             alt="case study showcase"
           />
         </Box>

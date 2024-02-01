@@ -7,25 +7,74 @@ import OurClients from "./components/our-clients";
 import OurServices from "./components/our-services";
 import OurTeam from "./components/our-team";
 import OurStats from "./components/stats";
+import { CMS_URL } from "./config";
 
 const CaseStudiesSection = dynamic(() => import("./components/case-studies"), {
   ssr: false,
 });
 
-export default function Home() {
+export interface Service {
+  slug: string;
+  title: string;
+  display_image_in_cards: string;
+  date_created: string;
+  excerpt: string;
+}
+
+export interface CaseStudy {
+  slug: string;
+  company_name: string;
+  excerpt: string;
+  framework: string;
+  category: string;
+  live_link: string;
+  company_logo: string;
+  showcase_image: string;
+}
+
+export interface Blog {
+  slug: string;
+  date_created: string;
+  thumbnail: string;
+  title: string;
+}
+export interface Client {
+  id: number;
+  logo: string;
+}
+
+interface HomePageData {
+  data: {
+    services: Service[];
+    case_studies: CaseStudy[];
+    blogs: Blog[];
+    clients: Client[];
+  };
+}
+
+export default async function Home() {
+  const { data } = await getHomepageData();
+
   return (
     <>
       <HeroSection />
-      <OurServices />
-
+      <OurServices services={data.services} />
       <ABitAboutUs />
       <OurStats />
-
-      <CaseStudiesSection />
-      <OurClients />
+      <CaseStudiesSection case_studies={data.case_studies} />
+      <OurClients clients={data.clients} />
       <OurTeam />
-      <LatestNews />
+      <LatestNews blogs={data.blogs} />
       <ContactForm />
     </>
   );
+}
+
+async function getHomepageData() {
+  let url = `${CMS_URL}items/homepage/?fields=*,services.*,case_studies.*,blogs.*,clients.*`;
+  const res = await fetch(url, {
+    cache: "no-cache",
+  });
+  const data: HomePageData = await res.json();
+  return data;
 }

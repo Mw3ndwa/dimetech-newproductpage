@@ -1,31 +1,10 @@
 import { marginX } from "@/app/utils/constants";
-import {
-  Box,
-  Heading,
-  Image,
-  SimpleGrid,
-  Stack,
-  Tag,
-  Text,
-} from "@chakra-ui/react";
+import { Box, Heading, Image, SimpleGrid, Stack, Tag } from "@chakra-ui/react";
 import CustomButton from "../common/custom-button";
+import { Service } from "@/app/page";
+import { CMS_ASSETS_URL } from "@/app/config";
 
-export const servicesData = [
-  {
-    title: "Bespoke Software",
-    image: "/services/bespoke.svg",
-  },
-  {
-    title: "Digital Campaigns",
-    image: "/services/campaigns.png",
-  },
-  {
-    title: "Cloud Services",
-    image: "/services/cloud.png",
-  },
-];
-
-const OurServices = () => {
+const OurServices = ({ services }: { services: Service[] }) => {
   return (
     <Stack marginX={marginX} gap={14} my={{ base: "4rem", sm: "8rem" }}>
       <Stack align="center" gap={3}>
@@ -42,7 +21,7 @@ const OurServices = () => {
       </Stack>
 
       <SimpleGrid columns={{ base: 1, md: 3 }} spacing={8} alignItems="center">
-        {servicesData.map((service, i) => (
+        {services.map((service, i) => (
           <Stack
             key={i}
             align="center"
@@ -72,8 +51,8 @@ const OurServices = () => {
                 className="service-image"
                 transition="all 0.2s ease"
                 objectFit="cover"
-                boxSize="150px"
-                src={service.image}
+                boxSize="180px"
+                src={`${CMS_ASSETS_URL}${service.display_image_in_cards}`}
                 alt={service.title}
               />
             </Box>
