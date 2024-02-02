@@ -57,6 +57,7 @@ const TeamCard = ({ member }: Props) => {
       boxShadow="md"
       pos="relative"
       overflow="hidden"
+      borderRadius="md"
     >
       <motion.div
         className="socials"
@@ -92,7 +93,7 @@ const TeamCard = ({ member }: Props) => {
         </Stack>
       </motion.div>
 
-      <Box h="300px" overflow="hidden" bg="blue">
+      <Box h="350px" overflow="hidden" bg="blue">
         <Image
           transition="all .3s ease-in-out"
           src={member.dp}

@@ -18,8 +18,8 @@ const OurTeam = async () => {
         <Heading>Meet our friendly Team</Heading>
       </Stack>
 
-      <SimpleGrid columns={{ base: 1, sm: 2, md: 4 }} mt="2rem" spacing={6}>
-        {teamData.slice(0, 4).map((member, i) => (
+      <SimpleGrid columns={{ base: 1, sm: 2, md: 3 }} mt="2rem" spacing={6}>
+        {teamData.slice(0, 3).map((member, i) => (
           <TeamCard key={i} member={member} />
         ))}
       </SimpleGrid>

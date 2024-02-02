@@ -91,14 +91,7 @@ export const teamData = [
     instagram: "https://www.instagram.com/",
     linkedin: "https://www.linkedin.com/",
   },
-  {
-    name: "Hannah Wanjiku",
-    dp: "/team/wahu.avif",
-    pos: "Office Admin",
-    x: "https://x.com",
-    instagram: "https://www.instagram.com/",
-    linkedin: "https://www.linkedin.com/",
-  },
+
   {
     name: "Steve Mutua",
     dp: "/team/steve.avif",

@@ -57,7 +57,7 @@ const OurServices = ({ services }: { services: Service[] }) => {
               />
             </Box>
 
-            <CustomButton />
+            <CustomButton link={`/services/${service.slug}`} />
           </Stack>
         ))}
       </SimpleGrid>
