@@ -10,40 +10,49 @@ import React from "react";
 import CSContent from "../cs-content";
 
 interface Props {
-  content: {
-    portfolioExcerpt: string;
-    portfolioCase: string;
-    portfolioTitle: string;
-    portfolioImage: string;
-    id: number;
-    slug: string;
-    tech: string;
-    industry: string;
-    link: string;
-    companyFav: {
-      id: string;
-    };
-  };
+  slug: string;
+  company_name: string;
+  excerpt: string;
+  framework: string;
+  category: string;
+  live_link: string;
+  company_logo: string;
+  showcase_image: string;
+  challenge: string;
+  solution: string;
+  result: string;
 }
 
-const CSDetailContent = ({ content }: Props) => {
+const CSDetailContent = ({
+  slug,
+  company_name,
+  excerpt,
+  framework,
+  category,
+  live_link,
+  company_logo,
+  showcase_image,
+  challenge,
+  solution,
+  result,
+}: Props) => {
   const contentCards = [
     {
       title: "Tool",
-      data: content.tech,
+      data: framework,
 
       icon: ToolIcon,
     },
     {
       title: "Category",
-      data: content.industry,
+      data: category,
       icon: CategoryIcon,
     },
     {
       title: "Preview",
-      data: content.link,
+      data: live_link,
       icon: PreviewIcon,
-      link: content.link,
+      link: live_link,
     },
   ];
   return (
@@ -51,8 +60,8 @@ const CSDetailContent = ({ content }: Props) => {
       <SimpleGrid columns={{ base: 1, md: 2 }} spacing={8}>
         <Box>
           <Image
-            src={`${CMS_ASSETS_URL}${content.portfolioImage}`}
-            alt={content.portfolioTitle}
+            src={`${CMS_ASSETS_URL}${showcase_image}`}
+            alt={excerpt}
             height={500}
             width={500}
           />
@@ -60,14 +69,14 @@ const CSDetailContent = ({ content }: Props) => {
         <Stack>
           <Box>
             <Image
-              src={`${CMS_ASSETS_URL}${content.companyFav.id}`}
-              alt={content.portfolioTitle}
+              src={`${CMS_ASSETS_URL}${company_logo}`}
+              alt={excerpt}
               height={150}
               width={150}
             />
           </Box>
           <Box fontSize="3xl" as="h4">
-            {content.portfolioTitle}
+            {company_name}
           </Box>
 
           <SimpleGrid

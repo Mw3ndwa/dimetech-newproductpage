@@ -1,16 +1,13 @@
-import React from "react";
-
 import { Box, Heading, SimpleGrid, Stack, Text } from "@chakra-ui/react";
-import ContactCard from "./components/ContactCard";
-import { marginX } from "../utils/constants";
+import Link from "next/link";
+import CommonHero from "../components/common/common-hero";
 import ContactForm from "../components/common/contact-form";
 import Map from "../components/common/map";
-import CommonHero from "../components/common/common-hero";
-import LocationIcon from "../utils/icons/LocationIcon";
+import { marginX } from "../utils/constants";
 import ClockIcon from "../utils/icons/ClockIcon";
 import EmailIcon from "../utils/icons/EmailIcon";
+import LocationIcon from "../utils/icons/LocationIcon";
 import PhoneIcon from "../utils/icons/PhoneIcon";
-import Link from "next/link";
 
 const contactData = [
   {

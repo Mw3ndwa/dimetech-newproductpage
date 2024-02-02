@@ -4,7 +4,11 @@ import BlogCard from "../common/blog-card";
 import CustomButton from "../common/custom-button";
 import { Blog } from "@/app/page";
 
-const LatestNews = ({ blogs }: { blogs: Blog[] }) => {
+interface Props {
+  blogs: Blog[];
+}
+
+const LatestNews = ({ blogs }: Props) => {
   return (
     <Stack gap={10} marginX={marginX} mt={{ base: "2rem", sm: "8rem" }}>
       <Stack align="center" gap={3}>
@@ -25,7 +29,7 @@ const LatestNews = ({ blogs }: { blogs: Blog[] }) => {
             image={thumbnail}
             title={title}
             date={date_created}
-            slug="digital-marketing-frequently-asked-questions-answered"
+            slug={slug}
           />
         ))}
       </SimpleGrid>

@@ -1,49 +1,31 @@
-// blog detail page goes in here
-// check out chakra ui docs for more info on how to use the components
-// https://chakra-ui.com/docs/getting-started
-// there is a marginX constant in app/utils/constants.ts use it here
-
 import { marginX } from "@/app/utils/constants";
 import {
+  Avatar,
   Box,
   Flex,
   Grid,
   GridItem,
   Heading,
-  Image,
   Stack,
   Tag,
-  Text,
 } from "@chakra-ui/react";
-import Link from "next/link";
-import CTA from "../../components/cta";
 import "./blog-detail.scss";
 
-// Apollo client for data fetching
-import { gql } from "@apollo/client";
-import createApolloClient from "../../lib/apollo-client";
-import { notFound } from "next/navigation";
-import RecentBlog from "../RecentBlog";
 import CommonHero from "@/app/components/common/common-hero";
+import { CMS_ASSETS_URL, CMS_URL } from "@/app/config";
+import RecentBlog from "./components/RecentBlog";
+import Image from "next/image";
+import Link from "next/link";
+import { formatDate } from "@/app/utils";
+import { notFound } from "next/navigation";
 
-interface BlogDetail {
-  entry: {
-    id: string;
+interface BlogType {
+  data: {
+    slug: string;
+    date_created: string;
+    thumbnail: string;
     title: string;
-    postDate: string;
-    excerpt: string;
-    richText: string;
-    tags: {
-      slug: string;
-      title: string;
-    }[];
-    category: {
-      title: string;
-      slug: string;
-    }[];
-    image: {
-      url: string;
-    }[];
+    content: string;
   };
 }
 
@@ -53,48 +35,21 @@ interface Props {
   };
 }
 
-const BlogDetail = async ({ params }: Props) => {
-  const query = gql`
-    query blogEntries {
-      entry(slug: "digital-marketing-frequently-asked-questions-answered") {
-        id
-        title
-        postDate
-        ... on blog_default_Entry {
-          excerpt
-          richText
-          tags {
-            slug
-            title
-          }
-          category {
-            title
-            slug
-          }
-          image {
-            url @transform(width: 1920, height: 1080, immediately: true)
-          }
-        }
-      }
-    }
-  `;
-  const { data }: { data: BlogDetail } = await createApolloClient().query({
-    query,
-  });
+const BlogDetail = async ({ params: { slug } }: Props) => {
+  const { data } = await getBlogDetail(slug);
 
-  if (!data.entry) {
+  if (!data) {
     return notFound();
   }
-  const {
-    entry: { title, postDate, excerpt, richText, tags, category, image },
-  } = data;
+
+  const { date_created, thumbnail, title, content } = data;
 
   return (
-    <Box>
+    <Box className="blog-detail">
       <CommonHero title="Blog Detail" />
       <Box marginX={marginX}>
         <Grid
-          templateColumns={{ base: "1fr", md: "60% auto", lg: "60% auto" }}
+          templateColumns={{ base: "1fr", md: "60% auto", lg: "75% auto" }}
           gap={10}
           py="3rem"
         >
@@ -102,17 +57,35 @@ const BlogDetail = async ({ params }: Props) => {
             <Box>
               <Stack gap={4}>
                 <Heading as="h1">{title}</Heading>
-                <Flex gap={2} align="center">
-                  <Stack>
-                    <Box as="h4" fontSize="xl" fontWeight="semibold"></Box>
-                    <Tag>12-11-2022</Tag>
-                  </Stack>
-                  <Stack gap={2}>
-                    <Box as="h5" fontSize="xl" fontWeight="semibold"></Box>
 
-                    <Box as="h5" fontSize="xl" fontWeight="semibold"></Box>
-                  </Stack>
-                </Flex>
+                <Stack w="fit-content">
+                  <Link href="https://eunicepohlmann.com/" target="_blank">
+                    <Flex
+                      gap={2}
+                      align="center"
+                      _hover={{
+                        cursor: "pointer",
+                      }}
+                    >
+                      <Avatar
+                        size="sm"
+                        src="/team/eunice.avif"
+                        name="Eunice Pohlmann"
+                      />
+                      <Box
+                        as="h4"
+                        fontSize="xl"
+                        fontWeight="semibold"
+                        color="brand.red"
+                      >
+                        Eunice Pohlmann
+                      </Box>
+                    </Flex>
+                  </Link>
+
+                  <Tag w="fit-content">{formatDate(date_created)}</Tag>
+                </Stack>
+
                 <Box
                   mb="3rem"
                   borderRadius="md"
@@ -120,27 +93,37 @@ const BlogDetail = async ({ params }: Props) => {
                   overflow="hidden"
                 >
                   <Image
-                    as="img"
-                    src={image[0].url}
-                    objectFit="cover"
+                    src={`${CMS_ASSETS_URL}${thumbnail}`}
+                    width={720}
+                    className="thumbnail"
+                    height={440}
                     alt="blog thumbnail"
                   />
                 </Box>
 
                 <Box
                   id="blog-content"
-                  dangerouslySetInnerHTML={{ __html: richText }}
+                  dangerouslySetInnerHTML={{ __html: content }}
                 />
               </Stack>
             </Box>
           </GridItem>
-          <RecentBlog />
+          <RecentBlog slug={slug} />
         </Grid>
-
-        <div id="disqus_thread"></div>
       </Box>
     </Box>
   );
 };
 
 export default BlogDetail;
+
+async function getBlogDetail(slug: string): Promise<BlogType> {
+  let url = `${CMS_URL}items/blogs/${slug}`;
+  const res = await fetch(url, {
+    cache: "no-cache",
+  });
+
+  const data: BlogType = await res.json();
+
+  return data;
+}

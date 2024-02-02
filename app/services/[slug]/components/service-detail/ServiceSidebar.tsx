@@ -42,6 +42,7 @@ const ServiceSideBar = async ({ slug }: { slug: string }) => {
               src={`${CMS_ASSETS_URL}${item.display_image_in_cards}`}
               alt="bespoke"
               boxSize="100px"
+              objectFit="cover"
             />
             <Text fontWeight="semibold" fontSize="xl">
               {item.title}

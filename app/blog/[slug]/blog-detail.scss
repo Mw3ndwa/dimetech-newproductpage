@@ -22,7 +22,6 @@
   /* font */
   font-size: var(--base-size);
 
-
   // > * {
   //   margin-bottom: var(--h4);
   // }
@@ -70,12 +69,20 @@
     padding: 0;
 
     list-style: none;
-    
+
     li {
-    margin-bottom: var(--small);
-    font-weight: 500;
-    color:var(--primary)
+      margin-bottom: var(--small);
+      font-weight: 500;
+      color: var(--primary);
+    }
   }
+}
+
+.blog-detail {
+  .thumbnail {
+    width: 100%;
+
+    object-fit: contain;
+    border-radius: 0.5rem;
   }
-  
 }

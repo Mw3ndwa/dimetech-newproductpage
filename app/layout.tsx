@@ -7,6 +7,7 @@ import { Providers } from "./providers";
 import Footer from "./components/footer";
 import { Box, Stack } from "@chakra-ui/react";
 import CTA from "./components/cta";
+import NextTopLoader from "nextjs-toploader";
 
 const oxanium = Oxanium({ subsets: ["latin"] });
 
@@ -18,6 +19,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={oxanium.className}>
+        <NextTopLoader />
         <Providers>
           <Stack minH="100vh" gap={0}>
             <Navbar />

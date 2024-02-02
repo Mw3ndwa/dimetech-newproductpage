@@ -19,15 +19,17 @@ const BottomNav = () => {
           </Link>
         ))}
       </Flex>
-      <Button
-        id="get-quote-btn"
-        color="brand.white"
-        py={{ base: "1rem", sm: "1.4rem" }}
-        transition="all .2s ease-in-out"
-        leftIcon={<RiEdit2Fill />}
-      >
-        Get A Free Quote
-      </Button>
+      <Link href="/contact">
+        <Button
+          id="get-quote-btn"
+          color="brand.white"
+          py={{ base: "1rem", sm: "1.4rem" }}
+          transition="all .2s ease-in-out"
+          leftIcon={<RiEdit2Fill />}
+        >
+          Get A Free Quote
+        </Button>
+      </Link>
     </Flex>
   );
 };
