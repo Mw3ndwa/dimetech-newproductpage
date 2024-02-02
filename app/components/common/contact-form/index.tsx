@@ -1,24 +1,24 @@
+import { marginX } from "@/app/utils/constants";
+import AngleRightIcon from "@/app/utils/icons/AngleRightIcon";
 import {
-  Flex,
-  FormControl,
-  FormLabel,
+  Box,
+  Button,
   Heading,
-  Input,
+  Image,
   SimpleGrid,
   Stack,
   Text,
-  Textarea,
-  Image,
-  Box,
 } from "@chakra-ui/react";
-import CustomButton from "../custom-button";
-import { marginX } from "@/app/utils/constants";
+import Link from "next/link";
 
 const ContactForm = () => {
   return (
-    <Stack marginX={marginX} mt="10rem" gap={8}>
+    <Stack marginX={marginX} mt={{ base: "4rem", sm: "8rem" }} gap={8}>
       <Stack alignSelf="center">
-        <Heading textAlign="center" fontSize="5xl">
+        <Heading
+          textAlign="center"
+          fontSize={{ base: "1.7rem", sm: "2rem", md: "2.3rem" }}
+        >
           Get In Touch!
         </Heading>
         <Text textAlign="center" fontSize="lg">
@@ -27,43 +27,37 @@ const ContactForm = () => {
       </Stack>
 
       <SimpleGrid columns={{ base: 1, md: 2 }} gap={12} alignItems="center">
-        <Stack as="form" gap={7}>
-          <Flex gap={8} flexDir={{ base: "column", sm: "row" }}>
-            <FormControl isRequired>
-              <FormLabel>Name</FormLabel>
-              <Input borderColor="brand.main" placeholder="EG: Sarah Taylor" />
-            </FormControl>
-            <FormControl isRequired>
-              <FormLabel>Email</FormLabel>
-              <Input borderColor="brand.main" placeholder="hello@sarah.com" />
-            </FormControl>
-          </Flex>
-          <Flex gap={8} flexDir={{ base: "column", sm: "row" }}>
-            <FormControl isRequired>
-              <FormLabel>Subject</FormLabel>
-              <Input
-                borderColor="brand.main"
-                placeholder="Enter your Subject"
-              />
-            </FormControl>
-            <FormControl isRequired>
-              <FormLabel>Phone</FormLabel>
-              <Input
-                borderColor="brand.main"
-                placeholder="Enter your Phone Number"
-              />
-            </FormControl>
-          </Flex>
-
-          <FormControl isRequired>
-            <FormLabel>Message</FormLabel>
-            <Textarea
-              borderColor="brand.main"
-              placeholder="Enter your message here"
-            />
-          </FormControl>
-
-          <CustomButton text="Send Message" link="/contact" />
+        <Stack align="center">
+          <Box>
+            <Link
+              href="https://crm.dimetechgroup.com/index.php/request_estimate/form/1"
+              target="_blank"
+            >
+              <Button
+                bg="brand.mainGradient"
+                className="contact-form-btn"
+                borderRadius="full"
+                p={{ base: 6, md: 8 }}
+                color="brand.white"
+                fontSize="lg"
+                transition="all .3s ease-in-out"
+                _hover={{
+                  bg: "linear-gradient(to right, #1b02ff 0%, #f40c33 100%)",
+                  ".btn-icon": {
+                    transform: "translateX(2px) scale(1.3) rotate(-45deg)",
+                  },
+                }}
+              >
+                <Box className="btn-icon" transition="all .3s ease-in-out">
+                  <AngleRightIcon
+                    fontSize={{ base: "1.7rem", sm: "2.5rem" }}
+                    marginRight=".5rem"
+                  />
+                </Box>
+                Click to contact Us
+              </Button>
+            </Link>
+          </Box>
         </Stack>
         <Box>
           <Image

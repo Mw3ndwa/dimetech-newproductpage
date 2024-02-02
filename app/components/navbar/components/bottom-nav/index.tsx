@@ -19,7 +19,10 @@ const BottomNav = () => {
           </Link>
         ))}
       </Flex>
-      <Link href="/contact">
+      <Link
+        href="https://crm.dimetechgroup.com/index.php/request_estimate/form/1"
+        target="_blank"
+      >
         <Button
           id="get-quote-btn"
           color="brand.white"

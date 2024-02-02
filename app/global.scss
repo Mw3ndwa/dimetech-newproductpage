@@ -206,3 +206,20 @@ body {
     }
   }
 }
+.contact-form-btn {
+  animation: pulse1 1s infinite;
+
+  @keyframes pulse1 {
+    0% {
+      box-shadow: 0 0 0 0 hsla(0, 62%, 46%, 0.6);
+    }
+
+    70% {
+      box-shadow: 0 0 0 15px hsla(0, 0%, 100%, 0);
+    }
+
+    to {
+      box-shadow: 0 0 0 0 hsla(0, 0%, 100%, 0);
+    }
+  }
+}
