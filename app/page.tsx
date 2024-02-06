@@ -63,7 +63,7 @@ export default async function Home() {
       <OurStats />
       <CaseStudiesSection case_studies={data.case_studies} />
       <OurClients clients={data.clients} />
-      <OurTeam />
+      {/*<OurTeam /> */}
       <LatestNews blogs={data.blogs} />
       <ContactForm />
     </>
