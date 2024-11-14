@@ -1,7 +1,5 @@
-import CommonHero from "../components/common/common-hero";
-
-import ContactForm from "../components/common/contact-form";
-import BlogContent from "./components/blog-content";
+import { BlogContent } from "@/components/blog";
+import { CommonHero, ContactForm } from "@/components/common";
 
 const Blog = async () => {
   return (

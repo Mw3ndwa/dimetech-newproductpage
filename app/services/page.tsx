@@ -1,12 +1,12 @@
 import React from "react";
-import CommonHero from "../components/common/common-hero";
-import ServiceContent from "./components/service-content";
+import { CommonHero } from "@/components/common";
+import { ServicesListing } from "@/components/services";
 
 const Services = () => {
   return (
     <>
       <CommonHero title="Services" />
-      <ServiceContent />
+      <ServicesListing />
     </>
   );
 };

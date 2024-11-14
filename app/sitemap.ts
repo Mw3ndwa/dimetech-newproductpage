@@ -1,4 +1,4 @@
-import { BASE_URL as BaseUrl } from "@app/config/";
+import { BASE_URL as BaseUrl } from "@/config/";
 
 export default async function sitemap() {
   const date = new Date().toISOString();
@@ -39,12 +39,6 @@ export default async function sitemap() {
       lastModified: date,
       changefreq: "daily",
       priority: 0.7,
-    },
-    {
-      url: `${BaseUrl}/blog`,
-      lastModified: date,
-      changefreq: "daily",
-      priority: 0.4,
     },
     {
       url: `${BaseUrl}/privacy-policy`,

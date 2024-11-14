@@ -1,48 +1,17 @@
-import { Box, Heading, SimpleGrid, Stack, Text } from "@chakra-ui/react";
+import { CommonHero, ContactForm, Map } from "@/components/common";
+import { marginX } from "@/utils/constants";
+import ClockIcon from "@/utils/icons/ClockIcon";
+import EmailIcon from "@/utils/icons/EmailIcon";
+import LocationIcon from "@/utils/icons/LocationIcon";
+import PhoneIcon from "@/utils/icons/PhoneIcon";
+import { Heading, SimpleGrid, Stack, Text } from "@chakra-ui/react";
 import Link from "next/link";
-import CommonHero from "../components/common/common-hero";
-import ContactForm from "../components/common/contact-form";
-import Map from "../components/common/map";
-import { marginX } from "../utils/constants";
-import ClockIcon from "../utils/icons/ClockIcon";
-import EmailIcon from "../utils/icons/EmailIcon";
-import LocationIcon from "../utils/icons/LocationIcon";
-import PhoneIcon from "../utils/icons/PhoneIcon";
-
-const contactData = [
-  {
-    icon: LocationIcon,
-    title: "Address",
-    content: "92 Banda Lane, Karen",
-    href: "https://maps.app.goo.gl/JB45JNUdUcPCxKAs6",
-  },
-  {
-    icon: ClockIcon,
-    title: "Working Hours",
-    content: "Monday - Friday: 8am - 5pm",
-    href: "https://maps.app.goo.gl/JB45JNUdUcPCxKAs6",
-  },
-  {
-    icon: EmailIcon,
-    title: "Our Email",
-    content: "info@dimetechgroup.com",
-    href: "mailto:info@dimetechgroup.com",
-  },
-  {
-    icon: PhoneIcon,
-    title: "Call Us",
-    content: "+254 202008807",
-    href: "tel:+254202008807",
-  },
-];
 
 const ContactPage = () => {
   return (
     <>
       <CommonHero title="Contact Us" />
-      <Box h="50vh">
-        <Map />
-      </Box>
+      <Map />
       <SimpleGrid
         columns={{ base: 1, sm: 2, lg: 4 }}
         marginX={marginX}
@@ -94,3 +63,30 @@ const ContactPage = () => {
 };
 
 export default ContactPage;
+
+const contactData = [
+  {
+    icon: LocationIcon,
+    title: "Address",
+    content: "92 Banda Lane, Karen",
+    href: "https://maps.app.goo.gl/JB45JNUdUcPCxKAs6",
+  },
+  {
+    icon: ClockIcon,
+    title: "Working Hours",
+    content: "Monday - Friday: 8am - 5pm",
+    href: "https://maps.app.goo.gl/JB45JNUdUcPCxKAs6",
+  },
+  {
+    icon: EmailIcon,
+    title: "Our Email",
+    content: "info@dimetechgroup.com",
+    href: "mailto:info@dimetechgroup.com",
+  },
+  {
+    icon: PhoneIcon,
+    title: "Call Us",
+    content: "+254 202008807",
+    href: "tel:+254202008807",
+  },
+];

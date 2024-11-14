@@ -1,4 +1,4 @@
-import { marginX } from "@/app/utils/constants";
+import { marginX } from "@/utils/constants";
 import {
   Avatar,
   Box,
@@ -11,13 +11,13 @@ import {
 } from "@chakra-ui/react";
 import "./blog-detail.scss";
 
-import CommonHero from "@/app/components/common/common-hero";
-import { CMS_ASSETS_URL, CMS_URL } from "@/app/config";
-import RecentBlog from "./components/RecentBlog";
+import { CMS_ASSETS_URL, CMS_URL } from "@/config";
 import Image from "next/image";
 import Link from "next/link";
-import { formatDate } from "@/app/utils";
+import { formatDate } from "@/utils";
 import { notFound } from "next/navigation";
+import { CommonHero } from "@/components/common";
+import { RecentBlog } from "@/components/blog";
 
 interface BlogType {
   data: {

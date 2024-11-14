@@ -1,7 +1,6 @@
-import CommonHero from "@/app/components/common/common-hero";
+import { CommonHero, ContactForm } from "@/components/common";
+import { ServicesDetail } from "@/components/services";
 import React from "react";
-import ServiceDetailContent from "./components/service-detail";
-import ContactForm from "@/app/components/common/contact-form";
 
 interface Props {
   params: {
@@ -9,14 +8,14 @@ interface Props {
   };
 }
 
-const ServiceDetail = ({ params: { slug } }: Props) => {
+const ServiceDetailPage = ({ params: { slug } }: Props) => {
   return (
     <>
       <CommonHero title="Service Detail" />
-      <ServiceDetailContent slug={slug} />
+      <ServicesDetail slug={slug} />
       <ContactForm />
     </>
   );
 };
 
-export default ServiceDetail;
+export default ServiceDetailPage;

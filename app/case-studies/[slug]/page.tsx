@@ -1,8 +1,8 @@
-import CommonHero from "@/app/components/common/common-hero";
 import React from "react";
-import CSDetailContent from "./components/cs-detail";
-import ContactForm from "@/app/components/common/contact-form";
-import { CMS_URL } from "@/app/config";
+
+import { CMS_URL } from "@/config";
+import { CommonHero, ContactForm } from "@/components/common";
+import { CSDetail } from "@/components/case-study";
 
 const singleCaseStudy = {
   portfolioExcerpt:
@@ -49,7 +49,7 @@ const CaseStudyDetailPage = async ({ params }: Props) => {
   return (
     <>
       <CommonHero title={data.company_name} />
-      <CSDetailContent
+      <CSDetail
         slug={data.slug}
         company_name={data.company_name}
         excerpt={data.excerpt}
