@@ -13,7 +13,7 @@ import Link from "next/link";
 
 const ContactForm = () => {
   return (
-    <Stack marginX={marginX} mt={{ base: "4rem", sm: "8rem" }} gap={8}>
+    <Stack marginX={marginX} mt="4rem" gap={8}>
       <Stack alignSelf="center">
         <Heading
           textAlign="center"

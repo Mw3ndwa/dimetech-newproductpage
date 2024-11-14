@@ -1,14 +1,12 @@
 import { extendTheme } from "@chakra-ui/react";
-import { Epilogue } from "next/font/google";
+import { Oxanium } from "next/font/google";
 
-const epilogue = Epilogue({
-  weight: ["500", "600", "700", "800"],
-  subsets: ["latin"],
-});
+const oxanium = Oxanium({ subsets: ["latin"] });
 
 export const theme = extendTheme({
   fonts: {
-    heading: epilogue.style.fontFamily,
+    heading: oxanium.style.fontFamily,
+    body: oxanium.style.fontFamily,
   },
 
   components: {
@@ -31,6 +29,17 @@ export const theme = extendTheme({
       mainGradient: "linear-gradient(to right, #f40c33 0%, #1b02ff 100%)",
 
       secondaryGradient: "linear-gradient(to right, #25277a 0%, #2A2D7E 100%)",
+    },
+    primary: {
+      100: "#CAD2F5",
+      200: "#99A7EC",
+      300: "#5E6EC8",
+      400: "#313F92",
+      500: "#09114A",
+      600: "#060C3F",
+      700: "#040935",
+      800: "#02062A",
+      900: "#010423",
     },
   },
 });

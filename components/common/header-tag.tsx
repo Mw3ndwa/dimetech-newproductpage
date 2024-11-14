@@ -8,7 +8,7 @@ interface Props {
 
 const HeaderTag = ({ tag, heading }: Props) => {
   return (
-    <Stack align="center" mb="2rem">
+    <Stack align="center" mb="1rem" textAlign="center">
       <Tag
         w="fit-content"
         bg="brand.secondary"

@@ -22,13 +22,12 @@ const whyUs = [
 const WhyChooseUs = () => {
   return (
     <SimpleGrid
-      mt="10rem"
+      mt="6rem"
       columns={{ base: 1, md: 2 }}
       spacing={10}
       marginX={marginX}
-      alignItems="center"
     >
-      <Stack gap={4}>
+      <Stack>
         <Box
           as="h3"
           fontSize="xl"
@@ -49,8 +48,7 @@ const WhyChooseUs = () => {
           ideas, strategy, execution, and measurement.
         </Text>
         <Stack>
-          <List spacing={5}>
-            {" "}
+          <List spacing={2}>
             {whyUs.map((item) => (
               <ListItem key={item} display="flex" alignItems="center" gap={2}>
                 <CheckIcon boxSize={6} />
@@ -60,8 +58,14 @@ const WhyChooseUs = () => {
           </List>
         </Stack>
       </Stack>
-      <Stack>
-        <Image src="/about-page-img.webp" alt="about page image" />
+      <Stack borderRadius="xl" boxShadow="md" overflow="hidden">
+        <Image
+          src="/about/why-us.jpeg"
+          alt="about page image"
+          w="100%"
+          h="100%"
+          objectFit="cover"
+        />
       </Stack>
     </SimpleGrid>
   );
