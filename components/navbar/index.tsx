@@ -1,6 +1,6 @@
 import React from "react";
-import TopNav from "./components/top-nav";
-import BottomNav from "./components/bottom-nav";
+import TopNav from "./top-nav";
+import BottomNav from "./bottom-nav";
 
 const Navbar = () => {
   return (

@@ -1,10 +1,10 @@
-import { marginX } from "@/app/utils/constants";
-import EmailIcon from "@/app/utils/icons/EmailIcon";
-import FacebookIcon from "@/app/utils/icons/FbIcon";
-import InstagramIcon from "@/app/utils/icons/InstagramIcon";
-import LinkendInIcon from "@/app/utils/icons/LinkedinIcon";
-import PhoneIcon from "@/app/utils/icons/PhoneIcon";
-import XIcon from "@/app/utils/icons/XIcon";
+import { marginX } from "@/utils/constants";
+import EmailIcon from "@/utils/icons/EmailIcon";
+import FacebookIcon from "@/utils/icons/FbIcon";
+import InstagramIcon from "@/utils/icons/InstagramIcon";
+import LinkendInIcon from "@/utils/icons/LinkedinIcon";
+import PhoneIcon from "@/utils/icons/PhoneIcon";
+import XIcon from "@/utils/icons/XIcon";
 import { Box, Flex } from "@chakra-ui/react";
 import Link from "next/link";
 

@@ -1,7 +1,6 @@
-import { marginX, navItems } from "@/app/utils/constants";
-import { Button, Flex, Image, Text } from "@chakra-ui/react";
+import { marginX, navItems } from "@/utils/constants";
+import { Button, Flex, Image } from "@chakra-ui/react";
 import Link from "next/link";
-import React from "react";
 import { RiEdit2Fill } from "react-icons/ri";
 import ActiveLink from "./ActiveLink";
 

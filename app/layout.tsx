@@ -1,13 +1,13 @@
-import { BASE_URL as url } from "@app/config/";
+import { BASE_URL as url } from "@/config";
 import type { Metadata } from "next";
 import { Oxanium } from "next/font/google";
 import "./global.scss";
-import Navbar from "./components/navbar";
 import { Providers } from "./providers";
-import Footer from "./components/footer";
 import { Box, Stack } from "@chakra-ui/react";
-import CTA from "./components/cta";
 import NextTopLoader from "nextjs-toploader";
+import Navbar from "@/components/navbar";
+import Footer from "@/components/footer";
+import { CTA } from "@/components/common";
 
 const oxanium = Oxanium({ subsets: ["latin"] });
 

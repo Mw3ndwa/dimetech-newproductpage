@@ -2,7 +2,6 @@
 import * as React from "react";
 import { marginX } from "@/utils/constants";
 import { Heading, Stack, Tag } from "@chakra-ui/react";
-import CaseStudiesCard from "./case-study-card";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
@@ -10,8 +9,8 @@ import "swiper/css/autoplay";
 import "swiper/css";
 // @ts-ignore
 import { Navigation, Autoplay } from "swiper";
-
-import { CaseStudy } from "@/app/page";
+import { CaseStudy } from "@/types";
+import CaseStudiesCard from "./case-study-card";
 
 const CaseStudiesSection = ({
   case_studies,

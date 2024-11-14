@@ -1,5 +1,4 @@
-import CustomButton from "@/app/components/common/custom-button";
-import { CMS_ASSETS_URL } from "@/app/config";
+import { CMS_ASSETS_URL } from "@/config";
 import {
   Box,
   Flex,
@@ -11,6 +10,7 @@ import {
 } from "@chakra-ui/react";
 import Link from "next/link";
 import React from "react";
+import { CustomButton } from "../common";
 
 interface Props {
   title: string;

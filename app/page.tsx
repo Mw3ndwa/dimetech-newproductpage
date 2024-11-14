@@ -10,6 +10,8 @@ import {
 import { CMS_URL } from "@/config";
 import { HomePageData } from "@/types";
 import dynamic from "next/dynamic";
+import { notFound } from "next/navigation";
+import axios from "axios";
 
 const CaseStudiesSection = dynamic(
   () => import("../components/home/case-study"),
@@ -19,7 +21,7 @@ const CaseStudiesSection = dynamic(
 );
 
 export default async function Home() {
-  const { data } = await getHomepageData();
+  const data = await getHomepageData();
 
   return (
     <>
@@ -37,9 +39,15 @@ export default async function Home() {
 
 async function getHomepageData() {
   let url = `${CMS_URL}items/homepage/?fields=*,services.*,case_studies.*,blogs.*,clients.*`;
-  const res = await fetch(url, {
-    cache: "no-cache",
-  });
-  const data: HomePageData = await res.json();
-  return data;
+
+  try {
+    const res = await axios.get(url);
+
+    const data: HomePageData = res.data;
+
+    return data.data;
+  } catch (error) {
+    console.error("Error fetching homepage data", error);
+    return notFound();
+  }
 }

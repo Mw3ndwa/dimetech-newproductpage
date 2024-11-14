@@ -9,10 +9,10 @@ import {
   Stack,
   Text,
 } from "@chakra-ui/react";
-import { AnimatedCounter } from "../common/animated-counter";
 import CustomButton from "@/components/common/custom-btn";
 import HeaderTag from "../common/header-tag";
 import { CheckIcon } from "@/utils/icons";
+import { AnimatedCounter } from "../common";
 
 const services = [
   "Social Media Management",

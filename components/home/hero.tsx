@@ -40,19 +40,8 @@ const Hero = () => {
   };
 
   return (
-    <Box
-      as="section"
-      h={{ base: "30vh", sm: "40vh", md: "90vh" }}
-      overflow="hidden"
-      bgImage="/website-video-poster.jpg"
-      bgSize="cover"
-      bgPosition="center"
-      bgRepeat="no-repeat"
-      pos="relative"
-    >
-      <Box position="absolute" top={0} left={0} w="100%" height="100%">
-        <VideoJS options={videoJsOptions} onReady={handlePlayerReady} />
-      </Box>
+    <Box>
+      <VideoJS options={videoJsOptions} onReady={handlePlayerReady} />
     </Box>
   );
 };

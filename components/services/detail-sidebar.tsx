@@ -1,5 +1,5 @@
-import { CMS_ASSETS_URL, CMS_URL } from "@/app/config";
-import ArrowRightIcon from "@/app/utils/icons/ArrowRightIcon";
+import { CMS_ASSETS_URL, CMS_URL } from "@/config";
+import ArrowRightIcon from "@/utils/icons/ArrowRightIcon";
 import { Flex, Heading, Image, Stack, Text } from "@chakra-ui/react";
 import Link from "next/link";
 import React from "react";

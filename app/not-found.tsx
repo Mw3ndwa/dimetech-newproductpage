@@ -1,8 +1,8 @@
+import { CustomButton } from "@/components/common";
+import { marginX } from "@/utils/constants";
 import { Heading, Stack, Text } from "@chakra-ui/react";
 import Image from "next/image";
 import React from "react";
-import CustomButton from "./components/common/custom-button";
-import { marginX } from "./utils/constants";
 
 const NotFound = () => {
   return (

@@ -1,7 +1,7 @@
 import { Box, Flex, Heading } from "@chakra-ui/react";
 import React from "react";
-import CustomButton from "../../common/custom-button";
-import { marginX } from "@/app/utils/constants";
+import { marginX } from "@/utils/constants";
+import CustomButton from "./custom-btn";
 
 const CTA = () => {
   return (

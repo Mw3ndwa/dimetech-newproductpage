@@ -8,10 +8,10 @@ import {
   Text,
 } from "@chakra-ui/react";
 
-import { marginX, navItems } from "@/app/utils/constants";
-import FacebookIcon from "@/app/utils/icons/FbIcon";
-import InstagramIcon from "@/app/utils/icons/InstagramIcon";
-import LinkendInIcon from "@/app/utils/icons/LinkedinIcon";
+import { marginX, navItems } from "@/utils/constants";
+import FacebookIcon from "@/utils/icons/FbIcon";
+import InstagramIcon from "@/utils/icons/InstagramIcon";
+import LinkendInIcon from "@/utils/icons/LinkedinIcon";
 import Link from "next/link";
 
 const icons = [

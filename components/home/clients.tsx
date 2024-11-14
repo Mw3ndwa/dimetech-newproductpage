@@ -1,6 +1,6 @@
-import { CMS_ASSETS_URL } from "@/app/config";
-import { Client } from "@/app/page";
-import { marginX } from "@/app/utils/constants";
+import { CMS_ASSETS_URL } from "@/config";
+import { Client } from "@/types";
+import { marginX } from "@/utils/constants";
 import {
   Box,
   Heading,

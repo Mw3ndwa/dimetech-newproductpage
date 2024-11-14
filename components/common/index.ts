@@ -4,3 +4,4 @@ export { default as CustomButton } from "./custom-btn";
 export { default as ContactForm } from "./contact-form";
 export { default as CommonHero } from "./common-hero";
 export { default as Map } from "./map";
+export { default as CTA } from "./cta";
