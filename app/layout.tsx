@@ -1,13 +1,12 @@
-import { BASE_URL as url } from "@app/config/";
+import { BASE_URL as url } from "@/config";
 import type { Metadata } from "next";
-import { Oxanium } from "next/font/google";
 import "./global.scss";
-import Navbar from "./components/navbar";
 import { Providers } from "./providers";
-import Footer from "./components/footer";
 import { Box, Stack } from "@chakra-ui/react";
-
-const oxanium = Oxanium({ subsets: ["latin"] });
+import NextTopLoader from "nextjs-toploader";
+import Navbar from "@/components/navbar";
+import Footer from "@/components/footer";
+import { CTA } from "@/components/common";
 
 export default function RootLayout({
   children,
@@ -16,13 +15,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={oxanium.className}>
+      <body>
+        <NextTopLoader />
         <Providers>
           <Stack minH="100vh" gap={0}>
             <Navbar />
             <main>{children}</main>
 
             <Box mt="auto">
+              <CTA />
               <Footer />
             </Box>
           </Stack>
@@ -34,6 +35,9 @@ export default function RootLayout({
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
+  icons: {
+    icon: "/favicon.png",
+  },
   title: "Dimetech group | Digital solutions provider",
   description: `Dimetech Group is a full-service digital and
    media content service provider based in Kenya.
@@ -45,6 +49,7 @@ export const metadata: Metadata = {
     We offer outstanding Web Design in Nairobi, Kenya.`,
   openGraph: {
     title: "Dimetech group | Digital solutions provider",
+
     description:
       "Dimetech Group is a full-service digital and media content service provider based in Kenya.",
     url: url,

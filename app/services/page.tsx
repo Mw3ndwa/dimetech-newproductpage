@@ -1,7 +1,14 @@
 import React from "react";
+import { CommonHero } from "@/components/common";
+import { ServicesHero, ServicesListing } from "@/components/services";
 
 const Services = () => {
-  return <div>Services</div>;
+  return (
+    <>
+      <ServicesHero />
+      <ServicesListing />
+    </>
+  );
 };
 
 export default Services;

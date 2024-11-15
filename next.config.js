@@ -3,6 +3,7 @@ const withMDX = require("@next/mdx")();
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    dangerouslyAllowSVG: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -16,7 +17,6 @@ const nextConfig = {
       },
     ],
   },
-  pageExtensions: ["js", "jsx", "mdx", "ts", "tsx"],
 };
 
 module.exports = withMDX(nextConfig);
