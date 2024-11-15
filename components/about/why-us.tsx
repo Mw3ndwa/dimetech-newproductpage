@@ -60,7 +60,7 @@ const WhyChooseUs = () => {
       </Stack>
       <Stack borderRadius="xl" boxShadow="md" overflow="hidden">
         <Image
-          src="/about/why-us.jpeg"
+          src="/about/why-us.jpg"
           alt="about page image"
           w="100%"
           h="100%"
