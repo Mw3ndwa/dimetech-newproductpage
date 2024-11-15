@@ -1,4 +1,4 @@
-import { TheProcess, WhyUs } from "@/components/about";
+import { Testimonials, TheProcess, WhyUs } from "@/components/about";
 import { CommonHero } from "@/components/common";
 import { AboutUs } from "@/components/home";
 
@@ -13,6 +13,7 @@ const page = () => {
       />
       <TheProcess />
       <WhyUs />
+      <Testimonials />
     </>
   );
 };

@@ -22,7 +22,7 @@ const whyUs = [
 const WhyChooseUs = () => {
   return (
     <SimpleGrid
-      mt="2rem"
+      mt="3rem"
       columns={{ base: 1, md: 2 }}
       spacing={10}
       marginX={marginX}

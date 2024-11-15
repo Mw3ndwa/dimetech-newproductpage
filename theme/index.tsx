@@ -8,6 +8,12 @@ export const theme = extendTheme({
     heading: oxanium.style.fontFamily,
     body: oxanium.style.fontFamily,
   },
+  semanticTokens: {
+    colors: {
+      primary: "primary.500",
+      secondary: "secondary.500",
+    },
+  },
 
   components: {
     Heading: {
@@ -40,6 +46,17 @@ export const theme = extendTheme({
       700: "#040935",
       800: "#02062A",
       900: "#010423",
+    },
+    secondary: {
+      "100": "#FADED1",
+      "200": "#F6B8A5",
+      "300": "#E58474",
+      "400": "#CC554E",
+      "500": "#AA1E22",
+      "600": "#921524",
+      "700": "#7A0F25",
+      "800": "#620923",
+      "900": "#510522",
     },
   },
 });
