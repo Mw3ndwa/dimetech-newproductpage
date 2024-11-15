@@ -9,14 +9,12 @@ import {
   Stack,
   Tag,
 } from "@chakra-ui/react";
-import "./blog-detail.scss";
-
 import { CMS_ASSETS_URL, CMS_URL } from "@/config";
 import Image from "next/image";
 import Link from "next/link";
 import { formatDate } from "@/utils";
 import { notFound } from "next/navigation";
-import { CommonHero } from "@/components/common";
+import { CommonHero, RenderContent } from "@/components/common";
 import { RecentBlog } from "@/components/blog";
 
 interface BlogType {
@@ -101,10 +99,7 @@ const BlogDetail = async ({ params: { slug } }: Props) => {
                   />
                 </Box>
 
-                <Box
-                  id="blog-content"
-                  dangerouslySetInnerHTML={{ __html: content }}
-                />
+                <RenderContent content={content} />
               </Stack>
             </Box>
           </GridItem>

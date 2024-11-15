@@ -1,7 +1,7 @@
 import { marginX } from "@/utils/constants";
 import { Box, Grid, GridItem, Heading, Image, Stack } from "@chakra-ui/react";
-
 import { CMS_ASSETS_URL, CMS_URL } from "@/config";
+import { RenderContent } from "../common";
 import ServiceSideBar from "./detail-sidebar";
 
 interface SingleService {
@@ -33,13 +33,13 @@ const ServiceDetailContent = async ({ slug }: { slug: string }) => {
               boxShadow="md"
               w="100%"
               borderRadius="20px"
-              maxH="430px"
+              maxH="30rem"
               src={`${CMS_ASSETS_URL}${data.thumbnail}`}
               alt="cool"
             />
           </Box>
           <Heading my=".6rem">{data.title}</Heading>
-          <Box dangerouslySetInnerHTML={{ __html: data.content }} />
+          <RenderContent content={data.content} />
         </GridItem>
         <GridItem
           height="fit-content"
