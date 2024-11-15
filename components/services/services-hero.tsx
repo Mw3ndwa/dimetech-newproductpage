@@ -35,10 +35,14 @@ const ServicesHero = () => {
           flexDir="column"
           gap={2}
         >
-          <Heading as="h1" fontSize="3rem" fontWeight="bold">
+          <Heading
+            as="h1"
+            fontSize={{ base: "2rem", md: "3rem" }}
+            fontWeight="bold"
+          >
             From the idea to the solution Our services
           </Heading>
-          <Text fontSize="2xl">
+          <Text fontSize={{ base: "lg", md: "2xl" }}>
             Would you like to have software developed? We are your specialist
             for the customised development of high-performance individual
             software.
