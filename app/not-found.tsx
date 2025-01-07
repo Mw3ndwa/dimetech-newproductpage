@@ -1,6 +1,7 @@
-import { CustomButton } from "@/components/common";
+"use client";
+import { Link } from "@/i18n/routing";
 import { marginX } from "@/utils/constants";
-import { Heading, Stack, Text } from "@chakra-ui/react";
+import { Button, Heading, Stack, Text } from "@chakra-ui/react";
 import Image from "next/image";
 import React from "react";
 
@@ -13,7 +14,9 @@ const NotFound = () => {
         <Text fontSize="lg" fontWeight="semibold" textAlign="center">
           Sorry, we couldn&apos;t find the page you&apos;re looking for.
         </Text>
-        <CustomButton text="Back to Homepage" link="/" />
+        <Link href="/">
+          <Button colorScheme="secondary">Back to Home</Button>
+        </Link>
       </Stack>
     </Stack>
   );

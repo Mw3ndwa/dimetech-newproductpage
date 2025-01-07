@@ -1,5 +1,6 @@
+"use client";
+import { Link } from "@/i18n/routing";
 import { Button, ChakraProps } from "@chakra-ui/react";
-import Link from "next/link";
 import React from "react";
 import { FaAngleRight } from "react-icons/fa6";
 

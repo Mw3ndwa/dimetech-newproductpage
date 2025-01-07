@@ -1,5 +1,5 @@
 "use client";
-import { useRouter } from "@/i18n/routing";
+import { usePathname, useRouter } from "@/i18n/routing";
 import {
   Button,
   Flex,
@@ -17,9 +17,12 @@ import { IoIosArrowDown } from "react-icons/io";
 const LanguageSwitcherBtn = () => {
   const { isOpen, onOpen, onClose } = useDisclosure();
   const router = useRouter();
+  const pathname = usePathname();
 
-  const handleClose = (link: string) => {
-    router.push(link);
+  const handleClose = (locale: "de" | "en") => {
+    router.push(pathname, {
+      locale,
+    });
     onClose();
   };
   return (
@@ -45,8 +48,8 @@ const LanguageSwitcherBtn = () => {
           <MenuItem
             bg="secondary"
             _hover={{ bg: "secondary.300" }}
-            key={lan.key}
-            onClick={() => handleClose(lan.link)}
+            key={lan.locale}
+            onClick={() => handleClose(lan.locale)}
           >
             <Image src={lan.image} width={20} height={10} alt={lan.alt} />
             <Text ml=".2rem">{lan.name}</Text>
@@ -59,19 +62,22 @@ const LanguageSwitcherBtn = () => {
 
 export default LanguageSwitcherBtn;
 
-const languages = [
+const languages: {
+  locale: "de" | "en";
+  name: string;
+  image: string;
+  alt: string;
+}[] = [
   {
-    key: "de",
+    locale: "de",
     name: "Deutche",
     image: "/lang/de-deutche.jpg",
-    link: "/de",
     alt: "Deutch Language Changer",
   },
   {
-    key: "en",
+    locale: "en",
     name: "English",
     image: "/lang/british-english.jpg",
-    link: "/en",
     alt: "English Language Changer",
   },
 ];
