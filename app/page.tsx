@@ -41,7 +41,8 @@ export default async function Home() {
 async function getHomepageData() {
   let url = `${CMS_URL}items/homepage/?fields=*,services.*,case_studies.*,blogs.*,clients.*`;
   return data.data;
-  try {
+
+  /* try {
     const res = await axios.get(url, {
       timeout: 10000,
     });
@@ -55,6 +56,7 @@ async function getHomepageData() {
     console.error("Error fetching homepage data", error);
     return notFound();
   }
+  */
 }
 
 let data = {
