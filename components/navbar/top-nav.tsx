@@ -7,6 +7,7 @@ import PhoneIcon from "@/utils/icons/PhoneIcon";
 import XIcon from "@/utils/icons/XIcon";
 import { Box, Flex } from "@chakra-ui/react";
 import Link from "next/link";
+import LanguageSwitcherBtn from "./language-change-btn";
 
 const socialIcons = [
   {
@@ -34,8 +35,18 @@ const socialIcons = [
 const TopNav = () => {
   return (
     <Box bg="brand.main" color="brand.white">
-      <Flex justify="space-between" py=".8rem" align="center" marginX={marginX}>
-        <Flex gap={2} flexDir={{ base: "column", sm: "row" }}>
+      <Flex
+        justify="space-between"
+        flexDir={{ base: "column", md: "row" }}
+        py=".8rem"
+        align="center"
+        marginX={marginX}
+      >
+        <Flex
+          gap={2}
+          align={{ base: "center", sm: "initial" }}
+          flexDir={{ base: "column", sm: "row" }}
+        >
           <Flex align="center" gap={1} cursor="pointer">
             <PhoneIcon boxSize={5} />
             <Box
@@ -59,7 +70,7 @@ const TopNav = () => {
             </Box>
           </Flex>
         </Flex>
-        <Flex gap={2} align="center" display={{ base: "none", md: "flex" }}>
+        <Flex gap={2} align="center">
           {socialIcons.map((item, index) => (
             <Link href={item.link} key={index}>
               <item.icon
@@ -75,6 +86,7 @@ const TopNav = () => {
               />
             </Link>
           ))}
+          <LanguageSwitcherBtn />
         </Flex>
       </Flex>
     </Box>
