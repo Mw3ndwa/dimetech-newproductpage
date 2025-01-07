@@ -8,6 +8,9 @@ import {
   OurStats,
 } from "@/components/home";
 import { CMS_URL } from "@/config";
+import { marginX } from "@/utils/constants";
+import { Box, Heading } from "@chakra-ui/react";
+import { getTranslations } from "next-intl/server";
 import dynamic from "next/dynamic";
 
 const CaseStudiesSection = dynamic(
@@ -19,10 +22,16 @@ const CaseStudiesSection = dynamic(
 
 export default async function Home() {
   const data = await getHomepageData();
+  const t = await getTranslations("HomePage");
+
+  console.log(t);
 
   return (
     <>
       <Hero />
+      <Box mx={marginX}>
+        <Heading></Heading>
+      </Box>
       <OurServices services={data.services} />
       <AboutUs />
       <OurStats />

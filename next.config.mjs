@@ -1,4 +1,3 @@
-const withMDX = require("@next/mdx")();
 import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin();
@@ -20,6 +19,9 @@ const nextConfig = {
       },
     ],
   },
+  env: {
+    _next_intl_trailing_slash: "false", // Explicitly setting this as required
+  },
 };
 
-module.exports = withNextIntl(withMDX(nextConfig));
+export default withNextIntl(nextConfig);
