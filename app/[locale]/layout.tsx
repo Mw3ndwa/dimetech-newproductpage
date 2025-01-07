@@ -1,33 +1,49 @@
 import { BASE_URL as url } from "@/config";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages } from "next-intl/server";
+import { routing } from "@/i18n/routing";
 import type { Metadata } from "next";
 import "./global.scss";
-import { Providers } from "./providers";
+import { Providers } from "../providers";
 import { Box, Stack } from "@chakra-ui/react";
 import NextTopLoader from "nextjs-toploader";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { CTA } from "@/components/common";
+import { notFound } from "next/navigation";
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
+  params: { locale },
 }: {
   children: React.ReactNode;
+  params: { locale: string };
 }) {
+  // Ensure that the incoming `locale` is valid
+  if (!routing.locales.includes(locale as any)) {
+    notFound();
+  }
+
+  //providing all messages to the client
+  // side is the easiest way to get started
+  const messages = await getMessages();
   return (
     <html lang="en">
       <body>
         <NextTopLoader />
-        <Providers>
-          <Stack minH="100vh" gap={0}>
-            <Navbar />
-            <main>{children}</main>
+        <NextIntlClientProvider messages={messages}>
+          <Providers>
+            <Stack minH="100vh" gap={0}>
+              <Navbar />
+              <main>{children}</main>
 
-            <Box mt="auto">
-              <CTA />
-              <Footer />
-            </Box>
-          </Stack>
-        </Providers>
+              <Box mt="auto">
+                <CTA />
+                <Footer />
+              </Box>
+            </Stack>
+          </Providers>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
