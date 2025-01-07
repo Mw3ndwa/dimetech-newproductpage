@@ -1,4 +1,7 @@
 const withMDX = require("@next/mdx")();
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin();
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -19,4 +22,4 @@ const nextConfig = {
   },
 };
 
-module.exports = withMDX(nextConfig);
+module.exports = withNextIntl(withMDX(nextConfig));
