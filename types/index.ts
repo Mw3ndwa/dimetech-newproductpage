@@ -28,6 +28,9 @@ export interface CaseStudiesType {
   live_link: string;
   company_logo: string;
   showcase_image: string;
+  challenge?: string;
+  solution?: string;
+  result?: string;
 }
 
 export interface ServiceHero {

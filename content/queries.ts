@@ -8,6 +8,25 @@ import {
   Testimonial,
 } from "@/types";
 
+export async function getSingleCaseStudy(
+  slug: string
+): Promise<CaseStudiesType | null> {
+  try {
+    const res = await fetch(CMS_URL + "/case_studies" + "/" + slug, {
+      cache: "no-store",
+    });
+
+    if (!res.ok) throw new Error("Error fetching data");
+
+    const data: { data: CaseStudiesType } = await res.json();
+
+    return data.data;
+  } catch (error) {
+    console.log(`error fetching single case study -> ${slug}`, error);
+    return null;
+  }
+}
+
 export async function getRecentBlogs(
   slug: string,
   limit = 3

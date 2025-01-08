@@ -8,6 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import CSDetailContent from "./cs-detail-content";
+import { getAssetUrl } from "@/utils/functions";
 
 interface Props {
   slug: string;
@@ -60,7 +61,7 @@ const CSDetail = ({
       <SimpleGrid columns={{ base: 1, md: 2 }} spacing={8}>
         <Box>
           <Image
-            src={`${CMS_ASSETS_URL}${showcase_image}`}
+            src={getAssetUrl(showcase_image)}
             alt={excerpt}
             height={500}
             width={500}
@@ -69,7 +70,7 @@ const CSDetail = ({
         <Stack>
           <Box>
             <Image
-              src={`${CMS_ASSETS_URL}${company_logo}`}
+              src={getAssetUrl(company_logo)}
               alt={excerpt}
               height={150}
               width={150}
@@ -106,7 +107,11 @@ const CSDetail = ({
           </SimpleGrid>
         </Stack>
       </SimpleGrid>
-      <CSDetailContent />
+      <CSDetailContent
+        challenge={challenge}
+        solution={solution}
+        result={result}
+      />
     </Box>
   );
 };
