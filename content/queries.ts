@@ -1,5 +1,5 @@
 import { CMS_URL } from "@/config";
-import { ServiceHero, ServiceTab } from "@/types";
+import { CaseStudiesType, ServiceHero, ServiceTab } from "@/types";
 
 export async function getServicesHeroData(): Promise<ServiceHero | null> {
   try {
@@ -30,6 +30,27 @@ export async function getServicesData(): Promise<ServiceTab[] | null> {
     return data.data;
   } catch (error) {
     console.log(error);
+    return null;
+  }
+}
+
+export async function getCaseStudies(): Promise<CaseStudiesType[] | null> {
+  let url = `${CMS_URL}items/case_studies`;
+
+  try {
+    const res = await fetch(url, {
+      cache: "no-cache",
+    });
+
+    if (!res.ok) {
+      throw new Error("Error fetching data");
+    }
+
+    const data: { data: CaseStudiesType[] } = await res.json();
+
+    return data.data;
+  } catch (error) {
+    console.log("error fetching case studies data", error);
     return null;
   }
 }

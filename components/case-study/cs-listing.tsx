@@ -4,23 +4,15 @@ import { Box, Heading, SimpleGrid, Stack, Tag, Text } from "@chakra-ui/react";
 import Image from "next/image";
 import Link from "next/link";
 import { CustomButton } from "../common";
-
-interface CaseStudiesType {
-  data: {
-    slug: string;
-    company_name: string;
-    excerpt: string;
-    framework: string;
-    category: string;
-    live_link: string;
-    company_logo: string;
-    showcase_image: string;
-  }[];
-}
+import { getAssetUrl } from "@/utils/functions";
+import { getCaseStudies } from "@/content/queries";
 
 const CaseStudiesContent = async () => {
-  const { data } = await getCaseStudies();
+  const data = await getCaseStudies();
 
+  if (!data) {
+    return null;
+  }
   return (
     <Stack spacing={14} marginX={marginX} my="4rem">
       <Stack align="center" gap={4}>
@@ -45,7 +37,7 @@ const CaseStudiesContent = async () => {
           >
             <Box>
               <Image
-                src={`${CMS_ASSETS_URL}${item.showcase_image}`}
+                src={getAssetUrl(item.showcase_image)}
                 alt={item.excerpt}
                 width={500}
                 height={350}
@@ -73,14 +65,3 @@ const CaseStudiesContent = async () => {
 };
 
 export default CaseStudiesContent;
-
-async function getCaseStudies() {
-  let url = `${CMS_URL}items/case_studies`;
-  const res = await fetch(url, {
-    cache: "no-cache",
-  });
-
-  const data: CaseStudiesType = await res.json();
-
-  return data;
-}

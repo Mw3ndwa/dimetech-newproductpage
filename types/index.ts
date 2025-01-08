@@ -1,3 +1,14 @@
+export interface CaseStudiesType {
+  slug: string;
+  company_name: string;
+  excerpt: string;
+  framework: string;
+  category: string;
+  live_link: string;
+  company_logo: string;
+  showcase_image: string;
+}
+
 export interface ServiceHero {
   thumbnail: string;
   title: string;
