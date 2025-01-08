@@ -1,27 +1,13 @@
-import {
-  Box,
-  Image,
-  Flex,
-  GridItem,
-  Heading,
-  Stack,
-  Tag,
-} from "@chakra-ui/react";
-import Link from "next/link";
-import { CMS_ASSETS_URL, CMS_URL } from "@/config";
+import { getRecentBlogs } from "@/content/queries";
 import { formatDate } from "@/utils";
-
-interface RecentBlogType {
-  data: {
-    slug: string;
-    title: string;
-    thumbnail: string;
-    date_created: string;
-  }[];
-}
+import { getAssetUrl } from "@/utils/functions";
+import { Box, GridItem, Heading, Image, Stack, Tag } from "@chakra-ui/react";
+import Link from "next/link";
 
 const RecentBlog = async ({ slug }: { slug: string }) => {
-  const { data } = await getRecentBlogs(slug);
+  const data = await getRecentBlogs(slug);
+
+  if (!data) return null;
 
   return (
     <Box bg="brand.gray" p={3} borderRadius="md" h="fit-content">
@@ -48,7 +34,7 @@ const RecentBlog = async ({ slug }: { slug: string }) => {
             >
               <Box flex={1} h="120px">
                 <Image
-                  src={`${CMS_ASSETS_URL}${item.thumbnail}`}
+                  src={getAssetUrl(item.thumbnail)}
                   alt={item.title}
                   w="100%"
                   h="100%"
@@ -76,14 +62,3 @@ const RecentBlog = async ({ slug }: { slug: string }) => {
 };
 
 export default RecentBlog;
-
-async function getRecentBlogs(slug: string) {
-  let url = `${CMS_URL}items/blogs/?filter[slug][_neq]=${slug}&limit=3&sort[date_created]=desc`;
-  const res = await fetch(url, {
-    cache: "no-cache",
-  });
-
-  const data: RecentBlogType = await res.json();
-
-  return data;
-}

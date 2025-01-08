@@ -8,6 +8,43 @@ import {
   Testimonial,
 } from "@/types";
 
+export async function getRecentBlogs(
+  slug: string,
+  limit = 3
+): Promise<Blog[] | null> {
+  let url = `${CMS_URL}/blogs/?filter[slug][_neq]=${slug}&limit=${limit}&sort[date_created]=desc`;
+
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+
+    if (!res.ok) throw new Error("Error fetching data");
+
+    const data: { data: Blog[] } = await res.json();
+
+    return data.data;
+  } catch (error) {
+    console.log("error fetching recent blogs data", error);
+    return null;
+  }
+}
+
+export async function getSingleBlog(slug: string): Promise<Blog | null> {
+  try {
+    const res = await fetch(CMS_URL + "/blogs" + "/" + slug, {
+      cache: "no-store",
+    });
+
+    if (!res.ok) throw new Error("Error fetching data");
+
+    const data: { data: Blog } = await res.json();
+
+    return data.data;
+  } catch (error) {
+    console.log("error fetching services hero data", error);
+    return null;
+  }
+}
+
 export async function getTestimonials(): Promise<Testimonial[] | null> {
   try {
     const res = await fetch(CMS_URL + "/testimonials", { cache: "no-store" });

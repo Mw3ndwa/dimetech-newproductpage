@@ -17,16 +17,7 @@ import { notFound } from "next/navigation";
 import { CommonHero, RenderContent } from "@/components/common";
 import { RecentBlog } from "@/components/blog";
 import { getAssetUrl } from "@/utils/functions";
-
-interface BlogType {
-  data: {
-    slug: string;
-    date_created: string;
-    thumbnail: string;
-    title: string;
-    content: string;
-  };
-}
+import { getSingleBlog } from "@/content/queries";
 
 interface Props {
   params: {
@@ -35,7 +26,7 @@ interface Props {
 }
 
 const BlogDetail = async ({ params: { slug } }: Props) => {
-  const { data } = await getBlogDetail(slug);
+  const data = await getSingleBlog(slug);
 
   if (!data) {
     return notFound();
@@ -117,14 +108,3 @@ const BlogDetail = async ({ params: { slug } }: Props) => {
 };
 
 export default BlogDetail;
-
-async function getBlogDetail(slug: string): Promise<BlogType> {
-  let url = `${CMS_URL}items/blogs/${slug}`;
-  const res = await fetch(url, {
-    cache: "no-cache",
-  });
-
-  const data: BlogType = await res.json();
-
-  return data;
-}
