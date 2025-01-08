@@ -34,7 +34,7 @@ export default async function Home() {
       <CaseStudiesSection case_studies={data.case_studies} />
       <Clients clients={data.clients} />
       <LatestNews blogs={data.blogs} />
-      <ContactForm />
+      <ContactForm mt="6rem" />
     </>
   );
 }

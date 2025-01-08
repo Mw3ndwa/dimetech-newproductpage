@@ -11,6 +11,7 @@ import {
 } from "@chakra-ui/react";
 import Image from "next/image";
 import { servicesData } from "./services-hero";
+import Link from "next/link";
 
 const NewListing = () => {
   return (
@@ -44,7 +45,7 @@ const NewListing = () => {
                 ex repellendus id esse impedit incidunt nihil accusantium?
               </Text>
               <Button w="fit-content" colorScheme="primary">
-                Read More
+                Request
               </Button>
             </Stack>
           </SimpleGrid>
@@ -73,7 +74,14 @@ const NewListing = () => {
             </Text>
           </Stack>
         </Flex>
-        <Button colorScheme="secondary">Request a callback</Button>
+        <Link
+          href="/contact"
+          style={{
+            alignSelf: "center",
+          }}
+        >
+          <Button colorScheme="secondary">Contact Us</Button>
+        </Link>
       </Stack>
     </Box>
   );

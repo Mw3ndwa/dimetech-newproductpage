@@ -85,10 +85,10 @@ const BlogDetail = async ({ params: { slug } }: Props) => {
                 </Stack>
 
                 <Box
-                  mb="3rem"
                   borderRadius="md"
                   boxShadow="md"
                   overflow="hidden"
+                  height="30rem"
                 >
                   <Image
                     src={`${CMS_ASSETS_URL}${thumbnail}`}
@@ -96,6 +96,11 @@ const BlogDetail = async ({ params: { slug } }: Props) => {
                     className="thumbnail"
                     height={440}
                     alt="blog thumbnail"
+                    style={{
+                      objectFit: "cover",
+                      width: "100%",
+                      height: "100%",
+                    }}
                   />
                 </Box>
 

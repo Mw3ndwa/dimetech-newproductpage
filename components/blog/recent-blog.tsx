@@ -22,7 +22,6 @@ interface RecentBlogType {
 
 const RecentBlog = async ({ slug }: { slug: string }) => {
   const { data } = await getRecentBlogs(slug);
-  console.log(data.length);
 
   return (
     <Box bg="brand.gray" p={3} borderRadius="md" h="fit-content">
@@ -47,8 +46,7 @@ const RecentBlog = async ({ slug }: { slug: string }) => {
               gap={3}
               pos="relative"
             >
-              {" "}
-              <Box flex={1} h="150px">
+              <Box flex={1} h="120px">
                 <Image
                   src={`${CMS_ASSETS_URL}${item.thumbnail}`}
                   alt={item.title}

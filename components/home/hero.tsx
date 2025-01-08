@@ -17,10 +17,9 @@ const Hero = () => {
     fluid: true,
     fill: true,
     preload: "auto",
-
     sources: [
       {
-        src: "https://res.cloudinary.com/duzmcqimi/video/upload/v1703159024/dimetech-assets/ehtkstglnuzjxws3anmr.mp4",
+        src: "https://dimetechgroup.com/dimetechgroup-hero-video.mp4",
         type: "video/mp4",
       },
     ],

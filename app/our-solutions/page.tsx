@@ -2,7 +2,7 @@ import { CSListing } from "@/components/case-study";
 import { CommonHero } from "@/components/common";
 import React from "react";
 
-const CaseStudies = () => {
+const OurSolutions = () => {
   return (
     <>
       <CommonHero title="Case Studies" />
@@ -11,4 +11,4 @@ const CaseStudies = () => {
   );
 };
 
-export default CaseStudies;
+export default OurSolutions;

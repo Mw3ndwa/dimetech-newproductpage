@@ -8,27 +8,27 @@ import ActiveLink from "./ActiveLink";
 const BottomNav = () => {
   const navItems = [
     {
-      label: "home",
+      label: "Home",
       link: "/",
     },
     {
-      label: "about",
+      label: "About",
       link: "/about",
     },
     {
-      label: "services",
+      label: "Services",
       link: "/services",
     },
     {
-      label: "caseStudies",
+      label: "Our Solutions",
       link: "/case-studies",
     },
     {
-      label: "blog",
+      label: "Blog",
       link: "/blog",
     },
     {
-      label: "contact",
+      label: "Contact",
       link: "/contact",
     },
   ];
@@ -56,7 +56,7 @@ const BottomNav = () => {
           transition="all .2s ease-in-out"
           leftIcon={<RiEdit2Fill />}
         >
-          getQuote
+          Get Quote
         </Button>
       </Link>
     </Flex>

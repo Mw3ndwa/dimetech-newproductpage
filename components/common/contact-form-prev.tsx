@@ -11,12 +11,17 @@ import {
   Textarea,
   Image,
   Box,
+  StackProps,
 } from "@chakra-ui/react";
 import CustomButton from "./custom-btn";
 
-const ContactForm = () => {
+interface Props {
+  mt?: StackProps["mt"];
+}
+
+const ContactForm = ({ mt = "10rem" }: Props) => {
   return (
-    <Stack marginX={marginX} mt="10rem" gap={8}>
+    <Stack marginX={marginX} mt={mt} gap={8}>
       <Stack alignSelf="center">
         <Heading textAlign="center" fontSize="5xl">
           Get In Touch!

@@ -1,5 +1,4 @@
 "use client";
-import React from "react";
 import DOMPurify from "isomorphic-dompurify";
 import { Prose } from "@nikolovlazar/chakra-ui-prose";
 

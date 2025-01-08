@@ -6,7 +6,7 @@ const Blog = async () => {
     <>
       <CommonHero title="Tech Blog" />
       <BlogContent />
-      <ContactForm />
+      <ContactForm mt="6rem" />
     </>
   );
 };
