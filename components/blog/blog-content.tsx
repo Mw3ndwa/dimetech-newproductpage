@@ -1,20 +1,12 @@
-import { CMS_URL } from "@/config";
+import { getBlogs } from "@/content/queries";
 import { marginX } from "@/utils/constants";
 import { Heading, SimpleGrid, Stack, Tag } from "@chakra-ui/react";
 import { BlogCard } from "../common";
 
-interface Blogs {
-  data: {
-    slug: string;
-    date_created: string;
-    thumbnail: string;
-    title: string;
-    content: string;
-  }[];
-}
-
 const BlogContent = async () => {
-  const { data: blogs } = await getBlogs();
+  const blogs = await getBlogs();
+
+  if (!blogs) return null;
 
   return (
     <Stack my={{ base: "2rem", md: "4rem" }} marginX={marginX} gap={4}>
@@ -45,14 +37,3 @@ const BlogContent = async () => {
 };
 
 export default BlogContent;
-
-async function getBlogs() {
-  let url = `${CMS_URL}items/blogs/?fields=*&sort[date_created]=desc`;
-  const res = await fetch(url, {
-    cache: "no-cache",
-  });
-
-  const data: Blogs = await res.json();
-
-  return data;
-}

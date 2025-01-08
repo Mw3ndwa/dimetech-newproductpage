@@ -1,3 +1,24 @@
+export interface Testimonial {
+  profile_pic: string;
+  name: string;
+  position: string;
+  description: string;
+}
+
+export interface OurProcess {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+export interface Blog {
+  slug: string;
+  date_created: string;
+  thumbnail: string;
+  title: string;
+  content: string;
+}
+
 export interface CaseStudiesType {
   slug: string;
   company_name: string;

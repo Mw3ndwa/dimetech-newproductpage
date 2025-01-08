@@ -1,5 +1,27 @@
 import { CMS_URL } from "@/config";
-import { CaseStudiesType, ServiceHero, ServiceTab } from "@/types";
+import {
+  Blog,
+  CaseStudiesType,
+  OurProcess,
+  ServiceHero,
+  ServiceTab,
+  Testimonial,
+} from "@/types";
+
+export async function getTestimonials(): Promise<Testimonial[] | null> {
+  try {
+    const res = await fetch(CMS_URL + "/testimonials", { cache: "no-store" });
+
+    if (!res.ok) throw new Error("Error fetching data");
+
+    const data: { data: Testimonial[] } = await res.json();
+
+    return data.data;
+  } catch (error) {
+    console.log("error fetching services hero data", error);
+    return null;
+  }
+}
 
 export async function getServicesHeroData(): Promise<ServiceHero | null> {
   try {
@@ -35,7 +57,7 @@ export async function getServicesData(): Promise<ServiceTab[] | null> {
 }
 
 export async function getCaseStudies(): Promise<CaseStudiesType[] | null> {
-  let url = `${CMS_URL}items/case_studies`;
+  let url = `${CMS_URL}/case_studies`;
 
   try {
     const res = await fetch(url, {
@@ -51,6 +73,45 @@ export async function getCaseStudies(): Promise<CaseStudiesType[] | null> {
     return data.data;
   } catch (error) {
     console.log("error fetching case studies data", error);
+    return null;
+  }
+}
+
+export async function getBlogs(): Promise<Blog[] | null> {
+  let url = `${CMS_URL}/blogs?sort[date_created]=desc`;
+
+  try {
+    console.log(url);
+
+    const res = await fetch(url, {
+      cache: "no-cache",
+    });
+
+    if (!res.ok) {
+      throw new Error("Error fetching data");
+    }
+
+    const data: { data: Blog[] } = await res.json();
+
+    return data.data;
+  } catch (error) {
+    console.log("error fetching blogs data", error);
+    return null;
+  }
+}
+
+export async function getProcessData(): Promise<OurProcess[] | null> {
+  const url = `${CMS_URL}/our_process`;
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+
+    if (!res.ok) throw new Error("Error fetching data");
+
+    const data: { data: OurProcess[] } = await res.json();
+
+    return data.data;
+  } catch (error) {
+    console.log("error fetching blogs data", error);
     return null;
   }
 }

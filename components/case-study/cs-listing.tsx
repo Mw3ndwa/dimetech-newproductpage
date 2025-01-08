@@ -1,11 +1,10 @@
-import { CMS_ASSETS_URL, CMS_URL } from "@/config";
+import { getCaseStudies } from "@/content/queries";
 import { marginX } from "@/utils/constants";
+import { getAssetUrl } from "@/utils/functions";
 import { Box, Heading, SimpleGrid, Stack, Tag, Text } from "@chakra-ui/react";
 import Image from "next/image";
 import Link from "next/link";
 import { CustomButton } from "../common";
-import { getAssetUrl } from "@/utils/functions";
-import { getCaseStudies } from "@/content/queries";
 
 const CaseStudiesContent = async () => {
   const data = await getCaseStudies();
