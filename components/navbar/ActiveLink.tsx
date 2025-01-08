@@ -1,7 +1,7 @@
 "use client";
 
-import { usePathname } from "@/i18n/routing";
 import { Text } from "@chakra-ui/react";
+import { usePathname } from "next/navigation";
 
 const ActiveLink = ({ label, link }: { label: string; link: string }) => {
   const pathname = usePathname();

@@ -1,8 +1,8 @@
 "use client";
-import { Link } from "@/i18n/routing";
 import { marginX } from "@/utils/constants";
 import { Button, Heading, Stack, Text } from "@chakra-ui/react";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 const NotFound = () => {

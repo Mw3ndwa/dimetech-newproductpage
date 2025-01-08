@@ -4,6 +4,10 @@ import type { Metadata } from "next";
 import NextTopLoader from "nextjs-toploader";
 import "./global.scss";
 import { Providers } from "./providers";
+import { Box, Stack } from "@chakra-ui/react";
+import Navbar from "@/components/navbar";
+import { CTA } from "@/components/common";
+import Footer from "@/components/footer";
 
 export default async function RootLayout({
   children,
@@ -12,10 +16,20 @@ export default async function RootLayout({
   params: { locale: string };
 }) {
   return (
-    <html lang="en">
+    <html>
       <body>
         <NextTopLoader />
-        <Providers>{children}</Providers>
+        <Providers>
+          <Stack minH="100vh" gap={0}>
+            <Navbar />
+            <main>{children}</main>
+
+            <Box mt="auto">
+              <CTA />
+              <Footer />
+            </Box>
+          </Stack>
+        </Providers>
       </body>
     </html>
   );

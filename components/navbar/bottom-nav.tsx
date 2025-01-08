@@ -1,10 +1,37 @@
-import { marginX, navItems } from "@/utils/constants";
+"use client";
+import { marginX } from "@/utils/constants";
 import { Button, Flex, Image } from "@chakra-ui/react";
 import Link from "next/link";
 import { RiEdit2Fill } from "react-icons/ri";
 import ActiveLink from "./ActiveLink";
 
 const BottomNav = () => {
+  const navItems = [
+    {
+      label: "home",
+      link: "/",
+    },
+    {
+      label: "about",
+      link: "/about",
+    },
+    {
+      label: "services",
+      link: "/services",
+    },
+    {
+      label: "caseStudies",
+      link: "/case-studies",
+    },
+    {
+      label: "blog",
+      link: "/blog",
+    },
+    {
+      label: "contact",
+      link: "/contact",
+    },
+  ];
   return (
     <Flex justify="space-between" marginX={marginX} align="center">
       <Link href="/">
@@ -29,7 +56,7 @@ const BottomNav = () => {
           transition="all .2s ease-in-out"
           leftIcon={<RiEdit2Fill />}
         >
-          Get A Free Quote
+          getQuote
         </Button>
       </Link>
     </Flex>

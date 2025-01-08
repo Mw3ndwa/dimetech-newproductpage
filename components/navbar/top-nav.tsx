@@ -7,7 +7,6 @@ import PhoneIcon from "@/utils/icons/PhoneIcon";
 import XIcon from "@/utils/icons/XIcon";
 import { Box, Flex } from "@chakra-ui/react";
 import Link from "next/link";
-import LanguageSwitcherBtn from "./language-change-btn";
 
 const socialIcons = [
   {
@@ -86,7 +85,6 @@ const TopNav = () => {
               />
             </Link>
           ))}
-          <LanguageSwitcherBtn />
         </Flex>
       </Flex>
     </Box>
