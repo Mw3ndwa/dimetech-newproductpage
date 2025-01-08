@@ -1,4 +1,4 @@
-export const marginX = { base: "2.5%", sm: "5%", md: "9%" };
+export const marginX = { base: "3%", sm: "5%", md: "9%" };
 
 export const latestNews = [
   {

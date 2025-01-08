@@ -1,6 +1,6 @@
-import { CMS_URL } from "@/config";
-import { ServiceTab } from "@/types";
+import { getServicesData } from "@/content/queries";
 import { marginX } from "@/utils/constants";
+import { getAssetUrl } from "@/utils/functions";
 import { PhoneIcon } from "@/utils/icons";
 import {
   Box,
@@ -21,6 +21,7 @@ const NewListing = async () => {
   return (
     <>
       <SimpleGrid
+        mx={marginX}
         alignItems="center"
         py="2rem"
         bg="primary.100"
@@ -32,7 +33,7 @@ const NewListing = async () => {
         {servicesData.map((s, i) => (
           <Stack key={i} align="center" textAlign="center">
             <Image
-              src={`/services/${s.icon}`}
+              src={getAssetUrl(s.icon)}
               alt={s.title}
               width={100}
               height={100}
@@ -60,7 +61,7 @@ const NewListing = async () => {
                 boxShadow="md"
                 overflow="hidden"
               >
-                <Image src={`/services/${s.thumbnail}`} alt={s.title} fill />
+                <Image src={getAssetUrl(s.thumbnail)} alt={s.title} fill />
               </Box>
               <Stack order={{ base: 2, md: i % 2 === 0 ? 2 : 1 }} gap={3}>
                 <Heading>{s.title}</Heading>
@@ -112,19 +113,3 @@ const NewListing = async () => {
 };
 
 export default NewListing;
-
-async function getServicesData() {
-  try {
-    const res = await fetch(CMS_URL + "/services_data");
-    const data: { data: ServiceTab[] } = await res.json();
-
-    if (!res.ok) {
-      throw new Error("Error fetching data");
-    }
-
-    return data.data;
-  } catch (error) {
-    console.log(error);
-    return null;
-  }
-}

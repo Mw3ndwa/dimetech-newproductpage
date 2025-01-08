@@ -1,6 +1,7 @@
 import { CMS_ASSETS_URL } from "@/config";
 import { Client } from "@/types";
 import { marginX } from "@/utils/constants";
+import { getAssetUrl } from "@/utils/functions";
 import {
   Box,
   Heading,
@@ -37,7 +38,7 @@ const OurClients = ({ clients }: { clients: Client[] }) => {
           >
             <Image
               objectFit="contain"
-              src={`${CMS_ASSETS_URL}${logo}`}
+              src={getAssetUrl(logo)}
               alt="Client Logo"
             />
           </Stack>

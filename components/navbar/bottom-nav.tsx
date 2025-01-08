@@ -1,37 +1,12 @@
 "use client";
-import { marginX } from "@/utils/constants";
-import { Button, Flex, Image } from "@chakra-ui/react";
+import { marginX, navItems } from "@/utils/constants";
+import { Box, Button, Flex, Image } from "@chakra-ui/react";
 import Link from "next/link";
 import { RiEdit2Fill } from "react-icons/ri";
 import ActiveLink from "./ActiveLink";
+import MobileNav from "./mobile-nav";
 
 const BottomNav = () => {
-  const navItems = [
-    {
-      label: "Home",
-      link: "/",
-    },
-    {
-      label: "About",
-      link: "/about",
-    },
-    {
-      label: "Services",
-      link: "/services",
-    },
-    {
-      label: "Our Solutions",
-      link: "/case-studies",
-    },
-    {
-      label: "Blog",
-      link: "/blog",
-    },
-    {
-      label: "Contact",
-      link: "/contact",
-    },
-  ];
   return (
     <Flex justify="space-between" marginX={marginX} align="center">
       <Link href="/">
@@ -59,6 +34,9 @@ const BottomNav = () => {
           Get Quote
         </Button>
       </Link>
+      <Box hideFrom="sm">
+        <MobileNav />
+      </Box>
     </Flex>
   );
 };

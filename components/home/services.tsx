@@ -3,6 +3,7 @@ import { Box, Heading, Image, SimpleGrid, Stack, Tag } from "@chakra-ui/react";
 import { CMS_ASSETS_URL } from "@/config";
 import { Service } from "@/types";
 import { CustomButton } from "../common";
+import { getAssetUrl } from "@/utils/functions";
 
 const OurServices = ({ services }: { services: Service[] }) => {
   return (
@@ -52,7 +53,7 @@ const OurServices = ({ services }: { services: Service[] }) => {
                 transition="all 0.2s ease"
                 objectFit="cover"
                 boxSize="180px"
-                src={`${CMS_ASSETS_URL}${service.display_image_in_cards}`}
+                src={getAssetUrl(service.display_image_in_cards)}
                 alt={service.title}
               />
             </Box>
