@@ -12,9 +12,12 @@ export async function getSingleCaseStudy(
   slug: string
 ): Promise<CaseStudiesType | null> {
   try {
-    const res = await fetch(CMS_URL + "/case_studies" + "/" + slug, {
-      cache: "no-store",
-    });
+    const res = await fetch(
+      CMS_URL + "/case_studies" + "/" + slug + "?filter[status][_eq]=published",
+      {
+        cache: "no-store",
+      }
+    );
 
     if (!res.ok) throw new Error("Error fetching data");
 
@@ -31,7 +34,7 @@ export async function getRecentBlogs(
   slug: string,
   limit = 3
 ): Promise<Blog[] | null> {
-  let url = `${CMS_URL}/blogs/?filter[slug][_neq]=${slug}&limit=${limit}&sort[date_created]=desc`;
+  let url = `${CMS_URL}/blogs/?filter[slug][_neq]=${slug}&limit=${limit}&sort[date_created]=desc&filter[status][_eq]=published`;
 
   try {
     const res = await fetch(url, { cache: "no-store" });
@@ -49,9 +52,12 @@ export async function getRecentBlogs(
 
 export async function getSingleBlog(slug: string): Promise<Blog | null> {
   try {
-    const res = await fetch(CMS_URL + "/blogs" + "/" + slug, {
-      cache: "no-store",
-    });
+    const res = await fetch(
+      CMS_URL + "/blogs" + "/" + slug + "?filter[status][_eq]=published",
+      {
+        cache: "no-store",
+      }
+    );
 
     if (!res.ok) throw new Error("Error fetching data");
 
@@ -66,7 +72,10 @@ export async function getSingleBlog(slug: string): Promise<Blog | null> {
 
 export async function getTestimonials(): Promise<Testimonial[] | null> {
   try {
-    const res = await fetch(CMS_URL + "/testimonials", { cache: "no-store" });
+    const res = await fetch(
+      CMS_URL + "/testimonials?filter[status][_eq]=published",
+      { cache: "no-store" }
+    );
 
     if (!res.ok) throw new Error("Error fetching data");
 
@@ -113,7 +122,7 @@ export async function getServicesData(): Promise<ServiceTab[] | null> {
 }
 
 export async function getCaseStudies(): Promise<CaseStudiesType[] | null> {
-  let url = `${CMS_URL}/case_studies`;
+  let url = `${CMS_URL}/case_studies?filter[status][_eq]=published&sort[date_created]=desc`;
 
   try {
     const res = await fetch(url, {
@@ -134,7 +143,7 @@ export async function getCaseStudies(): Promise<CaseStudiesType[] | null> {
 }
 
 export async function getBlogs(): Promise<Blog[] | null> {
-  let url = `${CMS_URL}/blogs?sort[date_created]=desc`;
+  let url = `${CMS_URL}/blogs?sort[date_created]=desc&filter[status][_eq]=published`;
 
   try {
     console.log(url);
