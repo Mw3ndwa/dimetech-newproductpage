@@ -7,13 +7,18 @@ import {
   Image,
   SimpleGrid,
   Stack,
+  StackProps,
   Text,
 } from "@chakra-ui/react";
 import Link from "next/link";
 
-const ContactForm = () => {
+interface Props {
+  mt?: StackProps["mt"];
+}
+
+const ContactForm = ({ mt = "4rem" }: Props) => {
   return (
-    <Stack marginX={marginX} mt="4rem" gap={8}>
+    <Stack marginX={marginX} mt={mt} gap={8}>
       <Stack alignSelf="center">
         <Heading
           textAlign="center"
