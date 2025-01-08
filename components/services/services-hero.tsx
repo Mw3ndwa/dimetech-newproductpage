@@ -1,4 +1,3 @@
-import { CMS_ASSETS_URL } from "@/config";
 import { getServicesHeroData } from "@/content/queries";
 import { marginX } from "@/utils/constants";
 import { getAssetUrl } from "@/utils/functions";

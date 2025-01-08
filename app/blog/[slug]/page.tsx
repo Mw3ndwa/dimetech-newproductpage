@@ -9,13 +9,14 @@ import {
   Stack,
   Tag,
 } from "@chakra-ui/react";
-import { CMS_ASSETS_URL, CMS_URL } from "@/config";
+import { CMS_URL } from "@/config";
 import Image from "next/image";
 import Link from "next/link";
 import { formatDate } from "@/utils";
 import { notFound } from "next/navigation";
 import { CommonHero, RenderContent } from "@/components/common";
 import { RecentBlog } from "@/components/blog";
+import { getAssetUrl } from "@/utils/functions";
 
 interface BlogType {
   data: {
@@ -91,7 +92,7 @@ const BlogDetail = async ({ params: { slug } }: Props) => {
                   height="30rem"
                 >
                   <Image
-                    src={`${CMS_ASSETS_URL}${thumbnail}`}
+                    src={getAssetUrl(thumbnail)}
                     width={720}
                     className="thumbnail"
                     height={440}

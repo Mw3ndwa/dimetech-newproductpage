@@ -11,6 +11,7 @@ import {
 import Link from "next/link";
 import React from "react";
 import { CustomButton } from "../common";
+import { getAssetUrl } from "@/utils/functions";
 
 interface Props {
   title: string;
@@ -38,7 +39,7 @@ const CaseStudiesCard = ({
       <Stack spacing={6}>
         <Box w="170px">
           <Image
-            src={`${CMS_ASSETS_URL}${logoId}`}
+            src={getAssetUrl(logoId)}
             objectFit="cover"
             alt="case study image"
           />
@@ -98,7 +99,7 @@ const CaseStudiesCard = ({
             h="100%"
             objectFit="contain"
             w="100%"
-            src={`${CMS_ASSETS_URL}${portfolioImage}`}
+            src={getAssetUrl(portfolioImage)}
             alt="case study showcase"
           />
         </Box>

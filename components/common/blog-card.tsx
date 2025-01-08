@@ -1,4 +1,4 @@
-import { CMS_ASSETS_URL } from "@/config";
+import { getAssetUrl } from "@/utils/functions";
 import { Flex, Heading, Image, Stack, Text } from "@chakra-ui/react";
 import Link from "next/link";
 import React from "react";
@@ -19,7 +19,7 @@ const BlogCard = ({ image, title, date, slug }: Props) => {
           borderRadius="lg"
           h="250px"
           objectFit="contain"
-          src={`${CMS_ASSETS_URL}${image}`}
+          src={getAssetUrl(image)}
           alt="latest news image"
         />
         <Stack spacing={4} align="center">
