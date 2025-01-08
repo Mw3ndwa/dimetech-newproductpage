@@ -12,12 +12,9 @@ export async function getSingleCaseStudy(
   slug: string
 ): Promise<CaseStudiesType | null> {
   try {
-    const res = await fetch(
-      CMS_URL + "/case_studies" + "/" + slug + "?filter[status][_eq]=published",
-      {
-        cache: "no-store",
-      }
-    );
+    const res = await fetch(CMS_URL + "/case_studies" + "/" + slug, {
+      cache: "no-store",
+    });
 
     if (!res.ok) throw new Error("Error fetching data");
 
@@ -122,7 +119,7 @@ export async function getServicesData(): Promise<ServiceTab[] | null> {
 }
 
 export async function getCaseStudies(): Promise<CaseStudiesType[] | null> {
-  let url = `${CMS_URL}/case_studies?filter[status][_eq]=published&sort[date_created]=desc`;
+  let url = `${CMS_URL}/case_studies?sort[date_created]=desc`;
 
   try {
     const res = await fetch(url, {
