@@ -1,3 +1,17 @@
+export interface ServiceHero {
+  thumbnail: string;
+  title: string;
+  description: string;
+}
+
+export interface ServiceTab {
+  id: number;
+  title: string;
+  icon: string;
+  thumbnail: string;
+  description: string;
+}
+
 export interface Service {
   slug: string;
   title: string;

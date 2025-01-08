@@ -6,12 +6,14 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "res.cloudinary.com",
-        port: "",
       },
       {
         protocol: "https",
         hostname: "cms.dimetechgroup.com",
-        port: "",
+      },
+      {
+        protocol: "https",
+        hostname: "dimetechgroup.com",
       },
     ],
   },
