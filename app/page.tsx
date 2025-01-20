@@ -35,7 +35,7 @@ export default async function Home() {
 }
 
 async function getHomepageData() {
-  let url = `${CMS_URL}items/homepage/?fields=*,services.*,case_studies.*,blogs.*,clients.*`;
+  let url = `${CMS_URL}/items/homepage/?fields=*,services.*,case_studies.*,blogs.*,clients.*`;
   return data.data;
 }
 

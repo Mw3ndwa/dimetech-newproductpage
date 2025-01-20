@@ -12,7 +12,7 @@ export async function getSingleCaseStudy(
   slug: string
 ): Promise<CaseStudiesType | null> {
   try {
-    const res = await fetch(CMS_URL + "/case_studies" + "/" + slug, {
+    const res = await fetch(CMS_URL + "/items/case_studies" + "/" + slug, {
       cache: "no-store",
     });
 
@@ -31,7 +31,7 @@ export async function getRecentBlogs(
   slug: string,
   limit = 3
 ): Promise<Blog[] | null> {
-  let url = `${CMS_URL}/blogs/?filter[slug][_neq]=${slug}&limit=${limit}&sort[date_created]=desc&filter[status][_eq]=published`;
+  let url = `${CMS_URL}/items/blogs/?filter[slug][_neq]=${slug}&limit=${limit}&sort[date_created]=desc&filter[status][_eq]=published`;
 
   try {
     const res = await fetch(url, { cache: "no-store" });
@@ -50,7 +50,7 @@ export async function getRecentBlogs(
 export async function getSingleBlog(slug: string): Promise<Blog | null> {
   try {
     const res = await fetch(
-      CMS_URL + "/blogs" + "/" + slug + "?filter[status][_eq]=published",
+      CMS_URL + "/items/blogs" + "/" + slug + "?filter[status][_eq]=published",
       {
         cache: "no-store",
       }
@@ -70,7 +70,7 @@ export async function getSingleBlog(slug: string): Promise<Blog | null> {
 export async function getTestimonials(): Promise<Testimonial[] | null> {
   try {
     const res = await fetch(
-      CMS_URL + "/testimonials?filter[status][_eq]=published",
+      CMS_URL + "/items/testimonials?filter[status][_eq]=published",
       { cache: "no-store" }
     );
 
@@ -87,7 +87,9 @@ export async function getTestimonials(): Promise<Testimonial[] | null> {
 
 export async function getServicesHeroData(): Promise<ServiceHero | null> {
   try {
-    const res = await fetch(CMS_URL + "/services_hero", { cache: "no-store" });
+    const res = await fetch(CMS_URL + "/items/services_hero", {
+      cache: "no-store",
+    });
 
     if (!res.ok) {
       throw new Error("Error fetching data");
@@ -104,7 +106,9 @@ export async function getServicesHeroData(): Promise<ServiceHero | null> {
 
 export async function getServicesData(): Promise<ServiceTab[] | null> {
   try {
-    const res = await fetch(CMS_URL + "/service_tabs", { cache: "no-store" });
+    const res = await fetch(CMS_URL + "/items/" + "/service_tabs", {
+      cache: "no-store",
+    });
     const data: { data: ServiceTab[] } = await res.json();
 
     if (!res.ok) {
@@ -119,7 +123,7 @@ export async function getServicesData(): Promise<ServiceTab[] | null> {
 }
 
 export async function getCaseStudies(): Promise<CaseStudiesType[] | null> {
-  let url = `${CMS_URL}/case_studies?sort[date_created]=desc`;
+  let url = `${CMS_URL}/items/case_studies?sort[date_created]=desc`;
 
   try {
     const res = await fetch(url, {
@@ -140,7 +144,7 @@ export async function getCaseStudies(): Promise<CaseStudiesType[] | null> {
 }
 
 export async function getBlogs(): Promise<Blog[] | null> {
-  let url = `${CMS_URL}/blogs?sort[date_created]=desc&filter[status][_eq]=published`;
+  let url = `${CMS_URL}/items/blogs?sort[date_created]=desc&filter[status][_eq]=published`;
 
   try {
     console.log(url);
@@ -163,7 +167,7 @@ export async function getBlogs(): Promise<Blog[] | null> {
 }
 
 export async function getProcessData(): Promise<OurProcess[] | null> {
-  const url = `${CMS_URL}/our_process`;
+  const url = `${CMS_URL}/items/our_process`;
   try {
     const res = await fetch(url, { cache: "no-store" });
 

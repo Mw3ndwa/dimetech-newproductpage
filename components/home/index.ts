@@ -1,4 +1,4 @@
-export { default as Hero } from "./hero";
+export { default as Hero } from "./hero2";
 export { default as OurServices } from "./services";
 export { default as AboutUs } from "./about-us";
 export { default as OurStats } from "./stats";

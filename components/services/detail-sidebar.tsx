@@ -1,20 +1,21 @@
 import { CMS_ASSETS_URL, CMS_URL } from "@/config";
+import { getAssetUrl } from "@/utils/functions";
 import ArrowRightIcon from "@/utils/icons/ArrowRightIcon";
 import { Flex, Heading, Image, Stack, Text } from "@chakra-ui/react";
 import Link from "next/link";
 import React from "react";
 
 interface SingleServiceSidebar {
-  data: {
-    slug: string;
-    title: string;
-    display_image_in_cards: string;
-    date_created: string;
-  }[];
+  slug: string;
+  title: string;
+  display_image_in_cards: string;
+  date_created: string;
 }
 
 const ServiceSideBar = async ({ slug }: { slug: string }) => {
-  const { data } = await getOtherServices(slug);
+  const data = await getOtherServices(slug);
+
+  if (!data) return null;
 
   return (
     <>
@@ -39,7 +40,7 @@ const ServiceSideBar = async ({ slug }: { slug: string }) => {
         >
           <Stack>
             <Image
-              src={`${CMS_ASSETS_URL}${item.display_image_in_cards}`}
+              src={getAssetUrl(item.display_image_in_cards)}
               alt="bespoke"
               boxSize="100px"
               objectFit="cover"
@@ -60,13 +61,18 @@ const ServiceSideBar = async ({ slug }: { slug: string }) => {
 export default ServiceSideBar;
 
 async function getOtherServices(slug: string) {
-  let url = `${CMS_URL}items/services?filter[slug][_neq]=${slug}&_limit=3`;
+  try {
+    let url = `${CMS_URL}/items/services?filter[slug][_neq]=${slug}&_limit=3`;
 
-  const res = await fetch(url, {
-    cache: "no-cache",
-  });
+    const res = await fetch(url, {
+      cache: "no-cache",
+    });
 
-  const data: SingleServiceSidebar = await res.json();
+    const data: { data: SingleServiceSidebar[] } = await res.json();
 
-  return data;
+    return data.data;
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
 }

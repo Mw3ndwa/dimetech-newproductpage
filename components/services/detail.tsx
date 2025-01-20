@@ -3,19 +3,20 @@ import { Box, Grid, GridItem, Heading, Image, Stack } from "@chakra-ui/react";
 import { CMS_ASSETS_URL, CMS_URL } from "@/config";
 import { RenderContent } from "../common";
 import ServiceSideBar from "./detail-sidebar";
+import { getAssetUrl } from "@/utils/functions";
 
 interface SingleService {
-  data: {
-    slug: string;
-    title: string;
-    thumbnail: string;
-    date_created: string;
-    content: string;
-  };
+  slug: string;
+  title: string;
+  thumbnail: string;
+  date_created: string;
+  content: string;
 }
 
 const ServiceDetailContent = async ({ slug }: { slug: string }) => {
-  const { data } = await getSingleService(slug);
+  const data = await getSingleService(slug);
+
+  if (!data) return null;
 
   return (
     <Stack marginX={marginX} my={{ base: "2rem", md: "4rem" }}>
@@ -34,7 +35,7 @@ const ServiceDetailContent = async ({ slug }: { slug: string }) => {
               w="100%"
               borderRadius="20px"
               maxH="30rem"
-              src={`${CMS_ASSETS_URL}${data.thumbnail}`}
+              src={getAssetUrl(data.thumbnail)}
               alt="cool"
             />
           </Box>
@@ -61,10 +62,16 @@ const ServiceDetailContent = async ({ slug }: { slug: string }) => {
 export default ServiceDetailContent;
 
 async function getSingleService(slug: string) {
-  let url = `${CMS_URL}items/services/${slug}`;
-  const res = await fetch(url, {
-    cache: "no-cache",
-  });
-  const data: SingleService = await res.json();
-  return data;
+  try {
+    let url = `${CMS_URL}/items/services/${slug}`;
+
+    const res = await fetch(url, {
+      cache: "no-cache",
+    });
+    const data: { data: SingleService } = await res.json();
+    return data.data;
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
 }

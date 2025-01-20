@@ -37,11 +37,11 @@ export const navItems = [
     link: "/about",
   },
   {
-    label: "Services",
+    label: "Our Solutions",
     link: "/services",
   },
   {
-    label: "Our Solutions",
+    label: "Case Studies",
     link: "/case-studies",
   },
   {

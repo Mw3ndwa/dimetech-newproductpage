@@ -93,7 +93,7 @@ const ServiceContent = async () => {
 export default ServiceContent;
 
 async function getServices() {
-  let url = `${CMS_URL}items/services_page/?fields=*,services.*`;
+  let url = `${CMS_URL}/items/services_page/?fields=*,services.*`;
 
   const res = await fetch(url, {
     cache: "no-cache",
