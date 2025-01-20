@@ -1,13 +1,16 @@
-import { marginX } from "@/utils/constants";
-import { Box, Heading, Image, SimpleGrid, Stack, Tag } from "@chakra-ui/react";
-import { CMS_ASSETS_URL } from "@/config";
 import { Service } from "@/types";
-import { CustomButton } from "../common";
+import { marginX } from "@/utils/constants";
 import { getAssetUrl } from "@/utils/functions";
+import { Box, Heading, Image, SimpleGrid, Stack, Tag } from "@chakra-ui/react";
+import { CustomButton } from "../common";
 
 const OurServices = ({ services }: { services: Service[] }) => {
   return (
-    <Stack marginX={marginX} gap={14} my="4rem">
+    <Stack
+      marginX={marginX}
+      gap={{ base: 6, md: 14 }}
+      my={{ base: "2rem", sm: "4rem" }}
+    >
       <Stack align="center" gap={3}>
         <Tag
           w="fit-content"
@@ -18,7 +21,12 @@ const OurServices = ({ services }: { services: Service[] }) => {
           Our Services
         </Tag>
 
-        <Heading>We are good at what we do!</Heading>
+        <Heading
+          textAlign="center"
+          fontSize={{ base: "2xl", sm: "3xl", lg: "4xl" }}
+        >
+          We are good at what we do!
+        </Heading>
       </Stack>
 
       <SimpleGrid columns={{ base: 1, md: 3 }} spacing={8} alignItems="center">
