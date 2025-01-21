@@ -45,6 +45,7 @@ export interface ServiceTab {
   icon: string;
   thumbnail: string;
   description: string;
+  video: string;
 }
 
 export interface Service {

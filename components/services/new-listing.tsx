@@ -61,7 +61,13 @@ const NewListing = async () => {
                 boxShadow="md"
                 overflow="hidden"
               >
-                <Image src={getAssetUrl(s.thumbnail)} alt={s.title} fill />
+                {s.video ? (
+                  <video autoPlay loop muted playsInline>
+                    <source src={getAssetUrl(s.video)} type="video/mp4" />
+                  </video>
+                ) : (
+                  <Image src={getAssetUrl(s.thumbnail)} alt={s.title} fill />
+                )}
               </Box>
               <Stack order={{ base: 2, md: i % 2 === 0 ? 2 : 1 }} gap={3}>
                 <Heading>{s.title}</Heading>
