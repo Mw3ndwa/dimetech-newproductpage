@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL, PHONE_NUMBER } from "@/config";
 import { marginX } from "@/utils/constants";
 import EmailIcon from "@/utils/icons/EmailIcon";
 import FacebookIcon from "@/utils/icons/FbIcon";
@@ -49,23 +50,25 @@ const TopNav = () => {
           <Flex align="center" gap={1} cursor="pointer">
             <PhoneIcon boxSize={5} />
             <Box
-              as="span"
+              as="a"
+              href={`tel:${PHONE_NUMBER}`}
               _hover={{
                 textDecoration: "underline",
               }}
             >
-              +254202008807
+              {PHONE_NUMBER}
             </Box>
           </Flex>
           <Flex align="center" gap={1} cursor="pointer">
             <EmailIcon boxSize={5} />
             <Box
-              as="span"
+              as="a"
+              href={`mailto:${CONTACT_EMAIL}`}
               _hover={{
                 textDecoration: "underline",
               }}
             >
-              contact@dimetechgroup.com
+              {CONTACT_EMAIL}
             </Box>
           </Flex>
         </Flex>

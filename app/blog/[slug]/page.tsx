@@ -1,4 +1,9 @@
+import { RecentBlog } from "@/components/blog";
+import { CommonHero, RenderContent } from "@/components/common";
+import { getSingleBlog } from "@/content/queries";
+import { formatDate } from "@/utils";
 import { marginX } from "@/utils/constants";
+import { getAssetUrl } from "@/utils/functions";
 import {
   Avatar,
   Box,
@@ -9,15 +14,9 @@ import {
   Stack,
   Tag,
 } from "@chakra-ui/react";
-import { CMS_URL } from "@/config";
 import Image from "next/image";
 import Link from "next/link";
-import { formatDate } from "@/utils";
 import { notFound } from "next/navigation";
-import { CommonHero, RenderContent } from "@/components/common";
-import { RecentBlog } from "@/components/blog";
-import { getAssetUrl } from "@/utils/functions";
-import { getSingleBlog } from "@/content/queries";
 
 interface Props {
   params: {

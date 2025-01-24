@@ -5,6 +5,7 @@ import {
   AbitAboutUs,
   Blog,
   CaseStudiesType,
+  Globals,
   HomePageType,
   OurProcess,
   PrivacyPolicy,
@@ -14,6 +15,36 @@ import {
   Testimonial,
   WhyUs,
 } from "@/types";
+
+export async function getMetadata(): Promise<Globals> {
+  let url = `${CMS_URL}/items/globals`;
+
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+
+    if (!res.ok) throw new Error("Error fetching data");
+
+    const data: { data: Globals } = await res.json();
+
+    return data.data;
+  } catch (error) {
+    console.error("Failed to Fetch Metadata", error);
+
+    return {
+      title: "Dimetech group | Digital solutions provider",
+      description: `Dimetech Group is a full-service digital and
+       media content service provider based in Kenya.
+        We combine creativity, technological trends, and strategic planning to help businesses 
+        flourish in this fast-paced digital era. With technological expertise and analytical 
+        know-how, our team of curious, creative, and technical experts provide support 
+        to help businesses in the digital transformation of their business models. 
+        Providing Custom, Dynamic & Robust Web Application Development Services in Kenya. 
+        We offer outstanding Web Design in Nairobi, Kenya.`,
+      keywords:
+        "Best web developers kenya, Web Experts in Nairobi, Digital marketing in Nairobi, Web Design Company in Kenya, Programatic ads in Nairobi",
+    };
+  }
+}
 
 export async function getWhyUs(): Promise<WhyUs> {
   let url = `${CMS_URL}/items/why_us`;

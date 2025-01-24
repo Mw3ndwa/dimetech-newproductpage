@@ -1,3 +1,9 @@
+export type Globals = {
+  title: string;
+  description: string;
+  keywords: string;
+};
+
 export type AbitAboutUs = {
   thumbnail: string;
   title: string;
