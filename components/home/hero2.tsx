@@ -8,7 +8,7 @@ const Hero = () => {
   return (
     <Box
       pos="relative"
-      minH="40vh"
+      minH="50vh"
       _before={{
         content: '""',
         position: "absolute",

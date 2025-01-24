@@ -5,7 +5,7 @@ import { FloatingWhatsApp } from "react-floating-whatsapp";
 
 const WhatsAppButton = () => {
   return (
-    <Box position="fixed" bottom={0} right={0}>
+    <Box position="fixed" zIndex={9999} bottom={0} right={0}>
       <FloatingWhatsApp
         accountName="Dimetech Group"
         phoneNumber="+254708178500"
