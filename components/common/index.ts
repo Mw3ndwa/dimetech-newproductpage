@@ -8,3 +8,4 @@ export { default as CTA } from "./cta";
 export { default as RenderContent } from "./render-content";
 export { default as PageLoading } from "./video-loader";
 export { default as AbitAboutUs } from "./about-us";
+export { default as WhatsAppButton } from "./whatsapp-button";

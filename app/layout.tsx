@@ -8,6 +8,7 @@ import { Box, Stack } from "@chakra-ui/react";
 import Navbar from "@/components/navbar";
 import { CTA } from "@/components/common";
 import Footer from "@/components/footer";
+import { WhatsAppButton } from "@/components/common";
 
 export default async function RootLayout({
   children,
@@ -29,6 +30,7 @@ export default async function RootLayout({
               <Footer />
             </Box>
           </Stack>
+          <WhatsAppButton />
         </Providers>
       </body>
     </html>
