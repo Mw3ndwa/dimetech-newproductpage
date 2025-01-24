@@ -6,7 +6,7 @@ import "./global.scss";
 import { Providers } from "./providers";
 import { Box, Stack } from "@chakra-ui/react";
 import Navbar from "@/components/navbar";
-import { CTA } from "@/components/common";
+import { CookieConcentBanner, CTA } from "@/components/common";
 import Footer from "@/components/footer";
 import { WhatsAppButton } from "@/components/common";
 
@@ -31,6 +31,7 @@ export default async function RootLayout({
             </Box>
           </Stack>
           <WhatsAppButton />
+          <CookieConcentBanner />
         </Providers>
       </body>
     </html>

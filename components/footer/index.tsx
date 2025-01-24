@@ -49,12 +49,12 @@ const Footer = () => {
             height: "60%",
             top: "55%",
             left: "0%",
-            zIndex: 999,
+            zIndex: 990,
             transform: "translate(0%, -50%)",
           }}
         >
           <Stack>
-            <Image zIndex={9999} w="200px" src="/logo.png" alt="logo" />
+            <Image zIndex={999} w="200px" src="/logo.png" alt="logo" />
           </Stack>
         </GridItem>
 
