@@ -41,7 +41,9 @@ export default async function RootLayout({
 
 export async function generateMetadata(): Promise<Metadata> {
   const { keywords, title, description } = await getMetadata();
-  const formatedKeywords = keywords.split(",").map((keyword) => keyword.trim());
+  const formatedKeywords = keywords
+    ? keywords.split(",").map((keyword) => keyword.trim())
+    : [];
 
   return {
     metadataBase: new URL(url),
