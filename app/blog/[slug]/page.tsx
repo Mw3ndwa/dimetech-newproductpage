@@ -96,7 +96,7 @@ const BlogDetail = async ({ params: { slug } }: Props) => {
                   />
                 </Box>
 
-                <RenderContent content={content} />
+                <RenderContent content={content || ""} />
               </Stack>
             </Box>
           </GridItem>
