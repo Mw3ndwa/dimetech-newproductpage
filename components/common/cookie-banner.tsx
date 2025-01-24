@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import cookie from "js-cookie";
-import { Box, Button, Flex, Stack, Text } from "@chakra-ui/react";
+import { Button, Flex, Stack, Text } from "@chakra-ui/react";
 import { motion } from "framer-motion";
+import cookie from "js-cookie";
+import { useEffect, useState } from "react";
 
 const CookieConcentBanner = () => {
   const [showBanner, setShowBanner] = useState(false);
@@ -19,7 +19,7 @@ const CookieConcentBanner = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowBanner(true);
-    }, 5000); // Delay for 5 seconds
+    }, 6000); // Delay for 5 seconds
 
     return () => clearTimeout(timer); // Cleanup the timer on unmount
   }, []);
@@ -34,47 +34,48 @@ const CookieConcentBanner = () => {
     cookie.set("cookieConsent", "rejected", { expires: 365 });
   };
 
-  if (!showBanner) {
-    return null;
-  }
   return (
-    <Box
-      pos="fixed"
-      zIndex={1000}
-      bottom={10}
-      left="50%"
-      transform="translateX(-50%)"
-    >
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        exit="exit"
-        variants={slideUpVariants}
-      >
-        <Stack
-          align="center"
-          w="xl"
-          bg="gray.100"
-          boxShadow="md"
-          p={5}
-          border="2px solid red"
-          borderRadius="md"
+    <>
+      {showBanner && (
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          variants={slideUpVariants}
+          style={{
+            position: "fixed",
+            bottom: 40,
+            left: "50%",
+            transform: "translateX(-50%)",
+            zIndex: 1000,
+          }}
         >
-          <Text>
-            This website uses cookies to improve your browsing experience.
-          </Text>
-          <Text>Please click Accept to continue.</Text>
-          <Flex gap={2}>
-            <Button colorScheme="green" onClick={handleAccept}>
-              Accept
-            </Button>
-            <Button colorScheme="red" onClick={handleReject}>
-              Reject
-            </Button>
-          </Flex>
-        </Stack>
-      </motion.div>
-    </Box>
+          <Stack
+            align="center"
+            transform="translateX(-50%)"
+            w={{ base: "xs", md: "xl" }}
+            bg="gray.100"
+            boxShadow="md"
+            p={5}
+            border="2px solid red"
+            borderRadius="md"
+          >
+            <Text>
+              This website uses cookies to improve your browsing experience.
+            </Text>
+            <Text>Please click Accept to continue.</Text>
+            <Flex gap={2}>
+              <Button colorScheme="green" onClick={handleAccept}>
+                Accept
+              </Button>
+              <Button colorScheme="red" onClick={handleReject}>
+                Reject
+              </Button>
+            </Flex>
+          </Stack>
+        </motion.div>
+      )}
+    </>
   );
 };
 
