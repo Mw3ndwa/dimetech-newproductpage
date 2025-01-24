@@ -24,35 +24,35 @@ const ServiceSideBar = async ({ slug }: { slug: string }) => {
       </Heading>
 
       {data.map((item) => (
-        <Flex
-          key={item.slug}
-          align="center"
-          bg="brand.white"
-          justify="space-between"
-          cursor="pointer"
-          transition="all .3s ease-in-out"
-          p={3}
-          borderRadius="md"
-          _hover={{
-            bg: "brand.main",
-            color: "brand.white",
-          }}
-        >
-          <Stack>
-            <Image
-              src={getAssetUrl(item.display_image_in_cards)}
-              alt="bespoke"
-              boxSize="100px"
-              objectFit="cover"
-            />
-            <Text fontWeight="semibold" fontSize="xl">
-              {item.title}
-            </Text>
-          </Stack>
-          <Link href={`/services/${item.slug}`}>
+        <Link href={`/services/${item.slug}`} key={item.slug}>
+          <Flex
+            align="center"
+            bg="brand.white"
+            justify="space-between"
+            cursor="pointer"
+            transition="all .3s ease-in-out"
+            p={3}
+            borderRadius="md"
+            _hover={{
+              bg: "brand.main",
+              color: "brand.white",
+            }}
+          >
+            <Stack>
+              <Image
+                src={getAssetUrl(item.display_image_in_cards)}
+                alt="bespoke"
+                boxSize="100px"
+                objectFit="cover"
+              />
+              <Text fontWeight="semibold" fontSize="xl">
+                {item.title}
+              </Text>
+            </Stack>
+
             <ArrowRightIcon boxSize={8} transform="rotate(-45deg)" />
-          </Link>
-        </Flex>
+          </Flex>
+        </Link>
       ))}
     </>
   );

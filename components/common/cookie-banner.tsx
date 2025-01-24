@@ -60,11 +60,11 @@ const CookieConcentBanner = () => {
             border="2px solid red"
             borderRadius="md"
           >
-            <Text>
+            <Text textAlign="center">
               We use cookies to enhance your browsing experience, serve
               personalized content, and analyze website traffic.
             </Text>
-            <Text>
+            <Text textAlign="center">
               By clicking {`"Accept,"`} you consent to our use of cookies
             </Text>
 
