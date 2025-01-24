@@ -61,9 +61,13 @@ const CookieConcentBanner = () => {
             borderRadius="md"
           >
             <Text>
-              This website uses cookies to improve your browsing experience.
+              We use cookies to enhance your browsing experience, serve
+              personalized content, and analyze website traffic.
             </Text>
-            <Text>Please click Accept to continue.</Text>
+            <Text>
+              By clicking {`"Accept,"`} you consent to our use of cookies
+            </Text>
+
             <Flex gap={2}>
               <Button colorScheme="green" onClick={handleAccept}>
                 Accept
