@@ -1,12 +1,106 @@
 import { CMS_URL } from "@/config";
+import { cachedAbitAboutUs, cachedWhyUs } from "@/data/about";
+import cachedHomepageData from "@/data/homepage";
 import {
+  AbitAboutUs,
   Blog,
   CaseStudiesType,
+  HomePageType,
   OurProcess,
+  PrivacyPolicy,
   ServiceHero,
   ServiceTab,
+  Terms,
   Testimonial,
+  WhyUs,
 } from "@/types";
+
+export async function getWhyUs(): Promise<WhyUs> {
+  let url = `${CMS_URL}/items/why_us`;
+
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+
+    if (!res.ok) throw new Error("Error fetching data");
+
+    const data: { data: WhyUs } = await res.json();
+
+    return data.data;
+  } catch (error) {
+    console.error("Failed to Fetch A Bit About Us Data", error);
+
+    return cachedWhyUs;
+  }
+}
+
+export async function getAbitAboutUs(): Promise<AbitAboutUs> {
+  let url = `${CMS_URL}/items/abit_about_us`;
+
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+
+    if (!res.ok) throw new Error("Error fetching data");
+
+    const data: { data: AbitAboutUs } = await res.json();
+
+    return data.data;
+  } catch (error) {
+    console.error("Failed to Fetch Abit About Us Data", error);
+    return cachedAbitAboutUs;
+  }
+}
+
+export async function getHomepage(): Promise<HomePageType> {
+  let url = `${CMS_URL}/items/homepage/?fields=*,services.*,case_studies.*,blogs.*,clients.*`;
+
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+
+    if (!res.ok) throw new Error("Error fetching data");
+
+    const data: { data: HomePageType } = await res.json();
+
+    return data.data;
+  } catch (error) {
+    console.error("Failed to Fetch Homepage Data");
+
+    return cachedHomepageData;
+  }
+}
+
+export async function getTerms(): Promise<Terms | null> {
+  try {
+    const res = await fetch(CMS_URL + "/items/terms_and_conditions", {
+      cache: "no-store",
+    });
+
+    if (!res.ok) throw new Error("Error fetching data");
+
+    const data: { data: Terms } = await res.json();
+
+    return data.data;
+  } catch (error) {
+    console.error("Failed to fetch Terms", error);
+    return null;
+  }
+}
+
+export async function getPrivacyPolicy(): Promise<PrivacyPolicy | null> {
+  try {
+    const res = await fetch(CMS_URL + "/items/privacy_policy", {
+      cache: "no-store",
+    });
+
+    if (!res.ok) throw new Error("Error fetching data");
+
+    const data: { data: PrivacyPolicy } = await res.json();
+
+    return data.data;
+  } catch (error) {
+    console.error("Failed to fetch Privacy policy", error);
+    return null;
+  }
+}
 
 export async function getSingleCaseStudy(
   slug: string

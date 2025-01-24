@@ -1,3 +1,4 @@
+import { getWhyUs } from "@/content/queries";
 import { marginX } from "@/utils/constants";
 import { CheckIcon } from "@/utils/icons";
 
@@ -11,6 +12,8 @@ import {
   Stack,
   Text,
 } from "@chakra-ui/react";
+import { RenderContent } from "../common";
+import { getAssetUrl } from "@/utils/functions";
 
 const whyUs = [
   "We examine and assess your business to identify what the next phase of your evolution could look like.",
@@ -19,7 +22,8 @@ const whyUs = [
   "We establish and set tangible goals right from the start with all the relevant stakeholders involved. ",
 ];
 
-const WhyChooseUs = () => {
+const WhyChooseUs = async () => {
+  const data = await getWhyUs();
   return (
     <SimpleGrid
       mt="3rem"
@@ -35,33 +39,15 @@ const WhyChooseUs = () => {
           textTransform="uppercase"
           color="brand.red"
         >
-          WHAT MAKES US DIFFERENT?
+          {data.title}
         </Box>
-        <Heading fontSize="1.8rem">
-          We are moving forward thinking in terms of software and digital
-          campaigns
-        </Heading>
-        <Text fontSize="lg" fontWeight="semibold">
-          In a world where technology is reshaping how we do business, we’ve
-          been crafting idea-led, strategic solutions for the past decade. It
-          isn&apos;t just software, it&apos;s the practical application of
-          ideas, strategy, execution, and measurement.
-        </Text>
-        <Stack>
-          <List spacing={2}>
-            {whyUs.map((item) => (
-              <ListItem key={item} display="flex" alignItems="center" gap={2}>
-                <CheckIcon boxSize={6} />
-                {item}
-              </ListItem>
-            ))}
-          </List>
-        </Stack>
+        <Heading fontSize="1.8rem">{data.sub_title}</Heading>
+        <RenderContent content={data.description} />
       </Stack>
       <Stack borderRadius="xl" boxShadow="md" overflow="hidden">
         <Image
-          src="/about/why-us.jpg"
-          alt="about page image"
+          src={getAssetUrl(data.thumbnail)}
+          alt="Why we are different"
           w="100%"
           h="100%"
           objectFit="cover"

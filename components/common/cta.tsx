@@ -50,8 +50,8 @@ const CTA = () => {
           fontWeight="semibold"
           textAlign={{ base: "center", sm: "start" }}
         >
-          Let&apos;s have a chat about taking your digital marketing to the next
-          level
+          Talk to us today to boost your business with our forward-thinking
+          solutions. We make the impossible possible
         </Heading>
         <CustomButton
           link="/contact"

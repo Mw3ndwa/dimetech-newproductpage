@@ -77,9 +77,29 @@ const Footer = () => {
         </GridItem>
       </Grid>
       <Flex marginX={marginX} justify="center" alignItems="center" py="2rem">
-        <Text color="brand.white">
-          © 2016-2023 Dimetech Group. All Rights Reserved
-        </Text>
+        <Flex gap={2}>
+          <Text color="brand.white">
+            © 2016-2023 Dimetech Group. All Rights Reserved
+          </Text>
+          <Link
+            href="/privacy-policy"
+            style={{
+              color: "white",
+              textDecoration: "underline",
+            }}
+          >
+            Privacy Policy
+          </Link>
+          <Link
+            style={{
+              color: "white",
+              textDecoration: "underline",
+            }}
+            href="/terms-and-conditions"
+          >
+            Terms And Conditions
+          </Link>
+        </Flex>
       </Flex>
     </Box>
   );

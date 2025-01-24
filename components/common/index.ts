@@ -6,3 +6,5 @@ export { default as CommonHero } from "./common-hero";
 export { default as Map } from "./map";
 export { default as CTA } from "./cta";
 export { default as RenderContent } from "./render-content";
+export { default as PageLoading } from "./video-loader";
+export { default as AbitAboutUs } from "./about-us";

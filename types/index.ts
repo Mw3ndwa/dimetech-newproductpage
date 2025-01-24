@@ -1,3 +1,23 @@
+export type AbitAboutUs = {
+  thumbnail: string;
+  title: string;
+  description: string;
+};
+
+export type WhyUs = {
+  thumbnail: string;
+  title: string;
+  sub_title: string;
+  description: string;
+};
+
+export type Terms = {
+  content: string;
+};
+export type PrivacyPolicy = {
+  content: string;
+};
+
 export interface Testimonial {
   profile_pic: string;
   name: string;
@@ -16,7 +36,7 @@ export interface Blog {
   date_created: string;
   thumbnail: string;
   title: string;
-  content: string;
+  content?: string;
 }
 
 export interface CaseStudiesType {
@@ -60,7 +80,7 @@ export interface CaseStudy {
   slug: string;
   company_name: string;
   excerpt: string;
-  framework: string;
+  framework: string | null;
   category: string;
   live_link: string;
   company_logo: string;
@@ -78,11 +98,9 @@ export interface Client {
   logo: string;
 }
 
-export interface HomePageData {
-  data: {
-    services: Service[];
-    case_studies: CaseStudy[];
-    blogs: Blog[];
-    clients: Client[];
-  };
+export interface HomePageType {
+  services: Service[];
+  case_studies: CaseStudy[];
+  blogs: Blog[];
+  clients: Client[];
 }

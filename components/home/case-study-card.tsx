@@ -53,7 +53,7 @@ const CaseStudiesCard = ({
                 Framework
               </Heading>
               <Text fontWeight="semibold" fontSize="lg" color="brand.red">
-                {tech}
+                {tech || "N/A"}
               </Text>
             </Stack>
             <Stack>

@@ -1,12 +1,11 @@
 import { Testimonials, TheProcess, WhyUs } from "@/components/about";
-import { CommonHero } from "@/components/common";
-import { AboutUs } from "@/components/home";
+import { AbitAboutUs, CommonHero } from "@/components/common";
 
-const page = () => {
+const AboutUsPage = () => {
   return (
     <>
       <CommonHero title="About Us" />
-      <AboutUs
+      <AbitAboutUs
         order={1}
         marginY={{ base: "3rem", sm: "5rem" }}
         showMore={false}
@@ -18,4 +17,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default AboutUsPage;
