@@ -51,7 +51,7 @@ const CaseStudiesSection = ({
               <CaseStudiesCard
                 title={item.company_name}
                 slug={item.slug}
-                tech={item.framework}
+                tech={item.framework || ""}
                 link={item.live_link}
                 description={item.excerpt}
                 logoId={item.company_logo}
