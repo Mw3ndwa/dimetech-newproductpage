@@ -9,8 +9,13 @@ import MobileNav from "./mobile-nav";
 const BottomNav = () => {
   return (
     <Flex justify="space-between" marginX={marginX} align="center">
-      <Link href="/">
-        <Image h={{ base: "4rem", sm: "6rem" }} src="/logo.png" alt="logo" />
+      <Link
+        href="/"
+        style={{
+          padding: ".8rem 0",
+        }}
+      >
+        <Image h={{ base: "4rem", sm: "4rem" }} src="/logo.png" alt="logo" />
       </Link>
 
       <Flex gap={8} display={{ base: "none", lg: "flex" }}>
