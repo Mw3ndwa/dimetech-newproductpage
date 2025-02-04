@@ -45,7 +45,7 @@ export const navItems = [
     link: "/case-studies",
   },
   {
-    label: "Blog",
+    label: "News & Insights",
     link: "/blog",
   },
   {

@@ -269,7 +269,7 @@ export async function getCaseStudies(): Promise<CaseStudiesType[] | null> {
 }
 
 export async function getBlogs(): Promise<Blog[] | null> {
-  let url = `${CMS_URL}/items/blogs?sort[date_created]=desc&filter[status][_eq]=published`;
+  let url = `${CMS_URL}/items/blogs?sort[]=-date_created=&filter[status][_eq]=published`;
 
   try {
     console.log(url);
