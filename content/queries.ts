@@ -134,7 +134,7 @@ export async function getPrivacyPolicy(): Promise<PrivacyPolicy | null> {
 }
 
 export async function getSingleCaseStudy(
-  slug: string
+  slug: string,
 ): Promise<CaseStudiesType | null> {
   try {
     const res = await fetch(CMS_URL + "/items/case_studies" + "/" + slug, {
@@ -154,7 +154,7 @@ export async function getSingleCaseStudy(
 
 export async function getRecentBlogs(
   slug: string,
-  limit = 3
+  limit = 3,
 ): Promise<Blog[] | null> {
   let url = `${CMS_URL}/items/blogs/?filter[slug][_neq]=${slug}&limit=${limit}&sort[date_created]=desc&filter[status][_eq]=published`;
 
@@ -178,7 +178,7 @@ export async function getSingleBlog(slug: string): Promise<Blog | null> {
       CMS_URL + "/items/blogs" + "/" + slug + "?filter[status][_eq]=published",
       {
         cache: "no-store",
-      }
+      },
     );
 
     if (!res.ok) throw new Error("Error fetching data");
@@ -196,7 +196,7 @@ export async function getTestimonials(): Promise<Testimonial[] | null> {
   try {
     const res = await fetch(
       CMS_URL + "/items/testimonials?filter[status][_eq]=published",
-      { cache: "no-store" }
+      { cache: "no-store" },
     );
 
     if (!res.ok) throw new Error("Error fetching data");
@@ -269,7 +269,7 @@ export async function getCaseStudies(): Promise<CaseStudiesType[] | null> {
 }
 
 export async function getBlogs(): Promise<Blog[] | null> {
-  let url = `${CMS_URL}/items/blogs?sort[]=-date_created=&filter[status][_eq]=published`;
+  let url = `${CMS_URL}/items/blogs?sort[]=-date_created&filter[status][_eq]=published`;
 
   try {
     console.log(url);
