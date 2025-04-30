@@ -62,7 +62,7 @@ const contactData = [
   {
     icon: LocationIcon,
     title: "Address",
-    content: "92 Banda Lane, Karen",
+    content: "Karen Office Park, Hemingways Block",
     href: "https://maps.app.goo.gl/JB45JNUdUcPCxKAs6",
   },
   {
