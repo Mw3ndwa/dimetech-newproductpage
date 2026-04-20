@@ -3,12 +3,10 @@ import * as React from "react";
 import { marginX } from "@/utils/constants";
 import { Heading, Stack, Tag } from "@chakra-ui/react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css/pagination";
-import "swiper/css/navigation";
-import "swiper/css/autoplay";
 import "swiper/css";
-// @ts-ignore
-import { Navigation, Autoplay } from "swiper";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+import { Navigation, Autoplay } from "swiper/modules";
 import { CaseStudy } from "@/types";
 import CaseStudiesCard from "./case-study-card";
 

@@ -110,3 +110,14 @@ export interface HomePageType {
   blogs: Blog[];
   clients: Client[];
 }
+export interface Product {
+  id: number;
+  productName: string;
+  category: string;
+  description: string;
+  productImage: string;
+  productLogo: string;
+  externalURL: string;
+  type: string;
+  patnerWebsite: string;
+}
