@@ -1,10 +1,8 @@
 import { BASE_URL as url } from "@/config";
-
 import type { Metadata } from "next";
 import NextTopLoader from "nextjs-toploader";
 import "./global.scss";
 import { Providers } from "./providers";
-import { Box, Stack } from "@chakra-ui/react";
 import Navbar from "@/components/navbar";
 import { CookieConcentBanner, CTA } from "@/components/common";
 import Footer from "@/components/footer";
@@ -18,19 +16,15 @@ export default async function RootLayout({
   params: { locale: string };
 }) {
   return (
-    <html>
-      <body>
+    <html suppressHydrationWarning>
+      <head />
+      <body suppressHydrationWarning>
         <NextTopLoader />
         <Providers>
-          <Stack minH="100vh" gap={0}>
-            <Navbar />
-            <main>{children}</main>
-
-            <Box mt="auto">
-              <CTA />
-              <Footer />
-            </Box>
-          </Stack>
+          <Navbar />
+          <main>{children}</main>
+          <CTA />
+          <Footer />
           <WhatsAppButton />
           <CookieConcentBanner />
         </Providers>
@@ -47,16 +41,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL(url),
-    icons: {
-      icon: "/favicon.png",
-    },
+    icons: { icon: "/favicon.png" },
     title,
     description,
-    openGraph: {
-      title,
-      description,
-      url: url,
-    },
+    openGraph: { title, description, url: url },
     keywords: formatedKeywords,
   };
 }
